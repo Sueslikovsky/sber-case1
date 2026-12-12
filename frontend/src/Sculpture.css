@@ -1,0 +1,31 @@
+.sculpture{display:block;width:100%;height:100%;position:relative;pointer-events:none;isolation:isolate;line-height:0}
+.sculpture>canvas,.sculpture>svg{display:block;width:100%;height:100%;position:relative;z-index:1;aspect-ratio:1/1}
+/* Reuse the mesh palette for the wash, reflected light, shadow and both rings. */
+@property --sculpture-ink{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --sculpture-body{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --sculpture-sky{syntax:"<color>";inherits:true;initial-value:transparent}
+.sculpture{
+ --wash:radial-gradient(ellipse 42% 38% at 45% 39%,color-mix(in srgb,var(--sculpture-sky) 34%,transparent),transparent),
+        radial-gradient(closest-side,color-mix(in srgb,var(--sculpture-body) 26%,transparent) 25%,color-mix(in srgb,var(--sculpture-body) 13%,transparent) 72%,transparent);
+ background:var(--wash)
+}
+.sculpture[data-size="full"][data-shape="profile"]{
+ background:radial-gradient(ellipse 32% 3.8% at 50% 96%,color-mix(in srgb,var(--sculpture-ink) 16%,transparent),transparent),var(--wash)
+}
+:is(.heroArt,.gObject)>.sculpture::before,:is(.heroArt,.gObject)>.sculpture::after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ border:1px solid color-mix(in srgb,var(--sculpture-body) 22%,transparent)
+}
+:is(.heroArt,.gObject)>.sculpture::after{inset:6%;border-style:dashed;opacity:.76}
+:root[data-contrast] .sculpture{background:none}
+:root[data-contrast] .sculpture::before,:root[data-contrast] .sculpture::after{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .sculpture[data-flat="false"]{transition:--sculpture-ink .77s ease-in-out,--sculpture-body .77s ease-in-out,--sculpture-sky .77s ease-in-out}
+ .sculpture[data-flat="false"]>canvas{animation:sculpture-arrive .72s cubic-bezier(.27,.79,.22,1.14) both,sculpture-float 5.7s ease-in-out .75s infinite}
+ @keyframes sculpture-arrive{0%{opacity:0;transform:scale(.88) rotate(-8deg)}80%{opacity:1}100%{opacity:1;transform:none}}
+ @keyframes sculpture-float{0%,100%{translate:0 0}50%{translate:0 -.85%}}
+}
+@media(forced-colors:active),(prefers-contrast:more){
+ .sculpture{forced-color-adjust:none;background:none!important}
+ .sculpture::before,.sculpture::after{display:none!important}
+}

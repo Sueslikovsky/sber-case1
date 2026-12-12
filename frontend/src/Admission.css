@@ -1,0 +1,54 @@
+.gMap .gMapTop .mapTools .admissionOpen {
+ color:var(--green);
+ background:var(--tint);
+ border-color:color-mix(in srgb,var(--green) 26%,transparent);
+}
+.gMap .gMapTop .mapTools .admissionOpen:hover {border-color:var(--green)}
+.admission,.adDetail,.adResults {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.adResults {gap:8px}
+.admission svg {flex:none}
+.admission .adAction,.admission .gPrimary,.adFilters .adSearch,.adResults button,.admission summary {
+ display:flex;align-items:center;gap:8px;
+ min-height:44px;padding:10px 14px;border-radius:13px;
+ font-size:.94rem;line-height:1.35;font-weight:550;text-align:left;
+ border:1px solid var(--border-strong);text-decoration:none
+}
+.admission .adAction,.adResults button,.admission summary {
+ background:var(--bg-surface-solid);color:var(--fg);justify-content:center;cursor:pointer
+}
+.admission .adAction:hover,.adResults button:hover,.admission summary:hover {
+ color:var(--green);border-color:var(--green);background:var(--tint)
+}
+.admission .gPrimary {justify-content:center;background:var(--green);color:var(--text-inverse);border-color:transparent}
+.admission .gPrimary:hover {background:var(--accent-hover)}
+.adFilters,.adBar {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.adFilters .adSearch {flex:1 1 198px;min-width:0;padding:0 12px;color:var(--muted);background:var(--bg-canvas)}
+.adFilters input {font:inherit;font-weight:430;color:var(--fg);background:transparent;min-width:0;flex:1;border:0;padding:0;min-height:42px}
+.adFilters .adSearch button {display:grid;place-items:center;min-height:38px;min-width:38px;margin-right:-10px}
+.adFilters [aria-pressed=true] {color:var(--green);background:var(--tint);border-color:var(--green)}
+.adResults button {justify-content:space-between;background:var(--bg-canvas);width:100%;padding-block:14px}
+.adResults button span {display:grid;gap:4px;min-width:0}
+.adResults button strong {font-size:1rem;font-weight:575}
+.adResults button small {font-weight:420}
+.adBar>span {display:flex;align-items:center;gap:6px;color:var(--green);font-size:.9rem;font-weight:540}
+.adBar:first-child,.adBar:last-child {justify-content:space-between}
+.admission .adDetail h3 {color:var(--fg);font-size:1.33rem;line-height:1.2;letter-spacing:-.03em;margin:4px 0}
+.admission .adDetail p,.adResults p {margin:0}
+.admission .adSteps {padding:0;margin:0;counter-reset:adStep;display:grid;gap:14px;line-height:1.45}
+.admission .adSteps li {list-style:none;padding-inline-start:38px;position:relative;min-height:27px}
+.admission .adSteps li::before {
+ counter-increment:adStep;content:counter(adStep);background:var(--tint);color:var(--green);font-size:.85rem;
+ position:absolute;left:0;top:-2px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%
+}
+.admission .adSteps a {display:flex;width:fit-content;align-items:center;gap:5px;font-weight:550;color:var(--green);font-size:.93rem;text-decoration:underline;text-underline-offset:4px;min-height:36px}
+.admission summary {justify-content:space-between;list-style:none}
+.admission summary::-webkit-details-marker {display:none}
+.admission details[open] summary svg {rotate:90deg}
+.admission details a {margin-block:8px}
+.admission [role=alert] {color:var(--state-error)}
+@media(max-width:520px) {
+ .admission,.adDetail {gap:12px}
+ .adFilters .adSearch {flex-basis:100%}
+ .adBar .adAction,.adBar .gPrimary,.adFilters .adAction {font-size:.89rem;padding-inline:12px}
+ .adBar:not(:first-child) :is(.adAction,.gPrimary) {flex:1 1 auto}
+}

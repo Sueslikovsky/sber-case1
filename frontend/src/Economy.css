@@ -1,0 +1,60 @@
+.cbHR .hrTop .cbTabs{max-width:100%}
+.cbHR .hrTop .cbTabs button{padding-inline:clamp(8px,1vw,18px)}
+.economy{width:min(1110px,100%);margin:clamp(26px,5vh,64px) auto 60px;--panel-bg:var(--bg-surface-solid,#fff)}
+.economy>header,.ecoActions,.ecoPrice,.ecoList>div,.ecoCompare,.ecoBars>div,.economy summary{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.economy>header{flex-wrap:wrap}
+.cbHR .economy h1{font-size:clamp(1.75rem,3vw,2.75rem);letter-spacing:-.05em;line-height:1.13}
+.cbHR .economy h2{font-size:1.25rem;font-weight:620;letter-spacing:-.035em;margin:0 0 16px}
+.cbHR .economy h3{margin:18px 0 6px;font-size:1rem}
+.cbHR .economy p,.cbHR .economy small{font-size:.875rem;line-height:1.5;color:var(--muted);margin:8px 0}
+.ecoActions{gap:7px;flex-wrap:wrap}
+.ecoPilot{grid-column:1/-1}
+.ecoPeriod{justify-content:flex-start;margin-top:12px}
+.cbHR .ecoPeriod input{display:inline-flex;appearance:auto;width:auto;border:1px solid var(--border-strong);border-radius:11px;background:var(--panel-bg);padding:10px;font:inherit}
+.ecoPeriod label{display:flex;align-items:center;gap:8px;font-size:.94rem}
+.cbHR .ecoActions button,.cbHR .ecoActions select,.cbHR .ecoPrice input{border-radius:13px;border:1px solid var(--border-strong);background:var(--panel-bg);padding:10px 13px;width:auto;min-height:44px;font:inherit;font-size:.94rem;color:var(--fg)}
+.cbHR .ecoActions select{appearance:auto}
+.economy>nav,.ecoScale{display:flex;gap:4px;flex-wrap:wrap;background:var(--bg-muted);border-radius:16px;padding:4px;margin:20px 0;width:fit-content}
+.cbHR .economy nav button,.cbHR .ecoScale button{background:transparent;color:var(--muted);font-size:.93rem;font-weight:540;border-radius:12px;min-height:40px;padding:8px 16px}
+.cbHR .economy button[aria-pressed=true]{color:var(--fg);background:var(--panel-bg);box-shadow:0 2px 6px #172a2112}
+.cbHR .economy button:hover{background:var(--tint);color:var(--green)}
+.economy article{min-width:0;background:var(--panel-bg);border-radius:23px;border:1px solid var(--edge);padding:clamp(18px,2.1vw,30px);box-shadow:var(--rim)}
+.ecoKpis,.ecoColumns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0}
+.ecoColumns{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.economy .ecoKpis article{padding:18px 21px}
+.ecoKpis span,.ecoPrice,.ecoCompare,.ecoBars span{font-size:.95rem;color:var(--muted)}
+.ecoKpis strong,.ecoEstimate strong{display:block;color:var(--fg);font-size:clamp(1.7rem,2.75vw,2.35rem);font-weight:620;line-height:1.14;letter-spacing:-.04em;margin-top:8px;overflow-wrap:anywhere}
+.ecoKpis article:nth-child(3){background:var(--tint);border-color:transparent}
+.ecoKpis article:nth-child(3) strong,.ecoEstimate strong,.ecoCompare b{color:var(--green)}
+.ecoKpis small,.ecoEstimate small{display:block}
+.economy .ecoList{margin:8px 0 0}
+.ecoList>div{border-top:1px solid var(--edge);padding:11px 0}
+.ecoList dt,.ecoList dd{margin:0;font-size:.94rem}
+.ecoList dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.ecoBars>div{display:grid;grid-template-columns:1fr auto;gap:8px;margin:13px 0}
+.ecoRail{grid-column:1/-1;background:var(--bg-muted);border-radius:20px;height:7px}
+.ecoRail i{display:block;background:var(--green);height:100%;border-radius:inherit}
+.economy details{border-top:1px solid var(--edge);margin-top:16px}
+.economy summary{color:var(--green);font-weight:550;min-height:44px;padding-top:8px;cursor:pointer}
+.ecoScale{width:100%;margin:12px 0 20px}
+.cbHR .ecoScale button{flex:1;padding-inline:5px;white-space:nowrap}
+.cbHR .ecoPrice input{width:100px}
+.ecoEstimate{margin-top:24px}
+.ecoCompare{justify-content:flex-end;color:var(--fg);margin:10px 0}
+.ecoCompare span{margin-right:auto}
+.ecoExample{border-top:1px solid var(--edge)}
+@media(max-width:980px){
+ .cbHR .hrTop{flex-wrap:wrap}
+ .cbHR .hrTop .cbTabs{order:3;display:flex;width:100%;justify-content:center;flex-wrap:wrap}
+ .cbHR .hrTop .cbTabs button{flex:1}
+ .ecoKpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:710px){
+ .cbHR .hrTop .cbTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:18px}
+ .ecoColumns{grid-template-columns:minmax(0,1fr)}
+ .economy .ecoKpis article{padding:14px}
+ .ecoKpis span{font-size:.84rem}
+ .ecoKpis,.ecoColumns{gap:10px}
+ .cbHR .economy nav button{padding-inline:10px;font-size:.88rem}
+ .ecoKpis strong{font-size:1.55rem}
+}

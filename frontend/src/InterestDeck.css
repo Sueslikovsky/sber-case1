@@ -1,0 +1,30 @@
+.idLaunch{color:var(--green);font-size:15px;font-weight:550;min-height:42px;padding:8px 14px;border:1px solid #c9dfd1;border-radius:14px;margin:0 0 15px}
+.idLaunch:hover,.idButtons button:first-child:hover{background:#edf8f1}
+dialog.idDialog{width:min(475px,94vw);max-height:91svh;overscroll-behavior:contain}
+.idBody{padding:clamp(18px,4vw,27px);display:grid;grid-template-columns:minmax(0,1fr);gap:13px;color:var(--fg);text-align:left}
+.idRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.idBody h2,.idBody h3{margin:0;font-size:clamp(20px,4.7vw,24px);letter-spacing:-.7px;font-weight:660;line-height:1.16}
+.idProgress{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.idProgress i{height:5px;border-radius:9px;background:#e5ebe8}
+.idProgress .picked{background:var(--button)}
+.idProgress .passed{background:#a4b7ad}
+.idProgress .active{background:#e5ae38}
+.idBody small{font-size:13px;line-height:1.45;color:var(--muted)}
+.idLive{overflow:hidden;border-radius:21px}
+.idCard{display:grid;align-content:center;justify-items:start;gap:13px;min-height:238px;padding:22px;border-radius:21px;touch-action:pan-y;user-select:none;cursor:grab;background:#e9f6ec;animation:idIncoming .24s ease-out}
+.idCard:active{cursor:grabbing}
+.idCard p,.idPreview{font-size:15px;color:var(--label);line-height:1.48}
+.idArt{display:grid;place-items:center;width:60px;height:57px;background:#fff;border-radius:56% 44% 51% 49% / 39% 48% 52% 61%;transform:rotate(-7deg);color:var(--green)}
+.idPreview{display:grid;gap:13px;padding:4px}
+.idPreview textarea{line-height:1.42;min-height:155px}
+.idButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.idButtons button,.idApply{min-height:50px;border-radius:14px;font-size:clamp(14px,3.8vw,16px);font-weight:550;gap:6px}
+.idButtons button:first-child{border:1px solid var(--edge)}
+.idButtons button:last-child,.idApply{color:#fff;background:var(--button)}
+.idButtons button:last-child:hover,.idApply:not(:disabled):hover{background:#056939}
+.idApply:disabled{background:#dce8df;color:#466151}
+.idText{font-size:14px;color:var(--green);min-height:38px}
+.idText:disabled{color:#91a299}
+@keyframes idIncoming{from{opacity:.55;translate:0 5px}to{opacity:1;translate:0}}
+@media(max-height:700px){.idCard{min-height:170px;padding:15px;gap:9px}.idArt{width:45px;height:42px}.idArt svg{width:28px}.idBody{gap:9px}}
+@media(prefers-reduced-motion:reduce){.idCard{animation:none}}

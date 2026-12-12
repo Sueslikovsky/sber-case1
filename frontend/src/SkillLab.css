@@ -1,0 +1,13 @@
+.labLaunch{margin:14px 0}
+.labLaunch .labEntry{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 13px;border-radius:20px;background:#e6f7ed;color:#086144;font-size:14px;font-weight:600}
+.labLaunch .labEntry:hover{background:#cff3dc}
+.labLaunch p{margin:8px 0;color:var(--label);font-size:14px;line-height:1.55}
+.skillLab .labCaption{margin-bottom:10px;font-size:13px;font-weight:600;color:var(--green)}
+.skillLab .labOption{display:block;width:100%;margin:12px 0;padding:14px 16px;text-align:left;border:1px solid var(--edge);background:#f8faf8;border-radius:14px;color:var(--fg);line-height:1.5}
+.skillLab .labOption:enabled:hover,.skillLab .labGood{border-color:#39ae73;background:#e4faea}
+.skillLab .labOption:disabled{opacity:1;cursor:default}
+.skillLab .labWrong[aria-pressed=true]{border-color:#c28263;background:#fff2eb}
+.skillLab .labReview{margin-top:20px;border-top:1px solid var(--edge);padding-top:16px}
+.skillLab .labReview p{margin:5px 0}
+.skillLab .mTop button{min-width:36px;min-height:36px;display:grid;place-items:center}
+.skillLab .send{margin:9px 0}

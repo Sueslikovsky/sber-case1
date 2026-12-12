@@ -1,0 +1,9 @@
+.write .split:has(> .voiceButton){flex-wrap:wrap}
+.voiceButton{margin-left:auto;gap:7px;min-width:44px;height:44px;padding:0 12px;color:var(--green,#087745);font-size:15px;font-weight:540;border-radius:12px}
+.voiceButton:hover:not(:disabled){background:var(--tint,#eaf7ed)}
+.voiceButton:disabled{opacity:.55}
+.voiceButton[aria-pressed=true],.voiceButton[aria-pressed=true]:hover{background:#ffefeb;color:#a52a21}
+.voiceNotice{order:10;flex:0 0 100%;display:flex;align-items:center;gap:3px 14px;flex-wrap:wrap;color:var(--label,#354840);font-size:14px;line-height:1.45}
+.voiceNotice button{min-height:36px;font-weight:560;color:var(--green,#087745);text-align:left}
+.voiceNotice button:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){.voiceButton{padding:0}.voiceButton span{display:none}}

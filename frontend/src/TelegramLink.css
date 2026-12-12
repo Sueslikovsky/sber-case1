@@ -1,0 +1,13 @@
+.pulseTg{min-width:0;max-width:100%;margin:12px 0;color:#163f35}
+.pulseTg .pulseTgToggle,.pulseTg .pulseTgCopy{display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.4;font-weight:600;color:#097848;min-height:38px;transition:color .2s,background-color .2s}
+.pulseTg .pulseTgToggle:hover{color:#06452a}
+.pulseTg .pulseTgBody{position:relative;max-width:695px;box-sizing:border-box;padding:16px 38px 16px 18px;background:#eff8f2;border-radius:14px}
+.pulseTg .pulseTgBody p{margin:0 0 10px;font-size:15px;color:#23483d;line-height:1.5;overflow-wrap:anywhere}
+.pulseTg .pulseTgBody a{font-weight:600;color:#00663c;text-decoration:underline}
+.pulseTg .pulseTgClose{position:absolute;top:8px;right:5px;width:32px;height:32px;color:#386251}
+.pulseTg .pulseTgRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pulseTg .pulseTgCopy{color:white;background:#067244;border-radius:10px;padding:8px 13px;font-size:14px}
+.pulseTg .pulseTgCopy:hover{background:#005535}
+.pulseTg .pulseTgRow input{box-sizing:border-box;min-width:0;flex:1 1 310px;width:100%;font:14px/1.5 Consolas,monospace;letter-spacing:0;border:1px solid #bdd8c7;border-radius:10px;background:white;padding:8px;color:#113e2b}
+.pulseTg .pulseTgBody small{display:block;color:#466654;font-size:13px;margin:9px 0 0}
+.pulseTg .pulseTgBody [role=status]{margin:8px 0 0;color:#8e4218}

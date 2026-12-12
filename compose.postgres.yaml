@@ -1,0 +1,13 @@
+# Settings inherited by app in compose.yaml. The PostgreSQL service lives in compose.database.yaml.
+services:
+  app:
+    extends:
+      file: compose.gigachat.yaml
+      service: app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    secrets:
+      - postgres_password
+    environment:
+      PULSE_CABINET_POSTGRES: "host=postgres port=5432 dbname=pulse user=pulse"

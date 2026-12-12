@@ -1,0 +1,28 @@
+name: pulse-gallery
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pulse
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${PULSE_DB_PORT:-55433}:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pulse", "-d", "pulse", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 4s
+      start_period: 12s
+      retries: 20
+
+volumes:
+  postgres_data:
+
+secrets:
+  postgres_password:
+    environment: PULSE_DB_PASSWORD

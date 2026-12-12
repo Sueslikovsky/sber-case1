@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Кампус · Встраивание Пульса</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9eeeb;color:#17302a;font:16px/1.45 'Segoe UI',Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+header{background:#16322f;color:white;display:flex;align-items:center;justify-content:space-between;padding:11px 3%;gap:14px}
+strong{font-size:21px}span,small{font-size:14px}
+main{display:grid;grid-template-columns:minmax(185px,17vw) minmax(0,1fr);gap:clamp(16px,2.4vw,36px);padding:clamp(12px,2.5vh,24px) 3%;min-height:0}
+#helper{overflow:hidden;background:#f4f5f2;border-radius:18px;min-height:0}
+#helper iframe{min-height:0!important}
+aside{overflow:auto;overflow-wrap:anywhere;align-self:start;max-height:100%;padding:12px 0}
+h1,p,dl{margin:0}
+h1{font-size:clamp(21px,1.8vw,27px);line-height:1.15;letter-spacing:-.8px;margin:6px 0}
+small{color:#50645c}p,dl{font-size:15px}
+dl,#choice{border-top:1px solid #c6d4cc;margin-top:18px;padding-top:14px}
+dl div{display:flex;justify-content:space-between;gap:6px;margin-bottom:6px}
+dd{margin:0;font-weight:600;white-space:nowrap}#choice{color:#09643c;font-weight:600}
+@media(max-width:850px){
+  header{padding:8px 14px}header strong{font-size:18px}header span{font-size:13px}
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px}
+  aside{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;padding:1px 5px}
+  aside small,aside p:not(#choice),dl{display:none}
+  h1{font-size:17px;margin:0}#choice{font-size:14px;border:0;padding:0;margin:0}
+  #helper{border-radius:13px}
+}
+@media(max-height:460px){header{display:none}body{grid-template-rows:minmax(0,1fr)}main{padding:4px}aside{padding-block:0}}
+@media(max-width:335px){main{padding-inline:0}#helper{border-radius:0}}
+</style></head>
+<body><header><strong>Кампус</strong><span>Пример внешней платформы</span></header>
+<main>
+  <aside>
+    <small>Профиль студента</small>
+    <h1>Бизнес-информатика</h1>
+    <p>3 курс · проект в Excel</p>
+    <dl aria-label="Результаты тестов">
+      <div><dt>Логика</dt><dd>8 из 10</dd></div>
+      <div><dt>Работа с числами</dt><dd>9 из 12</dd></div>
+    </dl>
+    <p id="choice" role="status">Направление ещё не выбрано</p>
+  </aside>
+  <div id="helper"></div>
+</main>
+<script src="/pulse-widget.js"></script>
+<script>
+PulseAssistant.mount(document.getElementById('helper'),{
+  profile:{area:'Бизнес-информатика',year:'3',project:'Сводные таблицы в Excel для студенческого проекта',logic:8,numeric:9},
+  onChoice:role=>document.getElementById('choice').textContent='Выбрано · '+role.title+' · '+role.materialIds.length+' материала'
+})
+</script></body></html>

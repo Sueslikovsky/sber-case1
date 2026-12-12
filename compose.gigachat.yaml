@@ -1,0 +1,14 @@
+services:
+  app:
+    secrets:
+      - gigachat_credentials
+      - gigachat_access_token
+    environment:
+      GIGACHAT_SCOPE: "${GIGACHAT_SCOPE:-GIGACHAT_API_PERS}"
+      GIGACHAT_MODEL: "${GIGACHAT_MODEL:-GigaChat}"
+
+secrets:
+  gigachat_credentials:
+    environment: GIGACHAT_CREDENTIALS
+  gigachat_access_token:
+    environment: GIGACHAT_ACCESS_TOKEN

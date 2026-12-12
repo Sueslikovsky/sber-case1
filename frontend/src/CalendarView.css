@@ -1,0 +1,69 @@
+.calendarPage{width:min(1210px,91vw);margin:0 auto 34px}
+.calendarPage nav,.calendarTitle,.calendarPage nav a{display:flex;align-items:center}
+.calendarPage nav{justify-content:space-between;border-bottom:1px solid var(--edge);min-height:75px;flex-wrap:wrap;gap:14px;padding:12px 0}
+.calendarTools{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.calendarTools button:not(.send){color:var(--green);font-weight:550}
+.calendarPage .calendarHint{overflow-wrap:anywhere}
+@media(max-width:550px){.calendarPage .calendarTools{font-size:14px;gap:10px 16px}.calendarTools .send{font-size:14px;padding:0 12px}.calendarTitle{margin:18px 0 7px}}
+.calendarTitle{gap:14px;margin:34px 0 7px}
+.calendarTitle h1{font-size:clamp(32px,3vw,46px);letter-spacing:-.045em;font-weight:630;line-height:1.2}
+.calendarHint{color:var(--muted);font-size:17px;margin:0 0 38px}
+.calendarPage nav a,.icsViewer aside a{color:var(--green);font-weight:550;gap:7px;text-decoration:none}
+.calendarPage nav a:hover,.icsViewer aside a:hover{text-decoration:underline;text-underline-offset:3px}
+.icsViewer{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr);gap:22px clamp(22px,3vw,48px);align-items:start}
+.icsViewer .month{min-width:0;--fc-border-color:#dbe5e0;--fc-event-bg-color:#087745;--fc-event-border-color:#087745;--fc-today-bg-color:#eff7f3}
+.icsViewer .fc .fc-button-primary{background:var(--tint);border:none;color:var(--green);box-shadow:none;padding:7px 11px}
+.icsViewer .fc .fc-button-primary:hover{background:#d7f0e2}
+.icsViewer .fc .fc-toolbar-title{font-size:22px;letter-spacing:-.03em}
+.icsViewer .fc .fc-toolbar-title:first-letter{text-transform:uppercase}
+.icsViewer .fc .fc-toolbar.fc-header-toolbar{margin-bottom:16px}
+.icsViewer .fc table{font-size:15px}
+.icsViewer .fc .fc-col-header-cell-cushion{color:var(--muted);font-weight:480;text-transform:uppercase;font-size:13px;padding:8px 0}
+.icsViewer .fc .fc-daygrid-day-number{padding:7px 10px}
+.icsViewer .fc .fc-daygrid-day-frame{min-height:78px}
+.icsViewer .fc .fc-daygrid-block-event{border-radius:7px;padding:5px 8px;cursor:pointer;font-size:14px}
+.icsViewer .fc .fc-event-title{font-weight:530;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icsViewer aside{border-top:3px solid var(--green);padding-top:18px;outline-offset:6px;min-width:0}
+.icsViewer aside small{font-size:15px;color:var(--green);font-weight:560}
+.icsViewer aside h2{margin:8px 0 12px;font-size:clamp(21px,1.8vw,26px)}
+.icsViewer aside p,.icsViewer aside li{font-size:16px;line-height:1.46;color:var(--label);margin:0 0 9px}
+.icsViewer aside a svg{vertical-align:middle}
+.icsViewer aside h3{margin:21px 0 12px;border-top:1px solid var(--edge);padding-top:17px;letter-spacing:-.4px;font-size:18px}
+.icsViewer ol{padding-left:22px;margin:0}
+.icsViewer li::marker{font-weight:600;color:var(--green)}
+.icsViewer li a{overflow-wrap:anywhere}
+.icsChecked{display:block;color:var(--green);font-weight:600;font-size:14px}
+.localCalendar{grid-column:1/-1;color:var(--muted);font-size:13px}
+@media(max-width:850px){.icsViewer{grid-template-columns:minmax(0,1fr)}.icsViewer .fc .fc-daygrid-day-frame{min-height:54px}.calendarHint{margin-bottom:24px}.calendarPage nav{min-height:57px}.icsViewer .fc .fc-toolbar-title{font-size:18px}.icsViewer .fc .fc-daygrid-day-number{font-size:13px;padding:4px 7px}.icsViewer .fc .fc-daygrid-block-event{font-size:12px;padding:2px 6px}.icsViewer .fc .fc-toolbar.fc-header-toolbar{margin-bottom:10px}}
+
+/* The independent preview shares CalendarView with the main product. */
+.calendarPage{--green:#0e7546;--button:var(--green);--muted:#52605b;--tint:#e0f3e7;margin-bottom:16px}
+.calendarPage nav{min-height:60px;padding:8px 0}
+.calendarPage nav a,.calendarTools button{min-height:42px}
+.calendarPage nav button+button:before{display:none}
+.calendarPage .calendarTitle{margin:21px 0 5px;gap:10px}
+.calendarPage .calendarTitle h1{font-size:clamp(29px,2.6vw,38px)}
+.calendarPage .calendarHint{margin-bottom:21px;font-size:16px}
+.calendarPage .icsViewer{row-gap:14px}
+.calendarPage .icsViewer aside{padding-top:12px}
+.calendarPage .icsViewer aside h2{margin:5px 0 8px;line-height:1.23}
+.calendarPage .icsViewer aside h3{margin:12px 0 8px;padding-top:12px}
+.calendarPage .icsViewer aside li{margin-bottom:6px}
+.calendarPage .icsViewer .fc .fc-daygrid-day-frame{min-height:clamp(62px,8.5vh,84px)}
+.calendarPage .icsViewer .fc .fc-button-primary:focus-visible,.calendarPage :is(button,a):focus-visible{outline:3px solid #196acb;outline-offset:3px}
+@media(max-width:850px){
+  .calendarPage{width:min(650px,calc(100% - 32px))}
+  .calendarPage .calendarTitle{margin-top:13px}
+  .calendarPage .calendarTitle img{height:30px}
+  .calendarPage .calendarHint{font-size:14px;margin-bottom:15px}
+  .calendarPage .icsViewer .fc .fc-daygrid-day-frame{min-height:clamp(44px,6.1vh,62px)}
+  .calendarPage .icsViewer .fc .fc-col-header-cell-cushion{padding:4px 0}
+  .calendarPage nav{gap:4px 10px;padding-block:5px;white-space:normal}
+  .calendarPage .calendarTools{column-gap:10px;justify-content:space-between}
+  .calendarPage .calendarTools .send{gap:6px;padding:0 10px}
+}
+@media(max-width:520px){.calendarPage .calendarTools{width:100%}}
+@media(max-width:355px){
+  .calendarPage .calendarTools :is(a,button){font-size:13px;letter-spacing:-.3px}
+  .calendarPage .calendarTools svg{display:none}
+}

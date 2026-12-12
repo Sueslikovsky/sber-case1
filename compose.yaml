@@ -1,0 +1,117 @@
+name: pulse-gallery
+
+x-runtime: &runtime
+  build:
+    context: .
+    dockerfile: Dockerfile
+  init: true
+  restart: unless-stopped
+  # Docker Desktop creates environment-backed secrets in /run/secrets.
+  # The image files stay root-owned and the application runs as UID 10001.
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=96m
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  # A new .env timestamp refreshes application services without resetting the database.
+  labels:
+    ru.pulse.launch: "${PULSE_LAUNCH_ID:-compose}"
+
+services:
+  postgres:
+    extends:
+      file: compose.database.yaml
+      service: postgres
+
+  app:
+    <<: *runtime
+    extends:
+      file: compose.postgres.yaml
+      service: app
+    ports:
+      - "127.0.0.1:${PULSE_PORT:-8784}:8783"
+    environment:
+      PULSE_TELEGRAM_USERNAME: "${PULSE_TELEGRAM_USERNAME:-}"
+      PULSE_PUBLIC_BASE_URL: "${PULSE_PUBLIC_BASE_URL:-}"
+      PULSE_EMBED_ORIGINS: "${PULSE_EMBED_ORIGINS:-}"
+      PULSE_SESSION_TOKEN_LIMIT: "${PULSE_SESSION_TOKEN_LIMIT:-8000}"
+      PULSE_PRICE_PER_1K: "${PULSE_PRICE_PER_1K:-0}"
+      PULSE_CACHE_TTL: "${PULSE_CACHE_TTL:-300}"
+      PULSE_VOICE_CACHE: /opt/pulse/backend/.runtime/voice-cache
+    volumes:
+      - ./backend/.runtime:/opt/pulse/backend/.runtime
+      - notify_channel:/opt/pulse/backend/.runtime/notify:ro
+      - ./backend/voice-models:/opt/pulse/backend/voice-models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8783/api/health', timeout=7).close()"]
+      interval: 10s
+      timeout: 8s
+      start_period: 12s
+      retries: 5
+
+  telegram:
+    <<: *runtime
+    # The single-use /link route accepts loopback clients only.
+    network_mode: "service:app"
+    depends_on:
+      app:
+        condition: service_healthy
+        restart: true
+    secrets:
+      - telegram_token
+    volumes:
+      - notify_channel:/opt/pulse/backend/.runtime/notify
+    environment: &bot-settings
+      PULSE_PUBLIC_BASE_URL: "${PULSE_PUBLIC_BASE_URL:-}"
+      PULSE_TELEGRAM_NAME: "${PULSE_TELEGRAM_NAME:-}"
+      PULSE_TELEGRAM_SHORT_DESCRIPTION: "${PULSE_TELEGRAM_SHORT_DESCRIPTION:-}"
+      PULSE_TELEGRAM_DESCRIPTION: "${PULSE_TELEGRAM_DESCRIPTION:-}"
+    command: ["pulse_bot.py", "run", "--port", "8783", "--wait-for-token"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; import sys; s=Path('/tmp/pulse-bot-state').read_text(); print(s); sys.exit(0 if s in ('ready','waiting_token') else 1)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  bot-tools:
+    <<: *runtime
+    profiles: [tools]
+    restart: "no"
+    environment: *bot-settings
+    secrets: [telegram_token]
+    command: ["pulse_bot.py", "preview"]
+
+  documents:
+    <<: *runtime
+    profiles: [documents]
+    ports:
+      - "127.0.0.1:8794:8783"
+    environment:
+      PULSE_EVENTS_PATH: /opt/pulse/backend/events-document-demo.json
+      PULSE_VOICE_CACHE: /opt/pulse/backend/.runtime/voice-cache
+    volumes:
+      - documents_data:/opt/pulse/backend/.runtime
+      - ./backend/voice-models:/opt/pulse/backend/voice-models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8783/api/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 12s
+      retries: 5
+
+volumes:
+  postgres_data:
+  documents_data:
+  notify_channel:
+
+secrets:
+  postgres_password:
+    environment: PULSE_DB_PASSWORD
+  telegram_token:
+    environment: PULSE_TELEGRAM_TOKEN
+  gigachat_credentials:
+    environment: GIGACHAT_CREDENTIALS
+  gigachat_access_token:
+    environment: GIGACHAT_ACCESS_TOKEN

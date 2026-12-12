@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Пульс · Моя карьера",
+  "short_name": "Пульс",
+  "description": "Карьерный помощник для школьников и студентов",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#087745",
+  "background_color": "#f4f5f2",
+  "icons": [
+    {"src": "/pulse-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/pulse-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/pulse-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

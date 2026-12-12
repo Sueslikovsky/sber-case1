@@ -1,0 +1,1630 @@
+[
+  {
+    "id": "hse-spb-economicdata",
+    "title": "Аналитика в экономике",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/economicdata/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance",
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-bi",
+    "title": "Бизнес-информатика",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/bi/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "systems",
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-bi",
+    "title": "Бизнес-информатика",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/bi/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "systems",
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-compsocsci",
+    "title": "Вычислительные социальные науки",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/compsocsci/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people",
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-digitalcomm",
+    "title": "Глобальные цифровые коммуникации",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/digitalcomm/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": true
+  },
+  {
+    "id": "hse-msk-gmu",
+    "title": "Государственное и муниципальное управление",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/gmu/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-design",
+    "title": "Дизайн",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://design.hse.ru/ba/program/design",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "design"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-designs",
+    "title": "Дизайн",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/designs/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "design"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-nn-nndesign",
+    "title": "Дизайн",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://design.hse.ru/dir/nndesign",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "design"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-perm-design",
+    "title": "Дизайн",
+    "university": "НИУ ВШЭ",
+    "city": "Пермь",
+    "level": "Бакалавриат",
+    "url": "https://perm.hse.ru/ba/design/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "design"
+    ],
+    "partner": false,
+    "online": true
+  },
+  {
+    "id": "hse-msk-drip",
+    "title": "Дизайн и разработка информационных продуктов",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/drip/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "design",
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-journ",
+    "title": "Журналистика",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/journ/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-nn-ibc",
+    "title": "Иностранные языки и межкультурная бизнес-коммуникация",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://nnov.hse.ru/ba/ibc/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "service"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-lang",
+    "title": "Иностранные языки и межкультурная коммуникация",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/lang/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "service"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-perm-communication",
+    "title": "Иностранные языки и межкультурная коммуникация в бизнесе",
+    "university": "НИУ ВШЭ",
+    "city": "Пермь",
+    "level": "Бакалавриат",
+    "url": "https://perm.hse.ru/ba/communication/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "service"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-isct",
+    "title": "Информатика и вычислительная техника",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/isct/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "dev",
+      "systems",
+      "robot"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-is",
+    "title": "Информационная безопасность",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/is/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "security"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-film",
+    "title": "Кинопроизводство",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/film/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-cosec",
+    "title": "Компьютерная безопасность",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Специалитет",
+    "url": "https://www.hse.ru/ba/cosec/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "security"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-compds",
+    "title": "Компьютерные науки и анализ данных",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/compds/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "data"
+    ],
+    "partner": false,
+    "online": true
+  },
+  {
+    "id": "hse-nn-cst",
+    "title": "Компьютерные науки и технологии",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://nnov.hse.ru/ba/cst/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "dev",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-ivtech",
+    "title": "Компьютерные технологии, системы и сети",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/ivtech/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "systems",
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-marketing",
+    "title": "Маркетинг и рыночная аналитика",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/marketing/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content",
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-media",
+    "title": "Медиакоммуникации",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/media/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-mediacom",
+    "title": "Медиакоммуникации",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/mediacom/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-interbac",
+    "title": "Международная программа по бизнесу и экономике",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/interbac/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance",
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-nn-interbac",
+    "title": "Международная программа по бизнесу и экономике",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://nnov.hse.ru/ba/interbac/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance",
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-perm-interbac",
+    "title": "Международная программа по бизнесу и экономике",
+    "university": "НИУ ВШЭ",
+    "city": "Пермь",
+    "level": "Бакалавриат",
+    "url": "https://perm.hse.ru/ba/interbac/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance",
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-icef",
+    "title": "Международная программа по экономике и финансам",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/icef/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-ib",
+    "title": "Международный бизнес",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/ib/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "service",
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-perm-creativebac",
+    "title": "Менеджмент в креативных индустриях",
+    "university": "НИУ ВШЭ",
+    "city": "Пермь",
+    "level": "Бакалавриат",
+    "url": "https://perm.hse.ru/ba/creativebac/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people",
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-we",
+    "title": "Мировая экономика",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/we/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-am",
+    "title": "Прикладная математика",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/am/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-ami",
+    "title": "Прикладная математика и информатика",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/ami/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data",
+      "dev"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "hse-spb-appmath",
+    "title": "Прикладная математика и информатика",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/appmath/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "data",
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-data",
+    "title": "Прикладной анализ данных",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/data/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-dataanalytics",
+    "title": "Прикладной анализ данных и искусственный интеллект",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/dataanalytics/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-gamedev",
+    "title": "Программирование и инжиниринг компьютерных игр",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/gamedev/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-se",
+    "title": "Программная инженерия",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/se/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "dev",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-perm-ssadp",
+    "title": "Программные системы и автоматизация процессов разработки",
+    "university": "НИУ ВШЭ",
+    "city": "Пермь",
+    "level": "Бакалавриат",
+    "url": "https://perm.hse.ru/ba/ssadp/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "dev",
+      "qa"
+    ],
+    "partner": false,
+    "online": true
+  },
+  {
+    "id": "hse-msk-dirs",
+    "title": "Проектирование интеллектуальных робототехнических систем",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/dirs/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "robot"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-psy",
+    "title": "Психология",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/psy/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-perm-isystems",
+    "title": "Разработка информационных систем для бизнеса",
+    "university": "НИУ ВШЭ",
+    "city": "Пермь",
+    "level": "Бакалавриат",
+    "url": "https://perm.hse.ru/ba/isystems/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "systems",
+      "dev",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-ad",
+    "title": "Реклама и связи с общественностью",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/ad/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content",
+      "service"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-nes",
+    "title": "Совместная программа по экономике НИУ ВШЭ и РЭШ",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/nes/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-philology",
+    "title": "Современная филология",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/philology/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-soc",
+    "title": "Социология",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/soc/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-soc",
+    "title": "Социология и социальная информатика",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/soc/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people",
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-producer",
+    "title": "Стратегия и продюсирование в коммуникациях",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/producer/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-tld",
+    "title": "Тексты, языки и цифровые инструменты",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/tld/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-dat",
+    "title": "Технологии анализа данных в бизнесе",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/dat/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "data",
+      "people"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-nn-ait",
+    "title": "Технологии искусственного и дополненного интеллекта",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://nnov.hse.ru/ba/ait/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-bba",
+    "title": "Управление бизнесом",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/bba/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people",
+      "service"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-business",
+    "title": "Управление бизнесом",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/business/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people",
+      "service"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-perm-businessonline",
+    "title": "Управление бизнесом",
+    "university": "НИУ ВШЭ",
+    "city": "Пермь",
+    "level": "Бакалавриат",
+    "url": "https://perm.hse.ru/ba/businessonline/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people",
+      "service"
+    ],
+    "partner": false,
+    "online": true
+  },
+  {
+    "id": "hse-spb-gmu",
+    "title": "Управление и аналитика в государственном секторе",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/gmu/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people",
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-tim",
+    "title": "Управление технологическими инновациями",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/tim/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people"
+    ],
+    "partner": false,
+    "online": true
+  },
+  {
+    "id": "hse-msk-digital",
+    "title": "Управление цифровым продуктом",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/digital/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "people",
+      "systems"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-philology",
+    "title": "Филология",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/philology/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-nn-philology",
+    "title": "Филология",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://nnov.hse.ru/ba/philology/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-nn-math",
+    "title": "Фундаментальная и прикладная математика",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://nnov.hse.ru/ba/math/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-nn-dm",
+    "title": "Цифровой маркетинг",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://nnov.hse.ru/ba/dm/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "content"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-it",
+    "title": "Цифровые технологии и телекоммуникации",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/it/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "systems"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-economics",
+    "title": "Экономика",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/economics/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-eda",
+    "title": "Экономика и анализ данных",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/eda/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance",
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-stat",
+    "title": "Экономика и статистика",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/stat/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance",
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-ea",
+    "title": "Экономический анализ",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/ea/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "finance"
+    ],
+    "partner": false,
+    "online": true
+  },
+  {
+    "id": "hse-msk-law",
+    "title": "Юриспруденция",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/law/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "law"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-spb-law",
+    "title": "Юриспруденция",
+    "university": "НИУ ВШЭ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spb.hse.ru/ba/law/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "law"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-nn-law",
+    "title": "Юриспруденция",
+    "university": "НИУ ВШЭ",
+    "city": "Нижний Новгород",
+    "level": "Бакалавриат",
+    "url": "https://nnov.hse.ru/ba/law/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "law"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-perm-law",
+    "title": "Юриспруденция",
+    "university": "НИУ ВШЭ",
+    "city": "Пермь",
+    "level": "Бакалавриат",
+    "url": "https://perm.hse.ru/ba/law/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "law"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "hse-msk-dlawyer",
+    "title": "Юриспруденция: цифровой юрист",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/dlawyer/",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://www.hse.ru/education/bachelor/",
+    "groups": [
+      "law"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-ai",
+    "title": "AI360: ML Native",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/ai",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "itmo-programming",
+    "title": "Компьютерные технологии",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/programming",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "dev",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-aiengineer",
+    "title": "Инженерия искусственного интеллекта",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/aiengineer",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "data",
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-urbanistics",
+    "title": "Урбанистика и анализ городских данных",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/urbanistics",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "data"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-computer_systems",
+    "title": "Компьютерные системы и технологии",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/computer_systems",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "systems",
+      "robot",
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-software_engineering",
+    "title": "Разработка программного обеспечения / Software Engineering",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/software_engineering",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "dev",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-cloud",
+    "title": "Управление эксплуатацией систем ИИ",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/cloud",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "systems",
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-design",
+    "title": "Компьютерные технологии в дизайне",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/design",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "design"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-neurotechnologies",
+    "title": "Нейротехнологии и программирование",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/neurotechnologies",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-system_software",
+    "title": "Системная программная инженерия",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/system_software",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "dev",
+      "systems",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-information_security",
+    "title": "Технологии защиты информации",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/information_security",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "security"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-devops",
+    "title": "Автоматизация разработки и управления информационными системами",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/devops",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "dev",
+      "systems",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-gamedev",
+    "title": "Технологии разработки компьютерных игр",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/gamedev",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-robotics_ai",
+    "title": "Робототехника и искусственный интеллект",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/robotics_ai",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "robot"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "itmo-wireless",
+    "title": "Беспроводные технологии",
+    "university": "ИТМО",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://abit.itmo.ru/program/bachelor/wireless",
+    "admission": "https://abit.itmo.ru/bachelor",
+    "source": "https://abit.itmo.ru/programs/bachelor",
+    "groups": [
+      "robot",
+      "systems"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "urfu-se",
+    "title": "Программная инженерия",
+    "university": "УрФУ",
+    "city": "Екатеринбург",
+    "level": "Бакалавриат",
+    "url": "https://priem-rtf.urfu.ru/program/programmnaya-inzheneriya/",
+    "admission": "https://priem-rtf.urfu.ru/",
+    "source": "https://priem-rtf.urfu.ru/program/programmnaya-inzheneriya/",
+    "groups": [
+      "dev",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "urfu-is",
+    "title": "Информатика и вычислительная техника",
+    "university": "УрФУ",
+    "city": "Екатеринбург",
+    "level": "Бакалавриат",
+    "url": "https://priem-rtf.urfu.ru/program/informatics-and-computers/",
+    "admission": "https://priem-rtf.urfu.ru/",
+    "source": "https://priem-rtf.urfu.ru/program/informatics-and-computers/",
+    "groups": [
+      "dev",
+      "robot",
+      "systems"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "urfu-ap",
+    "title": "Прикладная информатика",
+    "university": "УрФУ",
+    "city": "Екатеринбург",
+    "level": "Бакалавриат",
+    "url": "https://priem-rtf.urfu.ru/program/applied-informatics/",
+    "admission": "https://priem-rtf.urfu.ru/",
+    "source": "https://priem-rtf.urfu.ru/program/applied-informatics/",
+    "groups": [
+      "systems",
+      "dev"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "urfu-sec",
+    "title": "Информационная безопасность телекоммуникационных систем",
+    "university": "УрФУ",
+    "city": "Екатеринбург",
+    "level": "Специалитет",
+    "url": "https://priem-rtf.urfu.ru/program/information-security-telecommunication-systems/",
+    "admission": "https://priem-rtf.urfu.ru/",
+    "source": "https://priem-rtf.urfu.ru/program/information-security-telecommunication-systems/",
+    "groups": [
+      "security"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "urfu-alg",
+    "title": "Алгоритмы искусственного интеллекта",
+    "university": "УрФУ",
+    "city": "Екатеринбург",
+    "level": "Бакалавриат",
+    "url": "https://priem-rtf.urfu.ru/program/artificial-intelligence-algorithms/",
+    "admission": "https://priem-rtf.urfu.ru/",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "urfu-ai",
+    "title": "Прикладной искусственный интеллект",
+    "university": "УрФУ",
+    "city": "Екатеринбург",
+    "level": "Бакалавриат",
+    "url": "https://priem-rtf.urfu.ru/program/prikladnoi-iskusstvennyi-intellekt/",
+    "admission": "https://priem-rtf.urfu.ru/",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "mephi-128",
+    "title": "Информатика и вычислительная техника",
+    "university": "НИЯУ МИФИ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/programs/all/view/128",
+    "admission": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/programs/all",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "dev",
+      "systems",
+      "robot"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "mephi-130",
+    "title": "Программная инженерия",
+    "university": "НИЯУ МИФИ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/programs/all/view/130",
+    "admission": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/programs/all",
+    "source": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/programs/all",
+    "groups": [
+      "dev",
+      "qa"
+    ],
+    "partner": false,
+    "online": false
+  },
+  {
+    "id": "mephi-136",
+    "title": "Информационная безопасность",
+    "university": "НИЯУ МИФИ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/programs/all/view/136",
+    "admission": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/programs/all",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "security"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "mipt-hsse",
+    "title": "Высшая школа программной инженерии",
+    "university": "МФТИ",
+    "city": "Долгопрудный",
+    "level": "Бакалавриат",
+    "url": "https://hsse.mipt.ru",
+    "admission": "https://pk.mipt.ru/",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "dev",
+      "qa"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "mipt-ai",
+    "title": "AI360: Передовые методы искусственного интеллекта",
+    "university": "МФТИ",
+    "city": "Долгопрудный",
+    "level": "Бакалавриат",
+    "url": "https://mipt.ru/sveden/education/programs/ai360-peredovye-metody-iskusstvennogo-intellekta-fpmi-01.03.02.html",
+    "admission": "https://pk.mipt.ru/",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "mipt-ami",
+    "title": "Прикладная математика и информатика",
+    "university": "МФТИ",
+    "city": "Долгопрудный",
+    "level": "Бакалавриат",
+    "url": "https://mipt.ru/sveden/education/programs/prikladnaya-matematika-i-informatika-fpmi-01.03.02.html",
+    "admission": "https://pk.mipt.ru/",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data",
+      "dev"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "hse-ai",
+    "title": "ИИ360: Инженерия искусственного интеллекта",
+    "university": "НИУ ВШЭ",
+    "city": "Москва",
+    "level": "Бакалавриат",
+    "url": "https://www.hse.ru/ba/ami/aieng",
+    "admission": "https://ba.hse.ru/trajectory",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "spbu-ml",
+    "title": "AI360: Математика машинного обучения",
+    "university": "СПбГУ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spbu.ru/postupayushchim/programms/bakalavriat/ai360-matematika-mashinnogo-obucheniya",
+    "admission": "https://www.gosuslugi.ru/vuzonline",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "spbu-ami",
+    "title": "Прикладная математика, программирование и искусственный интеллект",
+    "university": "СПбГУ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://spbu.ru/postupayushchim/programms/bakalavriat/prikladnaya-matematika-programmirovanie-i-iskusstvennyy",
+    "admission": "https://www.gosuslugi.ru/vuzonline",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data",
+      "dev"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "spbpu-ai",
+    "title": "Системы искусственного интеллекта и суперкомпьютерные технологии",
+    "university": "СПбПУ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://dep.spbstu.ru/edu/02.03.01/02.03.01_01/",
+    "admission": "https://www.spbstu.ru/applicants/admissions/",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "spbpu-info",
+    "title": "Интеллектуальные информационные системы и обработка данных",
+    "university": "СПбПУ",
+    "city": "Санкт-Петербург",
+    "level": "Бакалавриат",
+    "url": "https://dep.spbstu.ru/edu/02.03.03/02.03.03_01/",
+    "admission": "https://www.spbstu.ru/applicants/admissions/",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data",
+      "systems"
+    ],
+    "partner": true,
+    "online": false
+  },
+  {
+    "id": "innopolis-data",
+    "title": "AI360: Инженерия данных",
+    "university": "Университет Иннополис",
+    "city": "Иннополис",
+    "level": "Бакалавриат",
+    "url": "https://apply.innopolis.university/bachelors/AI-360/",
+    "admission": "https://apply.innopolis.university/bachelors/",
+    "source": "https://student.sber.ru/educational-programs",
+    "groups": [
+      "data"
+    ],
+    "partner": true,
+    "online": false
+  }
+]

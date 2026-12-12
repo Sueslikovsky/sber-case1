@@ -1,0 +1,11 @@
+# The recognizer validates the original bytes by SHA-256, including line endings.
+/backend/voice-models/gigaam-v4-ctc-e2e/model.int8.onnx filter=lfs diff=lfs merge=lfs -text
+/backend/voice-models/gigaam-v4-ctc-e2e/tokens.txt -text
+*.zip binary
+*.wav binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

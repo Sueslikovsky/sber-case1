@@ -1,0 +1,50 @@
+{"id":1,"type":"role","query":"Искать закономерности в данных","expected":["3"],"exclude":["30"]}
+{"id":2,"type":"role","query":"Мне близко трудовое право. Хочу анализировать договоры","expected":["30"]}
+{"id":3,"type":"role","query":"Писать код на Java и собирать серверные приложения","expected":["9"]}
+{"id":4,"type":"role","query":"Хочу заниматься автоматизацией сборки и CI/CD","expected":["6"]}
+{"id":5,"type":"role","query":"Хочу искать дефекты в приложениях и описывать ошибки","expected":["15"]}
+{"id":6,"type":"role","query":"Интересуют воронки продаж и помощь клиентам","expected":["1"]}
+{"id":7,"type":"role","query":"Вместо дизайна хочу анализировать цифры с помощью Power BI","expected":["3"]}
+{"id":8,"type":"role","query":"Я не люблю аналитику, мечтаю рисовать баннеры","expected":["18"],"exclude":["3","2"]}
+{"id":9,"type":"role","query":"Люди говорят, что девушки должны работать в HR. Я хочу собирать роботов","expected":["33"],"exclude":["8"]}
+{"id":10,"type":"role","query":"Не хочу JavaScript. Нравится чинить прототипы в Figma","expected":["16"],"exclude":["10"]}
+{"id":11,"type":"role","query":"Хочу научиться составлять финансовые бюджеты","expected":["36"]}
+{"id":12,"type":"role","query":"Интересует цифровой маркетинг","expected":["26"]}
+{"id":13,"type":"role","query":"Нравится программировать на Swift для iPhone","expected":["28"]}
+{"id":14,"type":"role","query":"Хочу разрабатывать на Kotlin","expected":["27"]}
+{"id":15,"type":"role","query":"Мне ближе анализ портфеля ценных бумаг на бирже","expected":["11"]}
+{"id":16,"type":"role","query":"Мне интересны макросы и отчёты в Excel","expected":["2"]}
+{"id":17,"type":"role","query":"Хочу устраивать собеседования с кандидатами","expected":["8"]}
+{"id":18,"type":"role","query":"Нравится собирать данные из разных источников для хранилища","expected":["4"]}
+{"id":19,"type":"role","query":"Люблю писать тексты для соцсетей","expected":["24"]}
+{"id":20,"type":"role","query":"Интересует системный анализ. Могу рисовать диаграммы UML","expected":["35"]}
+{"id":21,"type":"role","query":"Хочу стать бизнес-аналитиком, проводить интервью с пользователями","expected":["17"]}
+{"id":22,"type":"role","query":"Работать с компьютерным зрением и OpenCV","expected":["32"]}
+{"id":23,"type":"role","query":"Обучать нейронные сети и делать прогнозы","expected":["5"]}
+{"id":24,"type":"role","query":"Интересуюсь выдачей кредитов и оценкой заёмщиков","expected":["25"]}
+{"id":25,"type":"role","query":"Хочу заниматься ручным тестированием приложений","expected":["34"]}
+{"id":26,"type":"role","query":"Хочу собирать многостраничные сайты на React","expected":["10"]}
+{"id":27,"type":"role","query":"Нравится настраивать мониторинг сервисов","expected":["19"]}
+{"id":28,"type":"role","query":"Пока не умею программировать, но хочу создавать сервисы на Python","expected":["14"]}
+{"id":29,"type":"role","query":"Мне интересна оценка производительности приложений под нагрузкой","expected":["29"]}
+{"id":30,"type":"role","query":"Хочу проектировать печатные платы и подключать датчики к микроконтроллеру","expected":["31"]}
+{"id":31,"type":"item","query":"Формулы Power Query в Excel","expected":["dev-91"]}
+{"id":32,"type":"item","query":"Запрос с DATETRUNC в SQL","expected":["dev-156"]}
+{"id":33,"type":"item","query":"Python и библиотека matplotlib","expected":["dev-228"]}
+{"id":34,"type":"item","query":"Покажи видео про кредитную историю","expected":["dev-578"]}
+{"id":35,"type":"item","query":"Дай статью о Django и распознавании лиц","expected":["dev-85"]}
+{"id":36,"type":"item","query":"Аудио про честные продажи","expected":["dev-505"]}
+{"id":37,"type":"item","query":"Как пользоваться Git","expected":["dev-370"]}
+{"id":38,"type":"item","query":"DAX для расчёта рабочих дней","expected":["dev-204"]}
+{"id":39,"type":"item","query":"Как подготовить кандидата к собеседованию","expected":["dev-609"]}
+{"id":40,"type":"item","query":"Нужны материалы по критическому мышлению","expected":["dev-362"]}
+{"id":41,"type":"item","query":"Основы уголовного законодательства","expected":["dev-494"]}
+{"id":42,"type":"item","query":"Видео про финансовую отчетность","expected":["dev-325","dev-338"]}
+{"id":43,"type":"item","query":"Поиск файлов в Sharepoint","expected":["dev-206"]}
+{"id":44,"type":"item","query":"Анализ геоданных в QGIS","expected":["dev-81"]}
+{"id":45,"type":"gap","query":"Стажировка по аналитике данных","expected":[]}
+{"id":46,"type":"gap","query":"Вакансии для разработчиков Python","expected":[]}
+{"id":47,"type":"gap","query":"Видео о биологии единорогов","expected":[]}
+{"id":48,"type":"gap","query":"Материалы по проектированию дирижаблей","expected":[]}
+{"id":49,"type":"gap","query":"Курс по Java","expected":[]}
+{"id":50,"type":"gap","query":"Мероприятия про SQL и Python","expected":[]}

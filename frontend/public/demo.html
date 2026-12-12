@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пульс · Проверка заданий</title>
+  <link rel="icon" href="/mark.svg">
+  <style>
+    :root{font:16px/1.45 'Segoe UI',Arial,sans-serif;color:#141d1b;background:#f4f5f2;--green:#0e7546;--muted:#52605b;--line:#d6dfd8}
+    *{box-sizing:border-box}
+    body,h1,h2,p{margin:0}
+    main,.top,footer{width:min(1160px,89%);margin:auto}
+    header{border-bottom:1px solid var(--line)}
+    .top,.brand,.links{display:flex;align-items:center}
+    .top{justify-content:space-between;min-height:64px;gap:12px}
+    .brand{gap:10px;font-size:27px;font-weight:700;letter-spacing:-1.3px;color:inherit}
+    .brand span{margin-left:3px;padding-left:13px;border-left:1px solid #ced8d2;color:#354840;font-size:14px;letter-spacing:-.2px;font-weight:400}
+    main{display:grid;grid-template-columns:32% minmax(0,1fr);gap:7%;align-items:start;padding-block:clamp(24px,4vh,42px) 18px}
+    .intro{position:sticky;top:28px;background:#f4f5f2}
+    h1{font-size:clamp(38px,4.2vw,56px);line-height:1.04;letter-spacing:-.055em;font-weight:650;text-wrap:balance}
+    .intro p{margin:16px 0 18px;color:var(--muted);max-width:38ch;font-size:17px}
+    .illustration{display:block;width:min(90%,31vh,290px);height:auto;margin:20px 0 0;mix-blend-mode:multiply}
+    a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--green);font-weight:600;text-decoration:none;transition:background .16s,color .16s}
+    a:hover{color:#045e37;text-decoration:underline;text-underline-offset:4px}
+    :focus-visible{outline:3px solid #196acb;outline-offset:3px;border-radius:4px}
+    .primary{padding:0 22px;gap:18px;border-radius:14px;min-height:54px;background:#087745;color:white;font-size:17px}
+    .primary:hover{color:white;background:#056939;text-decoration:none}
+    svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    article{display:grid;grid-template-columns:42px 1fr;gap:16px;padding:13px 0}
+    article:first-child{padding-top:0}
+    article+article,footer{border-top:1px solid var(--line)}
+    article>svg{color:var(--green);width:42px;height:42px;padding:10px;border-radius:50%;background:#eaf7ed}
+    h2{font-size:22px;line-height:1.28;letter-spacing:-.6px;font-weight:650}
+    article p{margin-top:5px;color:var(--muted);text-wrap:pretty}
+    .links{flex-wrap:wrap;column-gap:20px;margin-top:2px}
+    .links a,summary{font-size:15px}
+    details{margin-top:3px}
+    summary{cursor:pointer;color:var(--muted);width:fit-content;padding:6px 0}
+    summary:hover{color:var(--green)}
+    details p{font-size:15px}
+    footer{padding:14px 0 20px;color:var(--muted);font-size:14px}
+    @media(max-width:850px){
+      main,.top,footer{width:min(660px,calc(100% - 32px))}
+      main{grid-template-columns:1fr;gap:22px;padding:20px 0 8px}
+      .intro{position:static}
+      .intro p{max-width:58ch;margin:9px 0 14px;font-size:16px}
+      h1{font-size:clamp(29px,8.4vw,36px)}
+      .primary{min-height:46px;font-size:16px;border-radius:13px}
+      .illustration,.brand span{display:none}
+      .top{min-height:58px;font-size:14px}
+      .brand{font-size:23px;gap:7px}
+      .brand img{width:30px;height:30px}
+      article{gap:0 10px;grid-template-columns:34px minmax(0,1fr)}
+      article>div{display:contents}
+      article>div>:not(h2){grid-column:1/-1}
+      article>svg{width:34px;height:34px;padding:7px}
+      h2{font-size:19px;align-self:center}
+      .links{column-gap:16px}
+      .links a,summary{min-height:40px}
+      summary{display:list-item;padding:9px 0}
+    }
+    @media(min-width:851px) and (max-height:820px){
+      article{padding-block:10px}
+      main{padding-block:22px 10px}
+      footer{padding-block:12px}
+    }
+    @media(prefers-reduced-motion:reduce){a{transition:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="brand" href="/" aria-label="Пульс для студентов, на главную"><img src="/mark.svg" alt="" width="36" height="36">Пульс<span>для студентов</span></a>
+      <a href="/api/v1/guide.pdf" target="_blank" rel="noopener">Инструкция PDF
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Проверка заданий</h1>
+      <p>Пройди беседу без регистрации или сравни карту и событие из одной демосессии.</p>
+      <a class="primary" href="/?assistant=1" target="_blank" rel="noopener">Открыть ассистента
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <img class="illustration" src="/step.png" alt="" width="1024" height="1024">
+    </section>
+    <section aria-label="Пять дополнительных заданий">
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h6"/></svg>
+        <div>
+          <h2>Раздатка консультанту</h2>
+          <p>Выбери направление, выгрузи карту в PDF или PPTX и сверь ссылки на материалы.</p>
+          <div class="links"><a href="/demo/pulse-map.pdf" target="_blank" rel="noopener">Пример карты PDF</a></div>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
+        <div>
+          <h2 id="calendar">Следующий шаг</h2>
+          <p>Открой событие из карты в календаре. Сверь даты и три первых шага.</p>
+          <div class="links">
+            <a href="/calendar.html" target="_blank" rel="noopener">Предпросмотр</a>
+            <a href="/demo/pulse-next.ics" download>Скачать пример .ics</a>
+          </div>
+          <details><summary>Проверка в GNOME Calendar</summary>
+          <p>В предыдущей версии после перезапуска сохранились даты 15–25 декабря, три шага и отметка о выполнении первого.</p>
+          <div class="links">
+            <a href="/demo/standard-calendar-month.png" target="_blank" rel="noopener">Снимок календаря</a>
+            <a href="/demo/standard-calendar-gnome.png" target="_blank" rel="noopener">Снимок события с шагами</a>
+          </div>
+          </details>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M9 15v-4m5 4V5m5 10V9"/></svg>
+        <div>
+          <h2>Считаем выгоду</h2>
+          <p>Сравни оба способа с 2–3 добровольцами из других команд. Запиши три улучшения и сохрани CSV до закрытия вкладки.</p>
+          <div class="links">
+            <a href="/?study=1" target="_blank" rel="noopener">Начать UX-тест</a>
+            <a href="/demo/protocol.pdf" target="_blank" rel="noopener">Бланк протокола PDF</a>
+          </div>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg>
+        <div>
+          <h2>Голос студента</h2>
+          <p>Нажми на микрофон, продиктуй ответ и нажми «Стоп». Проверь текст и отправь его. Покажи пять фраз в одной беседе.</p>
+        </div>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12c5 3 13 3 18 0m-9 1v3"/></svg>
+        <div>
+          <h2>Примерь роль</h2>
+          <p>Пройди три ситуации для каждой роли. Сравни разбор решений с навыками на карте.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>За каждое принятое задание — 1 балл. Капитан отмечает выполнение на платформе до конца кодинга.</footer>
+</body>
+</html>

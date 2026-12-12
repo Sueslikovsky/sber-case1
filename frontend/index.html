@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F4F5F2" />
+  <meta name="robots" content="noindex"/>
+  <title>Пульс для студентов · Моя карьера</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/pulse-192.png" />
+  <script>
+    // Install only on the standalone student landing page, never in the widget.
+    if (window === window.top && window.isSecureContext &&
+        ['/', '/index.html'].includes(location.pathname) && !location.search &&
+        (location.protocol === 'https:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))) {
+      const manifest = document.createElement('link')
+      manifest.rel = 'manifest'
+      manifest.href = '/manifest.webmanifest'
+      document.head.appendChild(manifest)
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).catch(() => {
+          // A disabled service worker must never block the regular website.
+        })
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

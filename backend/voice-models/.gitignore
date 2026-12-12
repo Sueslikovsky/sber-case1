@@ -1,0 +1,6 @@
+*
+!.gitignore
+!vosk-model-small-ru-0.22.zip
+!gigaam-v4-ctc-e2e/
+!gigaam-v4-ctc-e2e/model.int8.onnx
+!gigaam-v4-ctc-e2e/tokens.txt

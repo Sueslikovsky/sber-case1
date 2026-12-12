@@ -1,0 +1,267 @@
+{
+  "summary": {
+    "role": 10,
+    "role_top2": 9,
+    "role_top1": 9,
+    "cards": 71,
+    "item": 7,
+    "item_top3": 5,
+    "gap": 3,
+    "abstain": 3,
+    "cases": 20,
+    "incorrect_cards": [],
+    "failed_cases": [
+      60,
+      63,
+      65
+    ],
+    "median_ms": 1.17,
+    "p95_ms": 2.62
+  },
+  "results": [
+    {
+      "id": 51,
+      "type": "role",
+      "query": "Нравится находить выбросы в показателях, строю дашборды",
+      "expected": [
+        "3"
+      ],
+      "exclude": [
+        "30"
+      ],
+      "actual": [
+        "3",
+        "2"
+      ],
+      "ok": true
+    },
+    {
+      "id": 52,
+      "type": "role",
+      "query": "Интересуют формы договоров и правовые заключения",
+      "expected": [
+        "30"
+      ],
+      "actual": [
+        "30",
+        "25"
+      ],
+      "ok": true
+    },
+    {
+      "id": 53,
+      "type": "role",
+      "query": "Хочу разрабатывать чат-ботов на Python после школы",
+      "expected": [
+        "14"
+      ],
+      "actual": [
+        "14",
+        "10"
+      ],
+      "ok": true
+    },
+    {
+      "id": 54,
+      "type": "role",
+      "query": "Мечтаю проводить исследования с пользователями продукта",
+      "expected": [
+        "17"
+      ],
+      "actual": [
+        "17",
+        "16"
+      ],
+      "ok": true
+    },
+    {
+      "id": 55,
+      "type": "role",
+      "query": "Работать над UX мобильных приложений",
+      "expected": [
+        "16"
+      ],
+      "actual": [
+        "16",
+        "27"
+      ],
+      "ok": true
+    },
+    {
+      "id": 56,
+      "type": "role",
+      "query": "Мне нравится интегрировать системы по REST API",
+      "expected": [
+        "35"
+      ],
+      "actual": [
+        "35",
+        "17"
+      ],
+      "ok": true
+    },
+    {
+      "id": 57,
+      "type": "role",
+      "query": "Писать блог, редактировать статьи",
+      "expected": [
+        "24"
+      ],
+      "actual": [
+        "24",
+        "26"
+      ],
+      "ok": true
+    },
+    {
+      "id": 58,
+      "type": "role",
+      "query": "Люблю управлять проектами в Scrum",
+      "expected": [
+        "7"
+      ],
+      "actual": [
+        "7",
+        "16"
+      ],
+      "ok": true
+    },
+    {
+      "id": 59,
+      "type": "role",
+      "query": "Стажировка с проектами на Spring Boot",
+      "expected": [
+        "9"
+      ],
+      "actual": [
+        "9",
+        "14"
+      ],
+      "ok": true
+    },
+    {
+      "id": 60,
+      "type": "role",
+      "query": "Хочу моделировать расходы, доходы и денежные потоки",
+      "expected": [
+        "36"
+      ],
+      "actual": [
+        "3",
+        "17"
+      ],
+      "ok": false
+    },
+    {
+      "id": 61,
+      "type": "item",
+      "query": "Потоковое скачивание из Sharepoint",
+      "expected": [
+        "dev-206"
+      ],
+      "actual": [
+        "dev-206"
+      ],
+      "ok": true
+    },
+    {
+      "id": 62,
+      "type": "item",
+      "query": "Мотивация и личностный потенциал",
+      "expected": [
+        "dev-289"
+      ],
+      "actual": [
+        "dev-289",
+        "dev-291",
+        "dev-285"
+      ],
+      "ok": true
+    },
+    {
+      "id": 63,
+      "type": "item",
+      "query": "Видео о стадиях выгорания",
+      "expected": [
+        "dev-459"
+      ],
+      "actual": [
+        "dev-457"
+      ],
+      "ok": false
+    },
+    {
+      "id": 64,
+      "type": "item",
+      "query": "Ищу статью про классификацию отзывов на Python",
+      "expected": [
+        "dev-263"
+      ],
+      "actual": [
+        "dev-263",
+        "dev-120",
+        "dev-220"
+      ],
+      "ok": true
+    },
+    {
+      "id": 65,
+      "type": "item",
+      "query": "Как пользоваться виртуальным окружением venv",
+      "expected": [
+        "dev-205"
+      ],
+      "actual": [],
+      "ok": false
+    },
+    {
+      "id": 66,
+      "type": "item",
+      "query": "Обработка записей разговоров",
+      "expected": [
+        "dev-78"
+      ],
+      "actual": [
+        "dev-78"
+      ],
+      "ok": true
+    },
+    {
+      "id": 67,
+      "type": "item",
+      "query": "Ищу видео по проведению ретроспективы продукта",
+      "expected": [
+        "dev-561"
+      ],
+      "actual": [
+        "dev-561",
+        "dev-537"
+      ],
+      "ok": true
+    },
+    {
+      "id": 68,
+      "type": "gap",
+      "query": "Материалы по подводной археологии",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "id": 69,
+      "type": "gap",
+      "query": "Стажировки для специалистов по подбору персонала",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "id": 70,
+      "type": "gap",
+      "query": "Видеоуроки о сварке стали",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    }
+  ]
+}

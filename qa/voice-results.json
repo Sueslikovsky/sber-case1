@@ -1,0 +1,32 @@
+{
+  "model": "gigaam-v4",
+  "source": "Windows SpeechSynthesizer ru-RU",
+  "exact": 5,
+  "cases": [
+    {
+      "expected": "Я хочу работать в команде",
+      "actual": "Я хочу работать в команде.",
+      "exact": true
+    },
+    {
+      "expected": "Мне нравится решать задачи",
+      "actual": "Мне нравится решать задачи",
+      "exact": true
+    },
+    {
+      "expected": "Я изучаю анализ данных",
+      "actual": "Я изучаю анализ данных.",
+      "exact": true
+    },
+    {
+      "expected": "Для меня важен гибкий график",
+      "actual": "Для меня важен гибкий график.",
+      "exact": true
+    },
+    {
+      "expected": "Я хочу помогать людям",
+      "actual": "Я хочу помогать людям",
+      "exact": true
+    }
+  ]
+}

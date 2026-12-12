@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {fileURLToPath} from 'node:url'
+import {launchBrowser} from './browser.mjs'
+import {makeSession} from './checks.mjs'
+
+const origin=process.env.PULSE_CABINET_QA_OFFERS==='1'?'http://127.0.0.1:8789':'http://127.0.0.1:8782'
+const documentDemo=process.env.PULSE_CABINET_QA_DOCUMENT==='1'
+const probe=await fetch(origin+'/api/v1/cabinet/sandbox',{redirect:'error'})
+assert(probe.ok&&(await probe.json()).isolated,'Use only the dedicated local cabinet-qa.sqlite3 test database on port 8782.')
+const hrKey=process.env.PULSE_HR_TOKEN||(await readFile(new URL('../backend/.runtime/hr.key',import.meta.url),'utf8')).trim()
+const browser=await launchBrowser()
+const btn=(page,name)=>page.getByRole('button',{name,exact:true})
+async function enter(page,label,value){
+ // Keep credentials out of Playwright action traces and failure messages.
+ const node=page.getByLabel(label,{exact:true})
+ await node.waitFor()
+ await node.evaluate((input,token)=>{
+   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,token)
+   input.dispatchEvent(new Event('input',{bubbles:true}))
+ },value)
+}
+async function waitReady(page){
+ await page.locator('.cbScope:not([aria-busy=true])').waitFor()
+ const overflow=await page.locator('.cbScope').evaluate(el=>el.scrollWidth-el.clientWidth)
+ assert(overflow<=1,'cabinet overflow')
+}
+try{
+ for(const width of [1440,390]){
+  let key
+  const params={width,height:width===1440?900:844,name:'cabinet-'+width}
+  const a=await makeSession(browser,params)
+  const b=await makeSession(browser,{...params,name:'restore-'+width})
+  const h=await makeSession(browser,{...params,name:'hr-'+width})
+  try{
+   const p=a.page,s=b.page,hr=h.page
+   for(const page of [p,s,hr])page.setDefaultTimeout(15000)
+   await p.goto(origin)
+   await btn(p,'Попробовать на примере').click()
+   await p.getByTestId('next').click()
+   for(let i=0;i<4;i++){
+    await p.getByTestId('example').nth(i?0:1).click()
+    await Promise.all([p.waitForResponse(r=>r.url().endsWith('/api/interview')),p.getByTestId('send').click()])
+   }
+   const [generated]=await Promise.all([p.waitForResponse(r=>r.url().endsWith('/api/v1/plan')),p.getByTestId('confirm').click()])
+   const plan=await generated.json()
+   const selected=documentDemo?plan.tracks.findIndex(t=>!!t.event?.document_required===(width===390)):0
+   assert(selected>=0,'Set PULSE_EVENTS_PATH to backend/events-document-demo.json before starting the dedicated QA server.')
+   const event=plan.tracks[selected].event??plan.event
+   await p.getByTestId('choose').nth(selected).click()
+   await p.getByRole('checkbox').first().click()
+   await p.getByTestId('cabinet-open').click()
+   const create=btn(p,'Создать кабинет и сохранить')
+   assert(await create.isDisabled())
+   await p.locator('.cbConsent input').check()
+   await create.click()
+   await p.getByText('Карта сохранена.',{exact:false}).waitFor()
+   assert.equal(await p.getByLabel('Ключ кабинета',{exact:true}).getAttribute('type'),'password')
+   key=await p.evaluate(()=>sessionStorage.getItem('pulse.cabinet.session'))
+   assert(key.length>=32)
+   await waitReady(p)
+   const profile=await p.locator('.cbScope .cbLine small').first().innerText()
+   const id=profile.match(/Профиль ([\da-f]{6})/)[1]
+   await btn(p,'Проект').click()
+   await p.getByLabel('Цель',{exact:true}).fill('Индивидуальный черновик')
+   await p.getByLabel('Метрика',{exact:true}).fill('Доля заявок')
+   await p.getByLabel('Текущий шаг').selectOption('1')
+   await p.getByPlaceholder('Черновик этого шага').fill('Личное наблюдение')
+   await btn(p,'Сохранить проект').click()
+   await p.getByText('Проект сохранён.',{exact:false}).waitFor()
+   await p.getByLabel('Твой ответ, %').fill('15')
+   await btn(p,'Проверить').click()
+   await p.getByText(/Проверь, что делишь/).waitFor()
+   await btn(p,'Другой пример').click()
+   await p.getByLabel('Твой ответ, %').fill('30')
+   await btn(p,'Проверить').click()
+   await p.getByText(/Верно. Доля заявок/).waitFor()
+   await waitReady(p)
+   await hr.goto(origin+'/hr')
+   await enter(hr,'Ключ организатора',hrKey)
+   await btn(hr,'Войти').click()
+   await hr.getByLabel('Поиск кандидатов').waitFor()
+   const candidate=hr.locator('article').filter({hasText:'Профиль '+id})
+   assert.equal(await candidate.count(),0)
+   await btn(p,'Доступ').click()
+   await btn(p,'Разрешить просмотр и приглашения').click()
+   await btn(p,'Скрыть профиль и закрыть приглашения').waitFor()
+   await btn(p,'Заявки').click()
+   const offers=btn(p,'Подать заявку в Пульсе')
+   const available=await offers.count()
+   if(process.env.PULSE_CABINET_QA_OFFERS==='1')assert(available>0,'Missing course fixture')
+   if(available){
+    await offers.first().click()
+    await btn(p,'Отозвать заявку').waitFor()
+    await btn(hr,'Обновить').click()
+    await btn(candidate,'Одобрить заявку').click()
+    await candidate.getByText('Принято',{exact:true}).waitFor()
+    await btn(p,'Обновить').click()
+    await p.locator('.cbScope').getByText(/Принято/).waitFor()
+    await btn(p,'Отозвать заявку').click()
+    await p.locator('.cbScope').getByText(/Отменено/).waitFor()
+   }else{
+    await p.getByText(/Открытых предложений партнёра/).waitFor()
+   }
+   await waitReady(p)
+   await btn(p,'События').click()
+   const joins=[]
+   p.on('request',req=>{
+    if(req.url().endsWith('/api/v1/cabinet/events')&&req.method()==='POST')joins.push(req.postDataJSON())
+   })
+   const prompt=p.getByTestId('event-document')
+   assert.equal(await prompt.count(),0)
+   await btn(p,'Записаться в Пульсе').click()
+   if(event.document_required){
+    await prompt.waitFor()
+    if(event.document_label)assert((await prompt.innerText()).includes(event.document_label))
+    assert.equal(await prompt.locator('input:not([type=checkbox]),textarea').count(),0)
+    const submit=btn(prompt,'Подтвердить запись')
+    assert(await submit.isDisabled())
+    await prompt.screenshot({path:fileURLToPath(new URL('./reports/cabinet-'+width+'/document.png',import.meta.url))})
+    await prompt.getByRole('checkbox').check()
+    await btn(prompt,'Назад').click()
+    assert.equal(joins.length,0)
+    await btn(p,'Записаться в Пульсе').click()
+    assert(await submit.isDisabled())
+    await prompt.getByRole('checkbox').check()
+    await submit.click()
+   }
+   await btn(p,'Пропуск').waitFor()
+   assert.deepEqual(joins,[{id:event.id,action:'join',...(event.document_required?{document_confirmed:true}:{})}])
+   assert.equal(await prompt.count(),0)
+   await btn(p,'Пропуск').click()
+   await p.getByRole('img',{name:'Пропуск на событие'}).waitFor()
+   assert.deepEqual(joins[1],{id:event.id,action:'ticket'})
+   const code=await p.locator('.cbScope code').innerText()
+   await waitReady(p)
+   await enter(hr,'Код пропуска',code)
+   await btn(hr,'Подтвердить').click()
+   await candidate.getByText(/Посещений 1/).waitFor()
+   assert(!(await candidate.innerText()).includes('Личное наблюдение'))
+   await candidate.getByText('Собеседование',{exact:true}).click()
+   await candidate.getByText(/Ожидает ответа/).waitFor()
+   await waitReady(hr)
+   await h.capture('invited')
+   await s.goto(origin)
+   await s.getByTestId('cabinet-open').click()
+   await enter(s,'Ключ доступа',key)
+   await btn(s,'Войти').click()
+   await btn(s,'Открыть').waitFor()
+   await waitReady(s)
+   await b.capture('saved')
+   await btn(s,'Проект').click()
+   await s.getByLabel('Текущий шаг').waitFor()
+   assert.equal(await s.getByLabel('Текущий шаг').inputValue(),'1')
+   assert.equal(await s.getByPlaceholder('Черновик этого шага').inputValue(),'Личное наблюдение')
+   await btn(s,'Удалить проект').click()
+   await btn(s,'Удалить цель, метрику и все три черновика').click()
+   await s.getByText(/Учебный проект удалён/).waitFor()
+   await s.locator('.cbTabs').getByText(/Входящие/).click()
+   await btn(s,'Принять').click()
+   await s.getByText('Принято',{exact:true}).waitFor()
+   await btn(s,'Разрешить уведомления').click()
+   await btn(s,'Отключить').waitFor()
+   await btn(s,'Карта').click()
+   await btn(s,'Открыть').click()
+   await s.getByTestId('map').waitFor()
+   await s.reload()
+   await s.getByTestId('map').waitFor()
+   assert.equal(await s.getByRole('checkbox').first().getAttribute('aria-checked'),'true')
+   await s.getByRole('checkbox').nth(1).click()
+   await s.getByTestId('cabinet-open').click()
+   await btn(s,'Сохранить текущую карту').click()
+   await s.getByText('Сохранена версия 2.').waitFor()
+   await btn(s,'Доступ').click()
+   await btn(s,'Скрыть профиль и закрыть приглашения').click()
+   await btn(s,'Разрешить просмотр и приглашения').waitFor()
+   await btn(hr,'Обновить').click()
+   await candidate.waitFor({state:'detached'})
+   await btn(s,'Удалить кабинет').click()
+   await btn(s,'Подтверждаю удаление').click()
+   await s.getByText('Кабинет удалён.').waitFor()
+   key=undefined
+   for(const test of [a,b,h])await test.checkResults()
+   console.log(width,'cabinet, consent, invite, QR, restore, progress, unpublish and delete passed', available?'with application':'without offers')
+  }finally{
+   if(key)await fetch(origin+'/api/v1/cabinet/me',{method:'DELETE',redirect:'error',headers:{Authorization:'Bearer '+key}}).catch(()=>{})
+   for(const test of [a,b,h])await test.context.close()
+  }
+ }
+}finally{await browser.close()}

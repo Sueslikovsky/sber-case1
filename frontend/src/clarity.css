@@ -1,0 +1,178 @@
+/* A single prominent action for the current step. The entire row opens details. */
+.gMap .gColumns{gap:clamp(16px,2vw,28px);grid-template-columns:minmax(0,1.52fr) minmax(338px,1fr)}
+.gMap .gRoad,.gMap .gAside{background:var(--bg-surface-solid);box-shadow:0 6px 26px #16292204;min-width:0}
+.gMap .gMapTop{align-items:center;margin-bottom:clamp(16px,3.8vh,38px)}
+.gMap .gMapTop h1{font-size:clamp(1.95rem,3.3vw,3rem);max-width:28ch;text-wrap:balance;line-height:1.12}
+.gMapTop .gOver{font-size:.77rem;letter-spacing:.065em;margin-bottom:9px}
+.gMapTop .mapTools,.tryActions,.gMap .gNow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gMapTop .mapTools{flex-shrink:0;justify-content:flex-end;max-width:47%}
+.gMap .gMapTop .gExport{font-size:.94rem;color:var(--fg);border-color:var(--border-strong)}
+.gMap .gMapTop .gExport:hover{color:var(--green);border-color:var(--green)}
+.gNavSlot .gNav button[data-testid=ask]{color:var(--green);background:var(--tint)}
+.gNavSlot .gNav button[data-testid=ask]:hover{color:var(--text-inverse);background:var(--green)}
+.gNavSlot .gNav button:not([data-testid=ask]){color:var(--fg)}
+.gMap .gRoad h2,.gMap .gAside h2{font-size:1.3rem;letter-spacing:-.03em}
+.gMap .gCount{font-size:.9rem;font-weight:580;font-variant-numeric:tabular-nums}
+.gMap .gMeter{height:5px;margin:12px 0 16px}
+.gMap .gStep{gap:12px;align-items:center;padding:11px 0}
+.gMap .gStep+.gStep{border-top:1px solid var(--edge)}
+.gMap .gStep:before{display:none}
+.gMap .gStep.active{background:linear-gradient(100deg,color-mix(in srgb,var(--tint) 75%,var(--bg-surface-solid)),color-mix(in srgb,var(--tint) 23%,var(--bg-surface-solid)));border:1px solid color-mix(in srgb,var(--green) 16%,transparent);border-radius:19px;padding:17px 16px 19px;margin:8px 0;align-items:start}
+.gMap .gStep.active+.gStep{border:0}
+.gMap .gStep .gCheck{border:1.4px solid var(--border-strong);color:var(--muted);background:var(--bg-surface-solid);width:34px;height:34px}
+.gMap .gStep.active .gCheck,.gMap .gStep.done .gCheck,.gMap .gStep .gCheck:hover{background:var(--green);border-color:var(--green);color:var(--text-inverse)}
+.gMap .gTask{flex:1;min-width:0}
+.gMap .gStepHead{min-height:44px;padding:4px 0;border-radius:12px;line-height:1.35}
+.gMap .gStepHead small{font-size:.82rem;font-weight:570;letter-spacing:.01em}
+.gMap .gStepHead strong{font-size:1.02rem;letter-spacing:-.02em;font-weight:520}
+.gMap .active .gStepHead strong{font-size:clamp(1.12rem,1.36vw,1.32rem);font-weight:620;letter-spacing:-.032em;display:block}
+.gMap .gStepHead svg,.gMap .gMoreSteps button svg{border-radius:50%;width:30px;height:30px;padding:6px;flex:none;background:var(--bg-muted);color:var(--fg)}
+.gMap .gStepHead:hover svg,.gMap .gMoreSteps button:hover svg{background:var(--green);color:var(--text-inverse)}
+.gMap .gStepHead:hover strong{color:var(--green)}
+.gMap .gNow{margin-top:11px;gap:8px}
+.gMap .gNow a.gPrimary,.tryActions .gPrimary,.mapPractice .gPrimary,.gMap .gOpen{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:13px;font-size:.95rem;font-weight:560;padding:10px 17px;margin:0;text-decoration:none;background:var(--green);color:var(--text-inverse)}
+.gMap .gNow a.gPrimary:hover,.gMap .gOpen:hover{background:var(--accent-hover)}
+.softAction,.gMap .gAside .calendarActions :is(.send,.link),.gMap .gMoreSteps>summary,.gMap .mScroll button.gText{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 14px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface-solid);color:var(--fg);font-weight:540;font-size:.92rem;text-decoration:none;cursor:pointer}
+.gMap .gAside .calendarActions .send{color:var(--green);background:var(--tint);border-color:transparent}
+.softAction:hover,.gMap .gAside .calendarActions button:hover,.gMap .gMoreSteps>summary:hover,.gMap .mScroll button.gText:hover{color:var(--green);border-color:var(--green);background:var(--tint)}
+.gMap .gMoreSteps{border:0;margin:0;padding:5px 0 0}
+.gMap .gMoreSteps summary{width:100%;border:0;background:var(--bg-muted)}
+.gMap .gMoreSteps button{padding:9px}
+.gMap .gTabs{background:var(--bg-muted);border-radius:15px}
+.gMap .gTabs button{font-size:.92rem;font-weight:540;padding-inline:5px}
+.gMap .gTabs button[aria-pressed=true]{color:var(--green);box-shadow:0 1px 5px #1637271f}
+.gMap .gAside .calendar .gDate{font-size:.95rem;color:var(--muted);margin:0 0 9px}
+.gMap .gAside .calendar>a{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:1.18rem;line-height:1.36;color:var(--fg);font-weight:610;text-decoration:none;min-height:44px}
+.gMap .gAside .calendar>a svg{min-width:30px;height:30px;padding:6px;border-radius:50%;color:var(--green);background:var(--tint)}
+.gMap .gAside .calendar>a:hover{color:var(--green)}
+.gMap .gAside .calendar details summary,.mapPractice summary,.tryInterview summary,.gMap .mScroll details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:.9rem;color:var(--fg);min-height:42px;padding:6px 0}
+.gMap .gAside .calendar details summary:hover,.tryInterview summary:hover,.gMap .mScroll details summary:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.gMap .gAside .calendarActions{gap:8px;margin:7px 0 13px}
+.gMap .gAside .calendarWeb{padding-top:4px}
+.gMap .gAside .calendarWeb a{min-height:40px;padding:2px 6px;text-decoration:underline;text-underline-offset:3px}
+.mapPractice{display:grid;gap:12px}
+.mapPractice .gPrimary{width:100%}
+.gMap .actionTile,.tryInterview .actionTile{display:flex;width:100%;justify-content:start;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--border-strong);background:var(--bg-surface-solid);color:var(--fg);border-radius:15px;font-size:1rem;font-weight:540;text-align:left;line-height:1.38;text-decoration:none}
+.gMap .actionTile>svg:first-child{width:35px;height:35px;padding:8px;color:var(--green);background:var(--tint);border-radius:11px}
+.actionTile svg:last-child{margin-left:auto;color:var(--green)}
+.actionTile small{color:var(--muted);display:block;font-weight:440;margin:1px 0}
+.gMap .actionTile:hover,.tryInterview .actionTile:hover{border-color:var(--green);background:color-mix(in srgb,var(--tint) 38%,var(--bg-surface-solid))}
+.gMap .mDialog[data-tab=mentor]{width:min(590px,94vw)}
+.gMap .mDialog[data-tab=mentor] .mTop span{color:var(--muted);font-size:.85rem}
+.gMap .mDialog .mTop h2{font-size:1.27rem;letter-spacing:-.035em}
+.gMap .chatPrompts{display:grid;gap:9px;padding:4px 0 8px}
+.gMap .chatPrompts h3{margin:0 0 5px;font-size:1.22rem}
+.gMap .mDialog .mScroll{padding:20px 24px}
+.gMap .mMessage.assistant{padding:15px 17px;background:var(--bg-canvas);border-radius:17px 17px 17px 5px;max-width:96%;width:fit-content}
+.gMap .mMessage.user{border-radius:17px 17px 5px 17px;padding:12px 16px}
+.gMap .mMessage .answerSource{margin:0 0 6px;color:var(--muted);font-size:.8rem;font-weight:540}
+.gMap .mScroll .mMessage p.chatFollow{margin-top:9px;font-weight:550}
+.gMap .mMessage.assistant .readAnswer,.gMap .mMessage.assistant .chatMaterials{margin-top:8px}
+.gMap .mScroll .mMessage details summary{color:var(--green);min-height:38px;justify-content:space-between;font-size:.88rem}
+.gMap .mScroll .mMessage details+.chatMaterials{margin-top:1px}
+.gMap .mScroll .mLink{display:flex;min-height:48px;align-items:center;background:var(--bg-surface-solid);font-weight:550;line-height:1.4;color:var(--fg);border:1px solid var(--edge);border-radius:13px;margin:8px 0;padding:11px 14px;text-decoration:none}
+.gMap .mScroll .mLink:hover{border-color:var(--green);color:var(--green)}
+.gMap .mScroll .mLink small{display:block;color:var(--muted);font-weight:420}
+.gMap .mScroll .mLink svg{flex:none;color:var(--green)}
+.gMap .mScroll .mPills.chatNext button{background:var(--bg-surface-solid);border:1px solid var(--border-strong);border-radius:24px;color:var(--fg);display:flex;gap:8px;min-height:40px;padding:8px 14px}
+.gMap .mScroll .mPills.chatNext button:hover{border-color:var(--green)}
+.gMap .mDialog .mCompose{margin:0 22px 22px}
+.tryInterview .tryMeta,.tryFound,.tryDots{display:flex;align-items:center;gap:7px}
+.tryInterview .tryMeta{justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.tryMeta b{white-space:nowrap;color:var(--green)}
+.tryDots{margin:13px 0 24px}
+.tryDots i{height:5px;flex:1;border-radius:7px;background:var(--bg-muted)}
+.tryDots i.finished{background:var(--green)}.tryDots i.here{background:#66ba8f}
+.gSheet .tryInterview h3{font-size:1.34rem;line-height:1.28;letter-spacing:-.025em;margin:0 0 16px;text-wrap:pretty}
+.tryInterview details{margin:9px 0}
+.tryInterview summary{border-bottom:1px solid var(--edge);color:var(--green);font-weight:560}
+.tryInterview .gComposer{margin-top:17px}
+.tryInterview .gComposer textarea{min-height:90px;padding:6px}
+.tryInterview p{line-height:1.52}
+.tryInterview .tryFound{flex-wrap:wrap;margin:15px 0}
+.tryFound span{display:inline-flex;gap:5px;align-items:center;background:var(--tint);color:var(--green);border-radius:14px;font-size:.86rem;padding:6px 10px}
+.tryActions{margin-top:18px}
+.tryResult{padding:10px 0;border-top:1px solid var(--edge)}
+.tryResult p{margin:3px 0}
+.restartReason{display:grid;gap:8px;font-size:.94rem;margin:18px 0}
+.restartReason select{appearance:auto;padding:10px 12px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface-solid);color:var(--fg);font:inherit;min-height:46px}
+.gMap .gStepHead strong{text-wrap:pretty}
+.gChat .gFoot .gText,.gChat .gFoot .gBack{padding-inline:10px;border-radius:12px}
+.gChat .gFoot .gText:hover,.gChat .gFoot .gBack:hover{background:var(--tint)}
+.gChat .gChoices button{border-color:var(--border-strong)}
+.gChat .gChoices button svg{color:var(--green)}
+@media(max-width:1050px){
+ .gMap .gColumns{grid-template-columns:minmax(0,1.33fr) minmax(300px,1fr)}
+ .gNavSlot .gNav button:last-child span{display:none}
+ .gMap .gAside .calendarActions :is(.send,.link){padding-inline:10px;font-size:.86rem}
+}
+@media(min-width:761px) and (max-height:810px){
+ .gMap .gStep{padding:5px 0}
+ .gMap .gStep.active{padding:12px;margin:5px 0}
+ .gMap .gMeter{margin-bottom:10px}
+ .gMap .gMapTop{margin-bottom:16px}
+ .gMap .gNow{margin-top:7px}
+ .gMap .gMoreSteps{padding-top:0}
+ .gMap .gRoad,.gMap .gAside{padding:18px 20px}
+}
+@media(max-width:760px){
+ .gMap .gColumns{grid-template-columns:minmax(0,1fr);gap:14px}
+ .gMap .gMapTop{align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+ .gMapTop .mapTools{width:auto;max-width:100%;gap:8px}
+ .gMap .gMapTop h1{font-size:1.8rem}
+ .gMap .gRoad,.gMap .gAside{padding:16px}
+ .gMap .gStep.active{padding:12px 10px;gap:8px}
+ .gMap .gStep{padding:6px 4px;gap:10px}
+ .gMap .gStep .gCheck{width:30px;height:30px}
+ .gMap .gStepHead strong{font-size:1rem}
+ .gMap .active .gStepHead strong{font-size:1.08rem}
+ .gMap .gNow{margin-left:-38px}
+ .gMap .gNow a.gPrimary,.gMap .gNow button{padding-inline:12px;font-size:.9rem}
+ .gMap .gNow a.gPrimary{flex:1}
+ .gMap .gMeter{margin-bottom:10px}
+ .gMap .gMoreSteps{padding-top:5px}
+ .gMap .gMapTop .gExport{min-height:44px;padding:9px 12px}
+ .gMap .gMapTop .gExport span{display:none}
+ .gMap .gTabs button{font-size:.86rem}
+ .gMap .mDialog .mScroll{padding:14px}
+ .gMap .mDialog .mTop{padding:14px 16px}
+ .gMap .mDialog .mCompose{margin:0 14px 14px}
+ .gMap .mScroll .mPills.chatNext button{font-size:.85rem;padding:8px 12px}
+ .gMap .chatPrompts button{padding:10px 12px;gap:10px;font-size:.95rem}
+ .gMap .mMessage.assistant{padding:12px}
+ .gMap .mMessage.assistant p{font-size:.96rem}
+}
+:root[data-contrast] .gMap .gStep.active{background:white;border-color:black}
+:root[data-contrast] .gMap .gNow .gPrimary,:root[data-contrast] .gMap .gOpen{color:white;background:#064c30}
+:root[data-contrast] .economy article{border-color:currentColor}
+.miniPulse{width:min(100%,555px);margin:0 auto;padding:24px 16px;align-content:start;gap:26px}
+.miniPulse>div{display:flex;align-items:center;justify-content:space-between}
+.miniPulse section:not(.life){padding:clamp(16px,5vw,32px);border:1px solid var(--edge);background:var(--bg-surface-solid);border-radius:24px}
+.miniPulse h1{font-size:1.75rem;margin:0 0 24px;letter-spacing:-.04em}
+.miniPulse form{display:grid;gap:16px}
+.miniPulse form a{color:var(--green);text-align:center;text-decoration:underline;text-underline-offset:4px;padding-block:6px}
+.miniPulse small{color:var(--muted);line-height:1.5}
+.gNavSlot .gNav button[data-testid=more] span{width:auto;height:auto;background:none;border:0;border-radius:0;font:inherit}
+.cbHR:has(.economy){gap:clamp(16px,3vh,32px);padding-block:clamp(15px,2.4vh,24px)}
+.cbHR .economy{margin:0 auto}
+.economy>header{border:0;min-height:0}
+.cbHR .economy .ecoActions select{min-height:44px;height:44px;padding-block:8px}
+.cbHR .economy article{padding:20px 24px}
+.cbHR .economy .ecoKpis article{padding:16px 21px}
+.cbHR .economy .ecoKpis small{margin:2px 0}
+.cbHR .economy .ecoBars>div{margin:10px 0}
+.cbHR .economy .ecoDetails{padding-block:12px}
+.cbHR .economy .ecoDetails>details{border:none;margin-top:0}
+.cbHR .economy .ecoDetails>details>summary{padding-top:0}
+.ecoHourGrid{display:grid;grid-template-columns:repeat(24,1fr);height:124px;gap:clamp(2px,.7vw,10px);align-items:end;margin:18px 0 10px}
+.ecoHourGrid button{border:0;padding:0;display:block;width:100%;height:100%;position:relative;background:var(--bg-muted);border-radius:6px}
+.ecoHourGrid button i{position:absolute;inset:auto 0 0;background:var(--green);border-radius:6px}
+.ecoHourGrid button[aria-pressed=true]{outline:2px solid var(--focus-ring);outline-offset:1px}
+.ecoAxis{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--muted)}
+@media(max-width:680px){
+ .cbHR .economy .ecoKpis article{padding:14px}
+ .cbHR .economy article{padding:16px}
+ .cbHR .economy .ecoKpis strong{font-size:1.42rem}
+ .cbHR .economy>nav{width:100%;justify-content:space-between}
+ .cbHR .economy>nav button{padding-inline:7px;flex:auto;font-size:.82rem}
+}

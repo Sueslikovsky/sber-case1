@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульс · Как выбрать направление для стажировки</title>
+<style>
+@font-face{font-family:Onest;font-weight:100 900;src:url(../frontend/node_modules/@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2),url(../frontend/dist/assets/onest-cyrillic-wght-normal-DayYxulF.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;src:url(../frontend/node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2),url(../frontend/dist/assets/onest-latin-wght-normal-Dun_Rd-l.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#141d1b;--green:#0e7546;--rule:#d8dfd9}
+body,h1,h2,p,ol{margin:0}
+body{background:#f4f5f2;color:#34443f;font:400 16px/1.43 Onest,Arial,sans-serif;letter-spacing:-.12px}
+main{max-width:210mm;margin:auto;background:white;min-height:296.5mm;padding:40px 54px 39px;display:flex;flex-direction:column}
+header,.brand,.intro{display:flex;align-items:center;justify-content:space-between}
+header{color:var(--green);font-weight:550;font-size:15px;border-bottom:2px solid currentColor;padding-bottom:15px}
+.brand{font-size:27px;font-weight:760;letter-spacing:-1.35px;color:var(--ink);gap:8px}
+.brand svg{color:var(--green)}
+.intro{padding:22px 0 24px;gap:15px}
+.intro svg{width:166px;flex-shrink:0}
+h1,h2,b{color:var(--ink);font-weight:640}
+h1{font-size:44px;letter-spacing:-1.95px;line-height:1.08;margin-bottom:12px}
+.intro p{font-size:17px;line-height:1.4;max-width:445px}
+ol{list-style:none;padding:0;counter-reset:step}
+li{display:grid;grid-template-columns:52px 1fr;border-top:1px solid var(--rule);padding:14px 0 15px}
+li::before{content:counter(step,decimal-leading-zero);counter-increment:step;font:530 21px/1.3 Onest,Arial,sans-serif;letter-spacing:-.8px;color:var(--green)}
+h2{font-size:21px;letter-spacing:-.65px;line-height:1.3;margin-bottom:5px}
+b{font-weight:580}
+footer{padding-top:12px;margin-top:auto}
+footer p{font-size:14px;line-height:1.5;color:#40534a;border-left:3px solid var(--green);padding-left:16px}
+footer b{color:var(--green)}
+footer p+p{padding-top:6px}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:white}}
+@media screen and (max-width:680px){
+  main{padding:25px 20px;min-height:0}
+  .intro svg{display:none}
+  h1{font-size:34px}
+  .brand{font-size:23px}
+  header{font-size:13px}
+  li{grid-template-columns:38px 1fr}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 42 42" width="36" height="36" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 23A17 17 0 1 0 29 6M22 4A17 17 0 0 0 6 14" stroke-width="4.3"/>
+      <path d="M5 23H13L17 14L22 28L27 17L38 8" stroke-width="3.6" stroke-linejoin="round"/>
+    </svg>
+    Пульс
+  </div>
+  <span>Инструкция для студента</span>
+</header>
+<section class="intro">
+  <div>
+    <h1>Как выбрать<br>направление</h1>
+    <p>Сравни задачи в разных профессиях и реши, к&nbsp;какой стажировке хочешь подготовиться.</p>
+  </div>
+  <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="glass" x1=".2" y1="0" x2=".8" y2="1">
+        <stop stop-color="#bff663"/><stop offset=".32" stop-color="#1ecf85"/>
+        <stop offset=".61" stop-color="#008573"/><stop offset=".8" stop-color="#0bc9b2"/>
+        <stop offset="1" stop-color="#258cc8"/>
+      </linearGradient>
+      <path id="loop" d="M100 48 C42 16 22 49 37 96 S95 181 145 163 S187 70 101 92 S5 139 40 158 S128 142 154 76 S128 9 100 48 S70 125 124 144 S179 85 100 48Z"/>
+      <g id="band">
+        <use href="#loop" stroke="url(#glass)" stroke-width="32"/>
+        <use href="#loop" stroke="#154745" opacity=".18" stroke-width="21"/>
+        <use href="#loop" stroke="#fff" opacity=".27" stroke-width="17"/>
+        <use href="#loop" stroke="url(#glass)" stroke-width="15"/>
+        <use href="#loop" stroke="#e1fff6" opacity=".25" stroke-width="6"/>
+      </g>
+    </defs>
+    <circle cx="100" cy="100" r="99" stroke="#dae6de"/>
+    <circle cx="100" cy="100" r="90" stroke="#dae6de" stroke-dasharray="2 4"/>
+    <use href="#band" transform="translate(9 9) scale(.91)"/>
+  </svg>
+</section>
+<ol>
+  <li><div>
+    <h2>Расскажи об учёбе</h2>
+    <p>Выбери «Учусь в вузе или колледже», укажи курс и ответь на вопрос о&nbsp;возрасте. Нажми <b>«Начать беседу»</b>. Если хочешь сначала посмотреть, как всё работает, выбери <b>«Попробовать на примере»</b> на первом экране.</p>
+  </div></li>
+  <li><div>
+    <h2>Ответь на вопросы помощника</h2>
+    <p>Пиши своими словами или нажми на микрофон, продиктуй ответ и&nbsp;останови запись. Проверь текст и нажми кнопку со стрелкой вверх. Если нажмёшь на готовый вариант, он отправится сразу.</p>
+  </div></li>
+  <li><div>
+    <h2>Проверь свой профиль</h2>
+    <p>На экране «Похоже на тебя?» выбери <b>«Да, это я»</b>, затем нажми <b>«Показать направления»</b>. Если есть неточности, сначала выбери «Частично», напиши или продиктуй, что не совпало, и подтверди изменения.</p>
+  </div></li>
+  <li><div>
+    <h2>Сравни профессии</h2>
+    <p>Нажми <b>«Примерить роль»</b> и реши три рабочие задачи. Ответы нельзя изменить. После разбора нажми «Сравнить с&nbsp;другим» или <b>«Выбрать направление»</b>.</p>
+  </div></li>
+  <li><div>
+    <h2>Начни с первого задания на карте</h2>
+    <p>Нажми <b>«Открыть материал»</b>. Отметь выполненный шаг нажатием на его номер. Скачай карту через <b>«PDF и PPTX»</b>. Во вкладке «Событие» можно скачать файл .ics для календаря. На встречу запишись отдельно.</p>
+  </div></li>
+</ol>
+<footer>
+  <p><b>Не указывай контакты и данные документов.</b> На общем компьютере открой меню и выбери «Начать&nbsp;заново». Беседа исчезнет из вкладки. Карты в кабинете сохранятся.</p>
+  <p><b>В UX-тесте</b> после выбора направления вместо карты появится форма отзыва. Объясни, почему тебе подходит эта роль и с чего ты начнёшь.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "pulse-ui-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node gallery.mjs && node keys.mjs",
+    "full": "npm run smoke && node quests.mjs && node interests.mjs && node voice-ui.mjs && node voice-flow.mjs && node study.mjs && node monument.mjs && node sculpture.mjs && node admission.mjs && node pwa.mjs && npm run isolated",
+    "isolated": "node embed.mjs && node hr-gallery.mjs && node career-life.mjs && node pivot-ui.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

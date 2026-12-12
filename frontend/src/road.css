@@ -1,0 +1,178 @@
+.gDesk,.gMap,.gScene{width:min(1180px,calc(100% - 2*var(--gutter)));margin:24px auto 36px;min-width:0}
+.gTuneArt,.gSArt{position:relative;width:100%;aspect-ratio:1/1}
+.gRoutes,.gCard,.gRoad,.gAside,.gTask,.gMapTop>div,.gColumns,.gStep,.gAsideBody,.gSuggestion{min-width:0}
+.gRoutes h1{margin-bottom:26px}
+.gCard{display:block;background:var(--bg-surface);border:1px solid var(--edge);border-radius:24px;padding:24px 28px;margin-top:14px;box-shadow:var(--rim)}
+.gCardLabel,.gStep small,.gAside .calendar small,.gAside summary small,.gSuggestion small{font-size:.84rem;font-weight:510;color:var(--muted);display:block;letter-spacing:-.012em}
+.gCardLabel{color:var(--green);font-weight:550;margin-bottom:8px}
+.gCard h2{font-size:clamp(1.34rem,1.74vw,1.68rem)}
+.gCard p,.gMapTop p,.gAside p,.gNow p,.gTip,.gSuccess,.gFeedback p,.gTask p{font-size:1rem;font-weight:410;line-height:1.55;color:var(--muted);margin:9px 0 0}
+.gCard .gReviewActions{margin-top:16px}
+.gPlay{background:var(--text-primary);color:var(--text-inverse);min-height:44px;font-size:.95rem;font-weight:530;gap:8px;border-radius:13px;padding:10px 16px}
+.gPlay:hover{background:var(--green)}
+.gPlay svg{fill:currentColor}
+.gPlay .lucide-book-open{fill:none}
+.gChanged{margin:12px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.93rem;color:var(--green);padding:4px 16px;background:var(--accent-soft);border-radius:14px}
+.gChanged .gText{margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.gTuneArt{width:128px;justify-self:center}
+.gTags{display:flex;flex-wrap:wrap;gap:8px}
+.gTags button{border:1px solid var(--border-strong);padding:8px 12px;border-radius:99px;font-size:.88rem}
+.gTags button:hover{border-color:var(--green);color:var(--green)}
+.gTuneAxis p{margin:6px 0}
+.gSuggestion{padding:16px 0;border-top:1px solid var(--edge)}
+.gSuggestion strong{display:block;margin:4px 0;font-size:1.125rem;letter-spacing:-.035em}
+.gSuggestion small{color:var(--green)}
+.gProposal>p{margin-bottom:15px}
+.gNav{background:var(--bg-surface);border-radius:40px;padding:5px;border:1px solid var(--edge);gap:3px;box-shadow:var(--rim)}
+.gNav button{min-height:42px;padding:9px 16px;border-radius:27px;font-size:.925rem;color:var(--muted);font-weight:540}
+.gNav button:last-child{padding-inline:13px}
+.gNav button:hover{color:var(--green);background:var(--accent-soft)}
+.gNav button>svg{width:17px;height:17px}
+.gMapTop{display:flex;align-items:center;justify-content:space-between;margin:33px 0 26px;gap:12px 32px}
+.gMapTop .gOver{margin-bottom:10px}
+.gMapTop p{max-width:72ch;margin-top:12px}
+.gColumns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:26px;align-items:start}
+.gRoad,.gAside{padding:26px 30px;background:var(--bg-surface);border:1px solid var(--edge);border-radius:24px;box-shadow:var(--rim)}
+.gAside{padding:18px 22px 22px}
+.gMap .gRoad h2,.gAside h2{font-size:1.275rem}
+.gCount{font-size:.91rem;color:var(--green);font-weight:560}
+.gMeter{height:5px;background:var(--edge);margin-top:14px;border-radius:9px;overflow:hidden}
+.gStep{display:flex;position:relative;align-items:flex-start;gap:14px;padding-top:22px}
+.gStep+.gStep{padding-top:18px}
+.gStep:has(+.gStep):before{content:'';position:absolute;left:17px;width:2px;background:var(--edge);top:45px;bottom:-29px}
+.gStep.done:before{background:var(--green);animation:gLine .42s ease-out;transform-origin:top}
+.gCheck{flex-shrink:0;width:36px;height:36px;font-size:.875rem;line-height:1;border:1px solid var(--border-strong);border-radius:50%;font-weight:600;background:var(--bg-surface-solid);position:relative;z-index:1}
+.gStep.done .gCheck,.gCheck:hover{background:var(--green);color:var(--text-inverse);border-color:transparent}
+.gStep.active .gCheck{border-color:var(--green);color:var(--green);background:var(--accent-soft)}
+.gStep.done .gCheck{animation:gMark .37s ease-out}
+.gTask{flex:1}
+.gStepHead,.gMoreSteps button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;gap:12px}
+.gStepHead small{margin:0 0 6px}
+.gStep.active small,.gStepHead:hover strong,.gStepHead:hover svg,.gMoreSteps button:hover{color:var(--green)}
+.gStepHead strong{font-size:1.05rem;line-height:1.35;letter-spacing:-.025em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.gStepHead span{min-width:0}.gStepHead svg,.gMoreSteps button svg{color:var(--muted)}
+.gStep.done strong{color:var(--muted);font-weight:470}
+.gNow{animation:gMove .3s ease-out}
+.gNow p,.gAside p,.gTip,.gSuccess{font-size:.93rem}
+.gNow a,.gOpen{display:inline-flex;align-items:center;gap:6px;font-size:.945rem;min-height:38px;margin-top:4px;font-weight:570}
+.gTip,.gSuccess{background:var(--accent-soft);padding:16px;border-radius:14px;margin-top:16px;color:var(--label)}
+.gMoreSteps{border-top:1px solid var(--edge);margin-top:23px;padding-top:10px}
+.gMoreSteps summary,.gAside summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.925rem;font-weight:560;min-height:40px;line-height:1.4;color:var(--green)}
+.gMoreSteps button{padding:10px 0;font-size:.94rem;line-height:1.45}
+.gTabs{display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:4px;background:var(--bg-muted);border-radius:16px}
+.gTabs button{flex:1;padding:10px 7px;font-size:.88rem;border-radius:12px;min-height:40px;font-weight:520;color:var(--muted)}
+.gTabs button[aria-pressed=true]{background:var(--bg-surface-solid);color:var(--fg);box-shadow:0 2px 6px #1737220d}
+.gTabs button:hover{color:var(--green)}
+.gAsideBody{margin-top:22px;animation:gMove .28s}
+.gAsideBody>details{border-bottom:1px solid var(--edge);padding:12px 0}
+.gAsideBody>details summary{justify-content:space-between;color:var(--fg);font-size:1rem}
+.gAsideBody>details small{margin-top:5px}
+.gAsideBody>.gPrimary{margin-top:14px;min-height:44px;font-size:.93rem;padding:10px 16px}
+.gAside .calendar{margin:0}
+.gDate{display:flex;align-items:center;gap:9px;font-weight:560;font-size:.93rem;color:var(--green);margin-bottom:13px}
+.gAside .calendar>a{font-size:1.18rem;line-height:1.32;letter-spacing:-.03em}
+.gAside .calendar small{margin:9px 0 3px}
+.gAside .calendar details p{margin:0 0 10px}
+.gAside .calendarActions{gap:4px 12px;margin:12px 0 18px}
+.gAside .calendarWeb{padding-top:10px;border-top:1px solid var(--edge)}
+.gAside .calendarWeb a{font-size:.89rem}
+.gSheet:has(.icsViewer){width:min(1180px,94vw);max-height:92svh}
+.gSheet .icsViewer h2{font-size:1.12rem}
+.gMap dialog.mDialog,.gallery dialog:not(.gSheet){background:var(--bg-surface-solid);color:var(--fg)}
+.gMap .mRole,.gMap .mPills button{border-radius:16px}
+.gMap .mHello{color:var(--green)}
+.gMap .mScroll p{font-size:1rem;line-height:1.48}
+.gMap .mMessage{max-width:90%}
+.gMap .mMessage .mLink{background:var(--bg-surface-solid)}
+.gMap .mLink{border-radius:15px}
+.mCompose textarea:focus-visible{outline-offset:1px}
+.gMap .mScroll details{border-top:1px solid var(--edge);margin-top:12px}
+.gMap .mScroll summary{color:var(--green);font-weight:550;cursor:pointer;padding:14px 0}
+.gMap .mScroll .mPills{gap:8px}
+.gMap .mPills button{font-size:.91rem;min-height:42px}
+.gMap .mTop{padding:18px 24px}
+.gMap .mTop h2{font-size:1.25rem}
+.gScene{display:flex;flex-direction:column;margin:0 auto;width:min(1360px,calc(100% - 2*var(--gutter)));min-height:100dvh;padding-block:28px;position:relative}
+.night:after{content:'';pointer-events:none;position:fixed;inset:0;z-index:50;animation:gClose .53s ease-out both;background:radial-gradient(ellipse at center,transparent 5%,#030607d0 78%);opacity:0}
+.gSHead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.gSHead .gBack{justify-self:start}
+.gSHead .gRound{justify-self:end}
+.gSHead kbd{font-family:inherit;font-weight:460;border:1px solid var(--edge);border-radius:6px;padding:3px 6px;font-size:.76rem}
+.gSHead>div{padding:10px 20px;text-align:center;border-radius:36px;background:var(--bg-surface);font-size:.94rem;font-weight:520;border:1px solid var(--edge)}
+.gSGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(32px,5vw,94px);align-items:center;margin:auto;width:min(1190px,100%);padding:42px 0}
+.gSArt{width:100%;max-width:505px;align-self:center;justify-self:center}
+.gSituation{min-width:0;animation:gMove .32s ease-out}
+.gSituation h1{font-size:clamp(1.48rem,2.1vw,2.12rem);line-height:1.26;letter-spacing:-.03em;text-wrap:pretty}
+.gDots{display:flex;gap:6px;max-width:140px;margin-bottom:18px}
+.gDots i{height:4px;border-radius:6px;background:var(--border-strong);flex:1}
+.gDots .active{background:var(--green)}
+.gDecisions{display:grid;gap:10px;margin-top:24px}
+.gDecisions button{display:flex;align-items:center;justify-content:flex-start;background:var(--bg-surface);border:1px solid var(--edge);border-radius:18px;gap:16px;padding:16px 20px;min-height:66px;text-align:left;line-height:1.44;font-size:1rem}
+.gDecisions button>span{display:grid;place-items:center;flex-shrink:0;border-radius:50%;width:32px;height:32px;border:1px solid var(--border-strong);font-size:.875rem;color:var(--muted)}
+.gDecisions button:enabled:hover,.gDecisions button.right{background:var(--accent-soft);border-color:var(--green)}
+.gDecisions button.right>span{background:var(--green);color:var(--text-inverse)}
+.gDecisions button.wrong{border-color:var(--state-error)}
+.gDecisions button.wrong>span,.gFeedback .miss{color:var(--state-error)}
+.gDecisions button small{display:block;margin-bottom:3px;color:var(--muted);font-size:.8rem}
+.gFeedback{margin-top:20px;animation:gMove .3s}
+.gSpoken{margin-top:12px}
+.gSpoken .gComposer,.gMatch{animation:gMove .22s}
+.gSpoken .gComposer textarea,.gSpoken .voiceButton,.gSpoken .voiceNotice{color:var(--fg)}
+.gSpoken .gComposer textarea::placeholder{color:var(--muted)}
+.gSpoken .voiceNotice{background:var(--bg-surface-solid)}
+.gSpoken .gSend,.night .gPrimary{background:var(--green);color:var(--text-inverse)}
+.gMatch{margin-top:12px}
+.gMatch p{margin:8px 0;color:var(--muted);font-size:.925rem}
+.gSpoken [aria-expanded=true] .lucide-chevron-down{transform:rotate(180deg)}
+.gDecisions button:disabled{opacity:1}
+.gFeedback p{max-width:62ch}
+.gFeedback strong,.gScore{color:var(--green);font-weight:580}
+.gFeedback p{margin:6px 0 12px;font-size:.98rem}
+.gFeedback .gReviewActions{margin-top:14px}
+.gallery .gFeedback button.gPrimary{min-height:48px}
+@keyframes gClose{0%{opacity:1}100%{opacity:0}}
+@keyframes gMark{0%{transform:scale(.75)}65%{transform:scale(1.14)}100%{transform:none}}
+@keyframes gLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(max-width:959px){
+ .gDesk,.gMap,.gScene{margin:6px auto 18px;width:min(720px,calc(100% - 2*var(--gutter)))}
+ .gDesk,.gColumns,.gSGrid{grid-template-columns:minmax(0,1fr);gap:18px}
+ .gCard{padding:22px;margin-top:13px}
+ .gNav{flex-wrap:wrap;justify-content:center;max-width:100%}
+ .gMapTop{margin:26px 0 20px;flex-wrap:wrap}
+ .gMapTop p{font-size:.96rem}
+ .gSGrid{padding:18px 0}
+ .gSArt{width:min(45vw,235px)}
+ .gScene{padding:8px 0;min-height:auto}
+ .gSHead kbd{display:none}
+}
+@media(max-width:600px){
+ .gCard{padding:19px;border-radius:20px}
+ .gCard .gReviewActions,.gFeedback .gReviewActions{margin-top:12px;gap:6px 16px}
+ .gCard .gReviewActions .gPlay,.gFeedback .gPrimary{width:100%}
+ .gCard p{font-size:.95rem}
+ .gRoutes h1{margin-bottom:16px}
+ .gNav{gap:2px;padding:4px;border-radius:18px;justify-content:space-between}
+ .gNav button{padding:9px 7px;font-size:.808rem;gap:4px}
+ .gNav button:not(:last-child)>svg{display:none}
+ .gNav button:last-child{padding-inline:10px}
+ .gRoad,.gAside{padding:18px 15px;border-radius:20px}
+ .gStep{gap:10px}
+ .gStepHead strong{font-size:.96rem}
+ .gCheck{width:30px;height:30px}
+ .gStep:has(+.gStep):before{left:14px}
+ .gStepHead,.gMoreSteps button{gap:5px}
+ .gNow p{font-size:.91rem}
+ .gTabs button{font-size:.82rem;padding-inline:5px}
+ .gSHead{gap:6px;grid-template-columns:auto 1fr auto}
+ .gSHead>div{font-size:.82rem;padding:9px 12px;justify-self:center}
+ .gDecisions button{padding:12px;gap:10px;min-height:52px;font-size:.94rem}
+ .gSituation h1{font-size:1.32rem}
+ .gFeedback .gReviewActions{justify-content:center}
+ .gSituation .gOver{font-size:.75rem}
+ .gSGrid{padding-top:6px}
+ .gDots{margin-bottom:14px}
+ .gMap .mTop{padding:16px 18px}
+ .gMap .mScroll{padding:16px}
+}
+@media(max-width:374px){.gNav button{font-size:.77rem;padding-inline:5px}.gNav button:last-child{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){.gDesk,.gMap,.gScene,.gSituation,.gFeedback,.gAxisHead b,.gStep.done:before,.night:after,.gStep.done .gCheck{animation:none}}

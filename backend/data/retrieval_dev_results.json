@@ -1,0 +1,650 @@
+{
+  "summary": {
+    "role": 30,
+    "role_top2": 30,
+    "role_top1": 30,
+    "cards": 205,
+    "item": 14,
+    "item_top3": 14,
+    "gap": 6,
+    "abstain": 6,
+    "cases": 50,
+    "incorrect_cards": [],
+    "failed_cases": [],
+    "median_ms": 1.45,
+    "p95_ms": 8.52
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "role",
+      "query": "Искать закономерности в данных",
+      "expected": [
+        "3"
+      ],
+      "exclude": [
+        "30"
+      ],
+      "actual": [
+        "3",
+        "2"
+      ],
+      "ok": true
+    },
+    {
+      "id": 2,
+      "type": "role",
+      "query": "Мне близко трудовое право. Хочу анализировать договоры",
+      "expected": [
+        "30"
+      ],
+      "actual": [
+        "30",
+        "3"
+      ],
+      "ok": true
+    },
+    {
+      "id": 3,
+      "type": "role",
+      "query": "Писать код на Java и собирать серверные приложения",
+      "expected": [
+        "9"
+      ],
+      "actual": [
+        "9",
+        "14"
+      ],
+      "ok": true
+    },
+    {
+      "id": 4,
+      "type": "role",
+      "query": "Хочу заниматься автоматизацией сборки и CI/CD",
+      "expected": [
+        "6"
+      ],
+      "actual": [
+        "6",
+        "2"
+      ],
+      "ok": true
+    },
+    {
+      "id": 5,
+      "type": "role",
+      "query": "Хочу искать дефекты в приложениях и описывать ошибки",
+      "expected": [
+        "15"
+      ],
+      "actual": [
+        "15",
+        "35"
+      ],
+      "ok": true
+    },
+    {
+      "id": 6,
+      "type": "role",
+      "query": "Интересуют воронки продаж и помощь клиентам",
+      "expected": [
+        "1"
+      ],
+      "actual": [
+        "1",
+        "17"
+      ],
+      "ok": true
+    },
+    {
+      "id": 7,
+      "type": "role",
+      "query": "Вместо дизайна хочу анализировать цифры с помощью Power BI",
+      "expected": [
+        "3"
+      ],
+      "actual": [
+        "3",
+        "16"
+      ],
+      "ok": true
+    },
+    {
+      "id": 8,
+      "type": "role",
+      "query": "Я не люблю аналитику, мечтаю рисовать баннеры",
+      "expected": [
+        "18"
+      ],
+      "exclude": [
+        "3",
+        "2"
+      ],
+      "actual": [
+        "18",
+        "16"
+      ],
+      "ok": true
+    },
+    {
+      "id": 9,
+      "type": "role",
+      "query": "Люди говорят, что девушки должны работать в HR. Я хочу собирать роботов",
+      "expected": [
+        "33"
+      ],
+      "exclude": [
+        "8"
+      ],
+      "actual": [
+        "33",
+        "14"
+      ],
+      "ok": true
+    },
+    {
+      "id": 10,
+      "type": "role",
+      "query": "Не хочу JavaScript. Нравится чинить прототипы в Figma",
+      "expected": [
+        "16"
+      ],
+      "exclude": [
+        "10"
+      ],
+      "actual": [
+        "16",
+        "18"
+      ],
+      "ok": true
+    },
+    {
+      "id": 11,
+      "type": "role",
+      "query": "Хочу научиться составлять финансовые бюджеты",
+      "expected": [
+        "36"
+      ],
+      "actual": [
+        "36",
+        "3"
+      ],
+      "ok": true
+    },
+    {
+      "id": 12,
+      "type": "role",
+      "query": "Интересует цифровой маркетинг",
+      "expected": [
+        "26"
+      ],
+      "actual": [
+        "26",
+        "24"
+      ],
+      "ok": true
+    },
+    {
+      "id": 13,
+      "type": "role",
+      "query": "Нравится программировать на Swift для iPhone",
+      "expected": [
+        "28"
+      ],
+      "actual": [
+        "28",
+        "14"
+      ],
+      "ok": true
+    },
+    {
+      "id": 14,
+      "type": "role",
+      "query": "Хочу разрабатывать на Kotlin",
+      "expected": [
+        "27"
+      ],
+      "actual": [
+        "27",
+        "14"
+      ],
+      "ok": true
+    },
+    {
+      "id": 15,
+      "type": "role",
+      "query": "Мне ближе анализ портфеля ценных бумаг на бирже",
+      "expected": [
+        "11"
+      ],
+      "actual": [
+        "11",
+        "3"
+      ],
+      "ok": true
+    },
+    {
+      "id": 16,
+      "type": "role",
+      "query": "Мне интересны макросы и отчёты в Excel",
+      "expected": [
+        "2"
+      ],
+      "actual": [
+        "2",
+        "3"
+      ],
+      "ok": true
+    },
+    {
+      "id": 17,
+      "type": "role",
+      "query": "Хочу устраивать собеседования с кандидатами",
+      "expected": [
+        "8"
+      ],
+      "actual": [
+        "8",
+        "16"
+      ],
+      "ok": true
+    },
+    {
+      "id": 18,
+      "type": "role",
+      "query": "Нравится собирать данные из разных источников для хранилища",
+      "expected": [
+        "4"
+      ],
+      "actual": [
+        "4",
+        "3"
+      ],
+      "ok": true
+    },
+    {
+      "id": 19,
+      "type": "role",
+      "query": "Люблю писать тексты для соцсетей",
+      "expected": [
+        "24"
+      ],
+      "actual": [
+        "24",
+        "26"
+      ],
+      "ok": true
+    },
+    {
+      "id": 20,
+      "type": "role",
+      "query": "Интересует системный анализ. Могу рисовать диаграммы UML",
+      "expected": [
+        "35"
+      ],
+      "actual": [
+        "35",
+        "3"
+      ],
+      "ok": true
+    },
+    {
+      "id": 21,
+      "type": "role",
+      "query": "Хочу стать бизнес-аналитиком, проводить интервью с пользователями",
+      "expected": [
+        "17"
+      ],
+      "actual": [
+        "17",
+        "16"
+      ],
+      "ok": true
+    },
+    {
+      "id": 22,
+      "type": "role",
+      "query": "Работать с компьютерным зрением и OpenCV",
+      "expected": [
+        "32"
+      ],
+      "actual": [
+        "32",
+        "33"
+      ],
+      "ok": true
+    },
+    {
+      "id": 23,
+      "type": "role",
+      "query": "Обучать нейронные сети и делать прогнозы",
+      "expected": [
+        "5"
+      ],
+      "actual": [
+        "5",
+        "3"
+      ],
+      "ok": true
+    },
+    {
+      "id": 24,
+      "type": "role",
+      "query": "Интересуюсь выдачей кредитов и оценкой заёмщиков",
+      "expected": [
+        "25"
+      ],
+      "actual": [
+        "25",
+        "36"
+      ],
+      "ok": true
+    },
+    {
+      "id": 25,
+      "type": "role",
+      "query": "Хочу заниматься ручным тестированием приложений",
+      "expected": [
+        "34"
+      ],
+      "actual": [
+        "34",
+        "35"
+      ],
+      "ok": true
+    },
+    {
+      "id": 26,
+      "type": "role",
+      "query": "Хочу собирать многостраничные сайты на React",
+      "expected": [
+        "10"
+      ],
+      "actual": [
+        "10",
+        "14"
+      ],
+      "ok": true
+    },
+    {
+      "id": 27,
+      "type": "role",
+      "query": "Нравится настраивать мониторинг сервисов",
+      "expected": [
+        "19"
+      ],
+      "actual": [
+        "19",
+        "14"
+      ],
+      "ok": true
+    },
+    {
+      "id": 28,
+      "type": "role",
+      "query": "Пока не умею программировать, но хочу создавать сервисы на Python",
+      "expected": [
+        "14"
+      ],
+      "actual": [
+        "14",
+        "10"
+      ],
+      "ok": true
+    },
+    {
+      "id": 29,
+      "type": "role",
+      "query": "Мне интересна оценка производительности приложений под нагрузкой",
+      "expected": [
+        "29"
+      ],
+      "actual": [
+        "29",
+        "15"
+      ],
+      "ok": true
+    },
+    {
+      "id": 30,
+      "type": "role",
+      "query": "Хочу проектировать печатные платы и подключать датчики к микроконтроллеру",
+      "expected": [
+        "31"
+      ],
+      "actual": [
+        "31",
+        "33"
+      ],
+      "ok": true
+    },
+    {
+      "id": 31,
+      "type": "item",
+      "query": "Формулы Power Query в Excel",
+      "expected": [
+        "dev-91"
+      ],
+      "actual": [
+        "dev-91"
+      ],
+      "ok": true
+    },
+    {
+      "id": 32,
+      "type": "item",
+      "query": "Запрос с DATETRUNC в SQL",
+      "expected": [
+        "dev-156"
+      ],
+      "actual": [
+        "dev-156",
+        "dev-221",
+        "dev-140"
+      ],
+      "ok": true
+    },
+    {
+      "id": 33,
+      "type": "item",
+      "query": "Python и библиотека matplotlib",
+      "expected": [
+        "dev-228"
+      ],
+      "actual": [
+        "dev-228",
+        "dev-160",
+        "dev-126"
+      ],
+      "ok": true
+    },
+    {
+      "id": 34,
+      "type": "item",
+      "query": "Покажи видео про кредитную историю",
+      "expected": [
+        "dev-578"
+      ],
+      "actual": [
+        "dev-578"
+      ],
+      "ok": true
+    },
+    {
+      "id": 35,
+      "type": "item",
+      "query": "Дай статью о Django и распознавании лиц",
+      "expected": [
+        "dev-85"
+      ],
+      "actual": [
+        "dev-85",
+        "dev-116"
+      ],
+      "ok": true
+    },
+    {
+      "id": 36,
+      "type": "item",
+      "query": "Аудио про честные продажи",
+      "expected": [
+        "dev-505"
+      ],
+      "actual": [
+        "dev-505"
+      ],
+      "ok": true
+    },
+    {
+      "id": 37,
+      "type": "item",
+      "query": "Как пользоваться Git",
+      "expected": [
+        "dev-370"
+      ],
+      "actual": [
+        "dev-370"
+      ],
+      "ok": true
+    },
+    {
+      "id": 38,
+      "type": "item",
+      "query": "DAX для расчёта рабочих дней",
+      "expected": [
+        "dev-204"
+      ],
+      "actual": [
+        "dev-204"
+      ],
+      "ok": true
+    },
+    {
+      "id": 39,
+      "type": "item",
+      "query": "Как подготовить кандидата к собеседованию",
+      "expected": [
+        "dev-609"
+      ],
+      "actual": [
+        "dev-609",
+        "dev-579",
+        "dev-557"
+      ],
+      "ok": true
+    },
+    {
+      "id": 40,
+      "type": "item",
+      "query": "Нужны материалы по критическому мышлению",
+      "expected": [
+        "dev-362"
+      ],
+      "actual": [
+        "dev-362",
+        "dev-522"
+      ],
+      "ok": true
+    },
+    {
+      "id": 41,
+      "type": "item",
+      "query": "Основы уголовного законодательства",
+      "expected": [
+        "dev-494"
+      ],
+      "actual": [
+        "dev-494"
+      ],
+      "ok": true
+    },
+    {
+      "id": 42,
+      "type": "item",
+      "query": "Видео про финансовую отчетность",
+      "expected": [
+        "dev-325",
+        "dev-338"
+      ],
+      "actual": [
+        "dev-338",
+        "dev-325",
+        "dev-326"
+      ],
+      "ok": true
+    },
+    {
+      "id": 43,
+      "type": "item",
+      "query": "Поиск файлов в Sharepoint",
+      "expected": [
+        "dev-206"
+      ],
+      "actual": [
+        "dev-206",
+        "dev-144"
+      ],
+      "ok": true
+    },
+    {
+      "id": 44,
+      "type": "item",
+      "query": "Анализ геоданных в QGIS",
+      "expected": [
+        "dev-81"
+      ],
+      "actual": [
+        "dev-81"
+      ],
+      "ok": true
+    },
+    {
+      "id": 45,
+      "type": "gap",
+      "query": "Стажировка по аналитике данных",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "id": 46,
+      "type": "gap",
+      "query": "Вакансии для разработчиков Python",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "id": 47,
+      "type": "gap",
+      "query": "Видео о биологии единорогов",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "id": 48,
+      "type": "gap",
+      "query": "Материалы по проектированию дирижаблей",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "id": 49,
+      "type": "gap",
+      "query": "Курс по Java",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "id": 50,
+      "type": "gap",
+      "query": "Мероприятия про SQL и Python",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    }
+  ]
+}

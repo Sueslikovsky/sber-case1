@@ -1,0 +1,1 @@
+Alpha Cephei, vosk-model-small-ru-0.22, unchanged archive. Apache License 2.0 (Apache-2.0.txt). https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip

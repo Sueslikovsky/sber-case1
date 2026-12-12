@@ -1,0 +1,323 @@
+/* Short screens keep the same touch targets. Only content determines overflow. */
+.gallery .gHeader{min-height:clamp(68px,9dvh,88px)}
+.gallery .gMain{padding-block:0}
+.gGrid,.gGrid.start,.gMap,.gDesk{margin-block:clamp(12px,2.4dvh,28px) clamp(18px,4dvh,40px)}
+.gGrid .gDisplay{max-width:min(100%,65dvh)}
+.gSignature{top:calc(100% + 12px)}
+.gGrid:not(.review) .gPanel{padding-block:0}
+.gChat h1{font-size:clamp(1.7rem,2.45vw,2.4rem)}
+.gChat .gFoot{margin-top:14px;gap:6px 12px}
+.gChat .idLaunch{margin:0;border:0;padding:6px 8px;min-height:40px;font-size:.92rem;gap:7px}
+.gallery .gComposer:has(textarea:focus-visible){outline:2px solid var(--green);outline-offset:1px;box-shadow:none}
+:root[data-contrast] .gallery .gComposer:has(textarea:focus-visible){outline-color:var(--focus-ring);outline-offset:3px}
+.gComposer textarea,.mDialog .mCompose textarea{min-width:0;min-height:0;max-height:min(8lh,24dvh);line-height:1.45;resize:none;field-sizing:content;flex:1 1 98px;width:auto;padding:5px 0}
+.gComposer .voiceButton,.mCompose .voiceButton{min-width:40px;min-height:42px}
+.gComposer .voiceNotice{order:5;flex-basis:100%}
+.gSend{flex-shrink:0}
+.gHeader:has(.gNav){display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+.gLogo,.gToolbar button.cbOpen{white-space:nowrap}
+.gNavSlot:empty{display:none}
+.gNavSlot{min-width:0}
+.gNavSlot .gNav{flex-wrap:wrap;justify-content:center}
+.gHeader:has(.gNav) .gToolbar{flex-shrink:0}
+.gNavSlot .gNav button{white-space:nowrap;gap:7px;padding-inline:clamp(10px,1vw,16px)}
+.gNavSlot .gNav button:last-child{padding-inline:11px}
+.gNavSlot .gNav button[data-testid=ask]{background:var(--text-primary);color:var(--text-inverse)}
+.gNavSlot .gNav button[data-testid=ask]:hover{background:var(--green)}
+.gMap .gMapTop{margin:0 0 24px}
+.gMapTop .gExport{white-space:nowrap;flex-shrink:0;border-radius:14px;background:var(--bg-surface);border:1px solid var(--edge);min-height:46px;padding:8px 18px}
+.gMapTop .gExport:hover{text-decoration:none;border-color:var(--green)}
+@media(min-width:760px) and (max-width:1079px){
+ .gallery .gMap{width:calc(100% - 2*var(--gutter))}
+ .gMap .gMapTop{flex-wrap:nowrap;gap:15px;margin-bottom:16px}
+ .gMap .gColumns{grid-template-columns:minmax(0,1.3fr) minmax(312px,1fr);gap:16px}
+ .gMap .gRoad,.gMap .gAside{padding:16px 18px}
+ .gMap .gAsideBody{margin-top:16px}
+ .gMap .gTabs button{padding-inline:6px}
+ .gMap .gNow p{line-height:1.4}
+ .gMap .gStep{padding-top:14px}
+ .gMap .gMoreSteps{margin-top:16px;padding-top:5px}
+ .gMap .gAside .calendarActions{margin-block:8px}
+ .gMap .gAside .calendarWeb{padding-top:6px}
+ .gMap .gAside .calendarWeb p{margin-top:3px}
+ .gMap .gAside .calendar>a{font-size:1.09rem}
+}
+.gSheet .pulseTg{margin:0;padding:10px 0 0}
+
+/* A single focal point with equal columns either side, also in the saved profile. */
+.gGrid.review,.gDesk{width:min(1480px,calc(100% - 2*var(--gutter)))}
+.gGrid.review{display:block}
+.gReview,.monumentProfile,.gDesk{
+ display:grid;max-width:none;grid-template-columns:minmax(0,1fr) min(37vw,63dvh,555px) minmax(0,1fr);
+ align-items:center;column-gap:clamp(12px,2vw,38px);row-gap:14px;padding-block:0
+}
+.heroIntro,.heroTraits,.gPortrait{min-width:0}
+.heroArt{width:100%;aspect-ratio:1;position:relative;isolation:isolate}
+.heroIntro{grid-column:1;grid-row:1}
+.heroTraits{grid-column:3;grid-row:1}
+.gReview>.heroArt,.monumentProfile>.heroArt{grid-column:2;grid-row:1}
+.heroIntro h1{font-size:clamp(2rem,3.8vw,3.85rem);letter-spacing:-.055em;line-height:1.06;text-wrap:balance}
+.heroIntro .gIntro{font-size:1.025rem;margin:16px 0 22px;text-wrap:pretty}
+.heroIntro .gReviewActions{margin-top:14px;gap:8px 15px}
+.heroIntro .gRating{flex-wrap:wrap;padding:4px;gap:2px}
+.gRating button{padding-inline:5px;white-space:nowrap;font-size:clamp(.85rem,1.1vw,.965rem)}
+.gAxisHead{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 16px;gap:4px 14px;padding-block:11px}
+.gAxisHead small{grid-column:1;grid-row:2}
+.gAxisHead i,.gAxisHead svg{grid-row:1/3;grid-column:2}
+.gAxisHead svg{grid-column:3;color:var(--muted)}
+.gAxisHead:hover{color:var(--green)}
+.gAxes>small{font-size:.865rem;margin-top:8px}
+.gAxes .gEvidence{padding-bottom:10px}
+.gEvidenceSource{display:none}
+@media(max-width:599px){.heroTraits .gEvidenceSource{display:block;color:var(--muted);margin-bottom:4px}}
+.gTags button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:var(--tint)}
+.gTags button{min-height:40px}
+.gInlineTune h2{margin-bottom:16px}
+.gMap .pausePlan{margin-left:10px}
+.gTuneAxis button:disabled{opacity:.68}
+.gMap .mScroll .mPills button:enabled:hover{background:var(--tint)}
+.gTuneAxis{border-left:3px solid var(--green);padding-left:16px}
+.gInlineTune .gTuneAxis{margin:14px 0}
+.gTuneAxis p{color:var(--muted);line-height:1.42}
+.gTuneAxis .gPrimary,.gEdit .gPrimary{min-height:44px;padding:10px 17px;border-radius:14px}
+.gEdit textarea[data-testid=correction]{min-height:68px;font-size:1rem}
+.gSheet.wide[open]:has(.monumentProfile){width:min(94%,1430px);max-width:94vw;background:var(--bg-canvas)}
+.monumentProfile{grid-template-columns:minmax(0,1fr) min(34vw,58dvh,520px) minmax(0,1fr);margin-block:16px}
+.monumentProfile .heroIntro small{display:block;margin-top:16px}
+.monumentProfile .heroIntro p{margin-block:12px}
+.monumentProfile .heroIntro h2{font-size:clamp(1.7rem,2.65vw,2.8rem)}
+.gDesk{grid-template-columns:minmax(0,1fr) min(33vw,53dvh,510px) minmax(0,1fr)}
+.gDesk .gRoutes{text-align:center;grid-column:1/-1}
+.gDesk .gRoutes h1{margin-bottom:0}
+.gDesk .gPortrait{position:static;display:grid;grid-template-columns:minmax(0,1fr);justify-content:center;justify-items:center;grid-column:2;grid-row:2;gap:16px}
+.gPortrait .gFoot{justify-content:center;gap:4px 18px;margin:0}
+.gDesk .gCard{grid-row:2;margin:0;padding:clamp(16px,1.8vw,30px)}
+.gDesk .gCard:first-of-type{grid-column:1}
+.gDesk .gCard:last-of-type{grid-column:3}
+.gCard .gReviewActions{gap:6px 14px}
+.gCard .gPlay{width:100%}
+.gCard .gText{margin-inline:auto}
+.gDesk .gCard p{line-height:1.47}
+.gDesk .gCard h2{text-wrap:balance}
+.gCard .gReasons summary{min-height:44px;display:flex;align-items:center;gap:8px;color:var(--green);font-size:.92rem;cursor:pointer}
+.gCard .gReasons p{margin-top:0}
+.gCard .gReasons:not([open])+.gReviewActions{margin-top:4px}
+.gDesk .gCard .gReasons:has(+p){margin-bottom:6px}
+
+/* Modal chrome never receives the browser's focus ring. Its controls keep theirs. */
+dialog[open]:focus{outline:none}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.gMap .mScroll summary{display:flex;align-items:center;justify-content:space-between}
+details[open]>summary>svg:last-child{transform:rotate(180deg)}
+.gMap .mTop{padding-block:16px}
+.mDialog .mCompose{margin:0 20px 20px;padding:7px 8px 7px 16px;flex-shrink:0}
+.gMap .mScroll{padding-block:16px}
+.gMap .mMessage{margin:12px 0}
+.gMap .mMessage.user{margin-left:auto}
+.gMap .mMessage:first-child{margin-top:0}
+.gMap .mMessage p{color:var(--fg)}
+.gMap .mScroll .mPills{margin:12px 0 0}
+.gMap .mScroll>.mPills:first-child{margin-top:0}
+.gMap .mScroll .mPills button{padding:9px 12px}
+.gMap .mScroll .mLink{border-radius:0;padding-inline:0;justify-content:space-between}
+.answerSource{display:block;color:var(--muted);margin-top:7px;font-size:.825rem}
+.gMap .mScroll p{margin-block:0 6px}
+.gMap .mScroll .mMessage p{margin:0}
+.gScene{margin-block:0;padding-block:clamp(10px,2dvh,24px)}
+.gSGrid{padding-block:clamp(10px,2.2dvh,26px)}
+.gScene:has(.gFeedback) .gDecisions button{padding-block:10px;min-height:53px}
+.gSituation .gFeedback{margin-top:14px}
+.gFeedback .gReviewActions{margin-top:10px}
+@media(min-width:920px) and (max-width:1270px){
+ .gHeader:has(.gNav){grid-template-columns:auto minmax(0,1fr) auto}
+ .gNavSlot{justify-self:center}
+ .gNavSlot .gNav button{padding-inline:10px}
+}
+@media(max-width:1110px){
+ .heroIntro .gRating{flex-wrap:wrap}
+ .gDesk .gCard p{font-size:.945rem}
+ .gDesk .gCard h2{font-size:1.28rem}
+ .gPortrait .gFoot{gap:0 12px}
+ .gPortrait .gFoot .gText{font-size:.87rem}
+}
+@media(max-width:959px){
+ .gGrid.chat .gArt{display:none}
+ .gGrid.chat .gPanel{max-width:640px}
+ .gGrid.review,.gDesk{width:min(850px,calc(100% - 2*var(--gutter)))}
+ .gGrid.review .gReview,.monumentProfile,.gDesk{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+ .gReview>.heroArt,.monumentProfile>.heroArt{grid-area:1/1/2/-1;width:min(45vw,36dvh);justify-self:center}
+ .heroTraits{grid-area:2/2}
+ .heroIntro{grid-area:2/1}
+ .gDesk .gPortrait{grid-area:2/1/3/-1}
+ .gDesk .gPortrait .heroArt{width:min(40vw,30dvh)}
+ .gDesk .gCard:first-of-type{grid-area:3/1}
+ .gDesk .gCard:last-of-type{grid-area:3/2}
+ .gScene .gSGrid{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:16px}
+ .gScene .gSArt{width:100%}
+ .gScene .gSituation h1{font-size:1.4rem}
+ .gScene .gDecisions button{font-size:.95rem;padding:10px 14px;min-height:52px}
+}
+@media(min-width:721px) and (max-width:959px) and (max-height:820px){
+ .gGrid.start{grid-template-columns:.82fr 1.18fr;gap:30px}
+ .gGrid.start .gArt{width:100%}
+ .gGrid.review .gReview,.monumentProfile,.gDesk{grid-template-columns:1fr 30vw 1fr;gap:12px}
+ .gReview>.heroArt,.monumentProfile>.heroArt{grid-area:1/2;width:100%}
+ .heroTraits{grid-area:1/3}
+ .heroIntro{grid-area:1/1}
+ .gDesk .gPortrait{grid-area:2/2}
+ .gDesk .gPortrait .heroArt{width:100%}
+ .gDesk .gCard:first-of-type{grid-area:2/1}
+ .gDesk .gCard:last-of-type{grid-area:2/3}
+ .gDesk .gCard{padding:13px}
+ .gDesk .gCard h2{font-size:1.15rem}
+ .gDesk .gCard p{font-size:.925rem;line-height:1.37}
+ .gDesk .gCard .gText{font-size:.85rem}
+ .gPortrait .gFoot{flex-direction:column}
+ .heroIntro .gIntro{font-size:.95rem}
+ .heroIntro .gRating{flex-direction:column;background:none;padding:0;gap:6px}
+ .heroIntro .gRating button:not([aria-pressed=true]){background:var(--bg-surface);border:1px solid var(--edge)}
+ .heroIntro .gPrimary{padding:10px 14px;font-size:.93rem}
+ .heroTraits .gAxisHead{gap:4px 6px;font-size:.935rem}
+}
+@media(max-width:919px){
+ .gHeader:has(.gNav){grid-template-columns:1fr auto;gap:8px;padding:12px 0 0}
+ .gNavSlot{grid-row:2;grid-column:1/-1;justify-self:center}
+ .gNavSlot .gNav button{font-size:.88rem}
+}
+@media(max-height:760px){
+ .gGrid,.gGrid.start,.gDesk{margin-block:10px 16px}
+ .gGrid.start .gStage{min-height:64px;padding-block:9px}
+ .gGrid .gIntro{margin-bottom:16px}
+ .gGrid .gOver{margin-bottom:11px}
+ .gGrid .gChoices{margin:16px 0 12px}
+ .gGrid .gChoices button{min-height:48px;padding-block:10px}
+ .gGrid .gBack{margin-bottom:0}
+ .gChat .gFoot{margin-top:8px}
+ .gDecisions{margin-top:14px;gap:7px}
+ .gSituation .gOver{margin-bottom:9px}
+ .gScene .gDecisions button{padding:9px 14px;min-height:49px;line-height:1.32}
+ .gFeedback p{font-size:.94rem;line-height:1.38}
+}
+@media(min-width:510px) and (max-height:800px){
+ .gChoices.paired{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+ .gGrid.review .gReview,.monumentProfile,.gDesk{grid-template-columns:minmax(0,1fr);gap:18px}
+ .gReview>.heroArt,.monumentProfile>.heroArt{width:min(62vw,30dvh)}
+ .heroTraits,.heroIntro,.gDesk .gCard:first-of-type,.gDesk .gCard:last-of-type{grid-area:auto}
+ .heroIntro .gRating{flex-wrap:wrap}
+ .heroIntro .gIntro{font-size:.96rem;margin:8px 0 14px}
+ .heroIntro .gReviewActions{margin-top:8px}
+ .gDesk .gPortrait{gap:6px}
+ .gDesk .gCard{padding:14px 16px}
+ .gDesk .gCard .gReviewActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+ .gDesk .gCard .gReviewActions button{font-size:.875rem;line-height:1.28;white-space:normal;min-height:48px;padding-inline:5px}
+ .gDesk .gCard .gReviewActions .gText{margin-inline:0}
+ .gDesk .gCard .gReviewActions .gText svg{display:none}
+ .gDesk .gCard .gReviewActions .gPlay{padding-block:7px}
+ .gDesk .gCardLabel{margin-bottom:5px}
+ .gDesk .gCard h2{font-size:1.19rem}
+ .gDesk .gPortrait .heroArt{width:min(60vw,27dvh)}
+ .gGrid.start .gArt{width:min(48vw,25dvh)}
+ .gScene .gSGrid{display:flex;flex-direction:column;justify-content:center;gap:10px}
+ .gScene .gSArt{width:min(43vw,20dvh)}
+ .gScene .gSituation h1{font-size:1.28rem}
+ .gScene .gDecisions{margin-top:16px}
+ .gScene:has(.gFeedback) .gSArt{display:none}
+ .gMapTop .gExport{min-height:40px;font-size:.9rem;padding-inline:12px}
+ .gNavSlot .gNav button{font-size:.84rem;padding-inline:9px}
+ .gNavSlot .gNav button:not(:last-child)>svg{display:none}
+ .gNavSlot .gNav button:last-child{padding-inline:8px}
+ .mDialog .mCompose{margin:0 14px 14px;padding-left:12px}
+}
+@media(max-width:450px){
+ .gChat .gFoot{gap:4px 8px}
+ .gChat .gFoot .idLaunch{order:2;flex-basis:100%;background:var(--accent-soft);margin-bottom:3px}
+ .gHeader .gNavSlot{width:100%}
+ .gHeader .gNav{justify-content:space-around}
+ .gHeader .gNav button,.gHeader .gNav button:last-child{font-size:.82rem;padding-inline:6px}
+}
+@media(max-width:359px){
+ .gHeader .gNav button,.gHeader .gNav button:last-child{font-size:.76rem;padding-inline:4px}
+}
+:root[data-large] .gNavSlot .gNav{flex-wrap:wrap;justify-content:center}
+@media(min-width:920px) and (max-width:1259px){
+ .gHeader:has(.gNav) .gToolbar button.cbOpen{width:44px;min-height:44px;padding:0;gap:0;font-size:0}
+}
+@media(max-width:600px){
+ .gHeader:has(.gNav){gap:6px}
+ .gHeader:has(.gNav) .gToolbar{gap:4px}
+ .gHeader:has(.gNav) .gNav{column-gap:0}
+}
+@media(max-width:599px){
+ .gGrid.review,.gDesk{margin-block:12px}
+ .gGrid.review .gReview{gap:12px}
+ .gDesk{row-gap:12px}
+ .gReview .heroArt{width:min(54vw,26dvh)}
+ .heroIntro .gOver{display:none}
+ .gReview .heroIntro .gIntro{display:none}
+ .heroTraits .gAxisHead{min-height:46px;gap:2px 10px;padding-block:6px}
+ .heroTraits .gAxisHead small{display:none}
+ .gReview .gAxes>small{font-size:.82rem}
+ .gReview .heroTraits .gAxes{gap:0}
+ .heroIntro .gReviewActions{display:grid;grid-template-columns:1fr auto;column-gap:8px}
+ .heroIntro .gReviewActions button:first-child.gPrimary{width:auto;padding-inline:12px;font-size:.92rem}
+ .heroIntro .gReviewActions button:only-child{justify-self:start}
+ .heroIntro .gReviewActions .gText{gap:4px}
+ .heroIntro .gReviewActions .gPrimary svg{display:none}
+ .gReview .heroTraits h2{font-size:1.14rem}
+ .gReview .gAxes{margin-top:8px}
+ .heroIntro .gReviewActions{margin-top:6px}
+ .heroIntro .gReviewActions button:first-child.gPrimary{min-height:46px}
+ .gReview .heroIntro h1{font-size:1.8rem}
+ .heroIntro .gRating{margin-top:9px}
+}
+@media(max-width:360px){
+ .heroIntro .gReviewActions{display:flex}
+}
+@media(min-width:600px) and (max-width:720px){
+ .gGrid.review .gReview,.monumentProfile,.gDesk{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+ .gGrid.review .heroArt,.monumentProfile .heroArt{grid-area:1/1/2/-1;width:min(45vw,32dvh)}
+ .heroIntro{grid-area:2/1}
+ .heroTraits{grid-area:2/2}
+ .gDesk .gCard:first-of-type{grid-area:3/1}
+ .gDesk .gCard:last-of-type{grid-area:3/2}
+ .gDesk .gCard .gReviewActions{display:flex;gap:5px}
+ .gDesk .gCard .gReviewActions .gText{margin-inline:auto}
+ .gDesk .gCard .gReviewActions .gPlay{width:100%}
+ .gDesk .gPortrait{grid-area:2/1/3/-1}
+ .heroIntro .gOver{display:none}
+ .heroIntro .gIntro{font-size:.94rem}
+}
+@media(min-width:600px) and (max-width:959px){
+ .heroTraits .gAxisHead{min-height:54px;padding-block:7px;gap:2px 8px}
+ .heroTraits .gAxes{margin-top:10px}
+ .heroTraits .gAxes>small{line-height:1.35}
+}
+:root[data-large] .heroIntro .gReviewActions{display:flex}
+:root[data-large] .heroIntro .gRating{flex-wrap:wrap}
+:root[data-large] .gDesk .gCard .gReviewActions{display:flex}
+:root[data-large] .gDesk .gCard .gReviewActions button{font-size:1rem}
+@media(min-width:960px) and (max-height:780px){
+ .gMap{margin-block:12px 18px}
+ .gMap .gMapTop{margin-bottom:18px}
+ .gMap .gRoad{padding-block:20px}
+ .gMap .gStep{padding-top:16px}
+ .gMap .gMoreSteps{margin-top:16px}
+}
+@media(min-width:820px) and (max-width:959px){
+ .gMap .gAside .calendarWeb a{font-size:.85rem}
+}
+@media(max-height:700px) and (min-width:720px){
+ .gScene .gSGrid{padding-block:8px}
+ .gScene .gDecisions button{padding-block:7px}
+ .gScene .gDots{margin-bottom:10px}
+ .gScene .gFeedback p{margin-block:4px}
+ .gScene .gSHead .gRound{min-height:40px;width:40px}
+}
+@media(max-width:720px){
+ .gReview .heroTraits>.gInlineTune{padding-bottom:10px}
+ .gReview:has(.gInlineTune,.gReviewList) .heroArt{width:min(42vw,18dvh)}
+ .gDesk .gPortrait .gFoot{justify-self:stretch}
+}

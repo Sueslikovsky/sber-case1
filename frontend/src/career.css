@@ -1,0 +1,150 @@
+/* Shared controls and transitions */
+:root{color-scheme:light;scrollbar-color:#aec6b7 transparent;scrollbar-width:thin}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{appearance:none;-webkit-appearance:none;font-family:inherit;margin:0}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:0}
+a{color:var(--green);text-decoration:none}
+a:focus-visible{outline:3px solid #78bdec;outline-offset:3px;border-radius:4px}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:inherit}
+input:-webkit-autofill{-webkit-text-fill-color:var(--fg);box-shadow:inset 0 0 0 60px white}
+textarea{resize:none}
+summary::-webkit-details-marker{display:none}
+::selection{background:#c9f2d5;color:#142621}
+nav button span,.primary,.send,.step button,.link,.voiceButton,.tryRole,.decisions button,.check{transition:background .22s,color .2s,transform .2s,box-shadow .2s,border-color .2s}
+.primary svg,.send svg,.link svg,.back svg,summary svg,.course svg{transition:transform .24s}
+.primary:not(:disabled):hover svg,.link:hover svg{transform:translateX(3px)}
+.back:hover svg{transform:translateX(-3px)}
+.send:not(:disabled):hover svg{transform:translateY(-2px)}
+nav .current span{animation:land .43s cubic-bezier(.15,.83,.3,1)}
+.page{animation:flow .38s cubic-bezier(.16,.76,.35,1) both}
+.student{animation:student .55s cubic-bezier(.16,.76,.35,1) both}
+dialog[open],.feedback,.editForm,.error,.voiceNotice,details[open] p{animation:flow .27s both}
+dialog[open]::backdrop{animation:shade .22s both}
+.examples button,.item,.role{animation:flow .35s ease-out backwards}
+.examples button:nth-child(3),.role:nth-of-type(2),.item:nth-of-type(2){animation-delay:.045s}
+.examples button:nth-child(n+4),.item:nth-of-type(3){animation-delay:.085s}
+@keyframes land{from{transform:scale(.84)}55%{transform:scale(1.09)}to{transform:none}}
+@keyframes flow{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes student{from{opacity:.52;transform:translateX(13px)}to{opacity:1;transform:none}}
+@keyframes shade{from{opacity:0}to{opacity:1}}
+.course{position:relative;z-index:3}
+.course>button{width:100%;height:56px;justify-content:space-between;font-size:17px;font-weight:425;letter-spacing:-.2px;border-radius:13px;border:1.3px solid #cbd6d0;padding:0 16px}
+.course>button:hover{border-color:#90a49a}
+.course>button[aria-expanded=true]{border-color:#0a904c;box-shadow:0 0 0 3px #1da2571c}
+.course>button[aria-expanded=true] svg,details[open] svg{transform:rotate(180deg)}
+.placeholder{color:#74857d}
+.courses{position:absolute;width:100%;top:calc(100% + 6px);max-height:min(315px,43vh);overflow:auto;padding:6px;border-radius:15px;background:white;border:1px solid var(--edge);box-shadow:0 16px 42px #082c1d1c;animation:flow .18s both}
+.courses.above{top:auto;bottom:calc(100% - 22px)}
+.courses>div{cursor:pointer;min-height:42px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;padding:8px 11px;font-size:16px;font-weight:450}
+.courses>.hot{background:var(--tint)}.courses>[aria-selected=true]{color:var(--green);font-weight:600}
+.embedded .top{grid-template-columns:1fr auto 1fr}
+.embedded footer,.embedded .top{width:90%}
+.embedded .brand span{display:none}
+.embedded .top{min-height:68px}
+.embedded .conversation,.embedded .summary,.embedded .scene{margin-block:32px}
+.role>div{min-width:0}
+.roleActions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:18px}
+.tryRole{min-height:44px;background:var(--tint);color:var(--green);font-weight:570;border-radius:12px;padding:0 16px}
+.tryRole:hover{background:#d6f1dd}
+.tryRole svg:first-child{stroke-width:2}
+.scene{width:min(750px,86%);margin:46px auto}
+.scene .kicker{margin:38px 0 16px}
+.scene h1{font-size:clamp(28px,2.4vw,36px);line-height:1.21;letter-spacing:-.04em}
+.decisions{margin:30px 0 22px;display:grid;gap:12px}
+.decisions button{border:1.25px solid #cbd6d0;padding:16px 18px;font-size:17px;line-height:1.4;text-align:left;justify-content:start;gap:15px;border-radius:16px}
+.decisions button span{width:32px;aspect-ratio:1;display:grid;place-items:center;flex:none;border-radius:50%;background:#edf4ef;color:var(--green);font-weight:600}
+.decisionNote{color:var(--muted);font-size:15px;margin-top:14px}
+.decisions button:not(:disabled):hover{border-color:var(--button)}
+.decisions button:disabled{opacity:1}
+.decisions button small{display:block;color:var(--green);font-size:14px;font-weight:580;margin-bottom:3px}
+.decisions button.right{background:#f1faf3;border-color:var(--green)}
+.decisions button.right span,.check[aria-checked=true]{background:var(--button);color:white;border-color:var(--button)}
+.decisions button.wrong{background:#fff5f2;border-color:#c9533d}
+.decisions button.wrong span{background:#b33923;color:white}
+.decisions button.wrong small,.feedback strong.miss{color:#a73521}
+.feedback strong{font-size:19px;color:var(--green);font-weight:620}
+.feedback p,.finish{font-size:17px;color:var(--green);line-height:1.48}
+.feedback p{margin:5px 0;color:var(--label)}
+.feedback .sceneScore{display:block;margin:20px 0 0;font-size:21px;color:var(--fg)}
+.feedback .actions{margin-top:20px}
+.calendarDialog{width:min(1190px,96vw);padding:16px 26px 26px;max-height:94svh}
+.calendarDialog>.split{margin-bottom:18px;font-size:21px}
+footer a{color:inherit;text-underline-offset:3px}
+footer a:hover{color:var(--green)}
+@media(max-width:500px){
+  footer{flex-wrap:wrap;gap:4px 12px;height:auto;padding:10px 0;justify-content:center}
+  .calendarDialog{padding:10px 14px 20px}
+}
+.map{width:min(1060px,88%);margin:30px auto}
+.mapTop .minor{color:var(--green);font-size:16px}
+.mapHead{margin:26px 0 38px}
+.mapHead h1{margin:10px 0 12px;font-size:clamp(34px,3.8vw,52px)}
+.mapHead p{color:var(--muted);font-size:18px;line-height:1.45}
+.mapBody{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8%}
+.map h2{font-size:23px}
+.progressLabel{font-size:14px;color:var(--green)}
+.progressLine{background:var(--edge);border-radius:8px;height:4px;margin-top:16px;overflow:hidden}
+.progressLine i{display:block;height:100%;background:var(--button);transition:width .34s cubic-bezier(.16,.76,.35,1)}
+.steps .latePractice{color:#954012;font-size:14px;line-height:1.55}
+.item{display:flex;gap:17px;align-items:flex-start;padding:21px 0;border-bottom:1px solid var(--edge)}
+.check{width:24px;height:24px;border:1.5px solid #aebfb4;border-radius:7px;flex:none;margin-top:2px}
+.check:hover{border-color:var(--green)}
+.check svg{animation:land .35s}
+.item small,.map aside small{display:block;font-size:14px;color:var(--muted);margin-bottom:5px}
+.item a,.calendar a{display:block;color:var(--fg);font-size:18px;font-weight:600;letter-spacing:-.35px;line-height:1.27;overflow-wrap:anywhere}
+.item.checked a{color:var(--green)}
+.item a svg,.calendar a svg{color:var(--green);vertical-align:middle}
+.item p,.map aside p{line-height:1.5;font-size:15px;color:var(--label);margin-top:7px;overflow-wrap:anywhere}
+.map aside>h2{margin-bottom:19px}
+.map details{border-top:1px solid var(--edge);padding:11px 0}
+.map summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:530;gap:10px}
+.map summary:hover{color:var(--green)}
+.map summary small{color:var(--green);margin:2px 0 0;font-weight:450}
+.map details p{font-size:14px;color:var(--muted)}
+.calendar{margin-top:23px}
+.calendar h2{margin-bottom:10px}
+.calendar a{font-size:16px}
+.calendarActions{margin:15px 0 12px;display:flex;align-items:center;gap:2px 17px;flex-wrap:wrap}
+.calendarActions .link{font-size:14px;gap:6px}
+.calendar .calendarHint,.calendar .calendarWeb p{font-size:14px;color:var(--muted);line-height:1.45}
+.calendar .calendarHint{background:var(--tint);padding:11px 13px;border-radius:12px;color:var(--label);margin:10px 0}
+.calendarWeb [role="group"]{display:flex;flex-wrap:wrap;gap:0 12px}
+.calendarWeb a{display:inline-flex;align-items:center;gap:1px;min-height:40px;font-size:14px;letter-spacing:-.25px;color:var(--green);font-weight:550}
+.calendarWeb a:hover,.calendarWeb a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.finish,.mapFoot{margin-top:24px}
+.mapFoot small{color:var(--muted)}
+@media(max-height:820px) and (min-width:851px){.course>button{height:50px}.role{padding:15px 0}.roleActions{margin-top:10px}.scene .kicker{margin-top:22px}}
+@media(max-width:850px){
+  .embedded .top{grid-template-columns:1fr auto 1fr;gap:10px;padding-block:10px}
+  .embedded nav{grid-row:1;grid-column:2}
+  .embedded nav button+button:before{display:none}
+  .embedded nav{gap:16px}
+  .mapBody{grid-template-columns:1fr;gap:36px}
+  .map{width:88%}
+  .mapFoot{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:590px){
+  .course>button{height:52px;padding:0 12px}
+  .scene,.map{width:calc(100% - 40px);margin:24px auto}
+  .scene .kicker{margin:22px 0 12px}
+  .decisions button{font-size:16px;padding:13px 10px;gap:10px}
+  .roleActions{gap:4px 12px}
+  .roleActions .link,.tryRole{font-size:15px}
+  .roleActions .link{min-height:42px}
+  .item{gap:12px}
+  .item a{font-size:17px}
+  .mapTop{flex-wrap:wrap;gap:2px 8px}
+  .mapTop button,.mapTop .minor{font-size:14px}
+  .mapHead{margin:20px 0 28px}
+  .embedded .brand b{display:none}
+  .embedded .top{width:92%}
+  .embedded .conversation,.embedded .summary,.embedded .scene{margin-block:24px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ux-panel input:is([type=checkbox],[type=radio]){appearance:none;display:inline-grid;place-content:center;background:white;border:1.5px solid #718a7a;border-radius:5px;cursor:pointer;transition:background-color .15s}
+.ux-panel input[type=radio]{border-radius:50%}
+.ux-panel input:is([type=checkbox],[type=radio]):checked{background:#087843;border-color:#087843}
+.ux-panel input[type=radio]:checked::after{content:'';width:7px;height:7px;background:white;border-radius:50%}
+.ux-panel input[type=checkbox]:checked::after{content:'';width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
