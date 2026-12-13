@@ -25,6 +25,8 @@ export default function Rehearsal({journey:j,track:t,close}:Props){
  const [busy,work]=useState(false)
  const [mic,dictate]=useState(false)
  const answer=useRef<HTMLTextAreaElement>(null)
+ const body=useRef<HTMLDivElement>(null)
+ const feedback=useRef<HTMLDivElement>(null)
  const active=useRef(0)
  const done=j.done[t.id]??[]
  const finish=log.length===6
@@ -42,7 +44,17 @@ export default function Rehearsal({journey:j,track:t,close}:Props){
    if(!finish)void request()
    return ()=>{active.current++}
  },[log])
- useEffect(()=>{if(turn&&!turn.feedback&&window.matchMedia('(pointer:fine)').matches)answer.current?.focus()},[turn])
+ useEffect(()=>{
+   const list=body.current
+   if(!list)return
+   if(turn?.feedback&&feedback.current){
+     // Keep the entire review in view when possible, otherwise start at the first hint.
+     list.scrollTop+=feedback.current.getBoundingClientRect().top-list.getBoundingClientRect().top
+   }else{
+     list.scrollTop=0
+     if(turn&&window.matchMedia('(pointer:fine)').matches)answer.current?.focus({preventScroll:true})
+   }
+ },[turn])
  function commit(rows:Log){
    try{if(rows.length)sessionStorage.setItem(key,JSON.stringify(rows));else sessionStorage.removeItem(key)}catch{/* optional */}
    setLog(rows)
@@ -52,7 +64,7 @@ export default function Rehearsal({journey:j,track:t,close}:Props){
  const resource=t.steps.find(step=>weak.some(w=>w.topic===step.skill))??t.steps.find(step=>!done.includes(step.id))??t.steps[0]
  const grade=turn?.feedback
  return <Sheet title={finish?'Разбор собеседования':'Пробное собеседование'} close={close}>
-  <div className="tryInterview" data-testid="rehearsal">
+  <div className="tryInterview" data-testid="rehearsal" ref={body}>
    <div className="tryMeta"><span>{t.title}</span><b>{Math.min(6,log.length+1)} из 6</b></div>
    <div className="tryDots" aria-hidden>{Array.from({length:6},(_,i)=><i key={i} className={i<log.length||i===log.length&&grade?'finished':i===log.length?'here':''}/>)}</div>
    {finish?<div className="trySummary" data-testid="interview-summary">
@@ -65,7 +77,7 @@ export default function Rehearsal({journey:j,track:t,close}:Props){
       <div className="tryActions"><button className="gPrimary" onClick={close}>К карте</button><button className="softAction" onClick={()=>commit([])}><RefreshCw size={15}/>Заново</button></div>
    </div>:turn&&<div key={turn.position}>
      <h3 data-testid="interview-question">{turn.question}</h3>
-     {grade?<div role="status" className="tryFeedback" data-testid="interview-feedback">
+     {grade?<div ref={feedback} role="status" className="tryFeedback" data-testid="interview-feedback">
         {grade.found.length>0&&<div className="tryFound">{grade.found.map(s=><span key={s}><Check size={14}/>{s}</span>)}</div>}
         <p>{grade.hint}</p><small>{grade.engine==='gigachat'?'Вопрос от GigaChat':'Разбор по критериям'}</small>
         <div className="tryActions"><button className="gPrimary" data-testid="interview-next" onClick={()=>commit([...log,{topic:turn.topic,feedback:grade}])}>

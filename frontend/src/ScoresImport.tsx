@@ -1,3 +1,4 @@
+import {demoHeaders} from './demoStudent'
 import {useEffect, useRef, useState} from 'react'
 import {FileSpreadsheet} from 'lucide-react'
 
@@ -29,7 +30,7 @@ export default function ScoresImport({onApply}:{onApply:(value:Scores)=>void}){
     setStatus('')
     try{
       const res = await fetch('/api/v1/scores/import?format='+extension,{
-        method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:file,
+        method:'POST', headers:{...demoHeaders(),'Content-Type':'application/octet-stream'}, body:file,
         signal:AbortSignal.any([controller.signal,AbortSignal.timeout(15000)])
       })
       const data = await res.json()

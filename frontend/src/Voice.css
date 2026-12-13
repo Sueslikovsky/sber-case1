@@ -4,6 +4,8 @@
 .voiceButton:disabled{opacity:.55}
 .voiceButton[aria-pressed=true],.voiceButton[aria-pressed=true]:hover{background:#ffefeb;color:#a52a21}
 .voiceNotice{order:10;flex:0 0 100%;display:flex;align-items:center;gap:3px 14px;flex-wrap:wrap;color:var(--label,#354840);font-size:14px;line-height:1.45}
-.voiceNotice button{min-height:36px;font-weight:560;color:var(--green,#087745);text-align:left}
+.voiceNotice button{min-height:38px;font-weight:560;color:var(--green,#087745);text-align:center;border-radius:11px;padding:5px 10px;border:1px solid var(--border-strong,#cadbd2)}
+.voiceNotice button:first-of-type:not(:last-child){background:var(--tint,#eaf7ed);border-color:transparent}
+.voiceNotice:has(button){gap:7px 8px;padding-block:4px}
 .voiceNotice button:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:520px){.voiceButton{padding:0}.voiceButton span{display:none}}

@@ -20,6 +20,7 @@ COPY backend/requirements.txt backend/requirements-voice.txt backend/cabinet-pos
 RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY backend/*.py backend/sber_events.json backend/events-document-demo.json backend/telegram-avatar.jpg ./
 COPY backend/data/ ./data/
+COPY backend/certs/russian_trusted_root_ca.crt ./certs/
 COPY study/student.pdf /opt/pulse/study/student.pdf
 COPY --from=ui /build/dist/ /opt/pulse/frontend/dist/
 USER 10001:10001

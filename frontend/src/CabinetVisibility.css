@@ -1,0 +1,20 @@
+.cbStudent .cbVisibility {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--green);
+  text-align: left;
+  font-weight: 550;
+  font-size: .9rem;
+}
+.cbStudent .cbVisibility:hover {background: var(--tint);border-color: var(--green)}
+.cbStudent .cbSharePanel .cbLink {text-align: left}
+
+.demoIdentity{display:grid;gap:3px}
+.demoIdentity small{white-space:nowrap;font-size:12px;line-height:1.15;font-weight:600;color:var(--green,#067148)}
+.demoExpired{width:min(500px,90vw);margin:18vh auto;line-height:1.5}
+.demoExpired a{display:inline-block;background:#08764a;color:white;padding:12px 20px;border-radius:16px}

@@ -45,3 +45,9 @@
  .life .lfRow{flex-wrap:wrap}
  .life .lfRow>span{min-width:105px}
 }
+@media(max-height:700px) and (max-width:540px){
+ .gSheet[open]:has(.life){max-height:95dvh}
+ .gSheet .dialogBody:has(.life){padding:14px;gap:12px}
+ .gSheet .life,.gSheet .life form.lfGroup{gap:9px}
+ .gSheet .life input{padding:10px 12px}
+}

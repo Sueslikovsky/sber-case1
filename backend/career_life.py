@@ -15,7 +15,7 @@ import career_life_worker as worker
 import events
 import opportunities
 from cabinet import Journey, account, no_store, now, organizer, student, validate
-from cabinet_store import archive, chosen, latest, tenant
+from cabinet_store import archive, chosen, latest, tenant, test_hr_session
 from interview import ABUSE, HEALTH, INJECTION, PRIVACY, Strict
 
 router=APIRouter(prefix="/api/v1/cabinet",tags=["career-life"],dependencies=[Depends(no_store)])
@@ -164,7 +164,7 @@ def view(a):
     data=state(a)
     return {"restricted":school(a),"watches":data.get("watches",[]),
             "outcomes":data.get("outcomes",[]),"news":public_news(a),
-            "available":bool(worker.secret()),"linked":bool(data.get("alertChat"))}
+            "available":not test_hr_session.get() and bool(worker.secret()),"linked":bool(data.get("alertChat"))}
 
 
 def save(db,owner,a):
@@ -309,6 +309,8 @@ def detach(data):
 
 @router.post("/life/link")
 def issue(owner:str=Depends(student)):
+    if test_hr_session.get():
+        raise HTTPException(403,"В тестовом кабинете уведомления доступны только на сайте.")
     with archive() as db:
         a=account(db,owner)
         data=state(a)

@@ -57,6 +57,9 @@ def isolated(monkeypatch, tmp_path):
         finally:
             # Only objects created by this fixture can exist under the random name.
             control.execute(sql.SQL("DROP TABLE IF EXISTS {}.pulse_publications").format(name))
+            control.execute(sql.SQL("DROP TABLE IF EXISTS {}.pulse_evidence_files").format(name))
+            control.execute(sql.SQL("DROP TABLE IF EXISTS {}.pulse_progress_grants").format(name))
+            control.execute(sql.SQL("DROP TABLE IF EXISTS {}.pulse_methodology").format(name))
             control.execute(sql.SQL("DROP TABLE IF EXISTS {}.pulse_profile_links").format(name))
             control.execute(sql.SQL("DROP TABLE IF EXISTS {}.pulse_profiles").format(name))
             control.execute(sql.SQL("DROP TABLE IF EXISTS {}.pulse_profile_schema").format(name))

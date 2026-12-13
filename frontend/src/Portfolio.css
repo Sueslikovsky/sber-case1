@@ -1,0 +1,16 @@
+.workList .workFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.workList :is(select,input,textarea){min-width:0;width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:11px;background:var(--bg-canvas);line-height:1.35}
+.workList input[type=file]{font-size:.87rem}
+.workList input::file-selector-button{border:0;background:var(--tint);font:inherit;color:var(--green);padding:8px 11px;border-radius:8px;cursor:pointer}
+.workSummary{display:grid;gap:5px;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+.workSummary strong{font-weight:610;font-size:1.05rem}
+.workSummary p{white-space:pre-line}
+.workSummary a{text-decoration:underline;text-underline-offset:3px}
+.workActions,.workSkills{display:flex;flex-flow:row wrap;gap:6px 12px;align-items:center}
+.workActions{gap:4px 18px}
+.workSkills:empty{display:none}
+.workSkills :is(button,span){display:inline-flex;font-size:.86rem;background:var(--tint);border-radius:20px;padding:5px 11px;color:var(--green);font-weight:540}
+.workSkills button{border:1px solid var(--border-strong);background:var(--bg-surface-solid);min-height:38px}
+.workSkills button[aria-pressed=true],.workSkills button:hover{background:var(--tint);border-color:var(--green)}
+.cbStudent .cbTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:440px){.workList .workFields{grid-template-columns:1fr}.cbStudent .cbTabs button{padding-inline:3px;font-size:.82rem}}

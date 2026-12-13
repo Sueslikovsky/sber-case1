@@ -1,5 +1,6 @@
 """Short personal archives. Each deployment binds its own partner on the server."""
 from contextlib import contextmanager
+from contextvars import ContextVar
 import hashlib
 import hmac
 import json
@@ -8,9 +9,11 @@ from pathlib import Path
 import re
 import secrets
 import sqlite3
+import time
 
 
 HOME = Path(__file__).resolve().parent / ".runtime"
+test_hr_session = ContextVar("test_hr_session", default=False)
 COLUMNS = """CREATE TABLE IF NOT EXISTS pulse_accounts (
     tenant TEXT NOT NULL, owner TEXT NOT NULL, state TEXT NOT NULL,
     PRIMARY KEY (tenant,owner))"""
@@ -24,7 +27,7 @@ LINKS = """CREATE TABLE IF NOT EXISTS pulse_profile_links (
     FOREIGN KEY (tenant,profile_id) REFERENCES pulse_profiles(tenant,profile_id) ON DELETE CASCADE)"""
 MIGRATIONS = """CREATE TABLE IF NOT EXISTS pulse_profile_schema (
     tenant TEXT PRIMARY KEY, version INTEGER NOT NULL)"""
-PROFILE_KEYS = frozenset(("versions", "share", "work_format", "shortlisted"))
+PROFILE_KEYS = frozenset(("versions", "share", "shared_at", "work_format", "shortlisted"))
 
 
 def _postgres(dsn):
@@ -38,31 +41,58 @@ def _postgres(dsn):
     return psycopg.connect(dsn, **options)
 
 
-def init_hr():
+def init_hr(*, demo=False):
     HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
-    file = HOME / "hr.key"
+    file = HOME / ("hr-test.txt" if demo else "hr.key")
     try:
         fd = os.open(file, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     except FileExistsError:
         print("Ключ уже создан. Существующий файл оставлен без изменений.")
         return
     with os.fdopen(fd, "w", encoding="ascii") as output:
-        output.write(secrets.token_urlsafe(32))
-    print("Ключ для входа организатора сохранён в backend/.runtime/hr.key")
+        output.write(("test-" if demo else "") + secrets.token_urlsafe(32))
+    print(f"Ключ для входа сохранён в backend/.runtime/{file.name}")
 
 
-def hr_allowed(token: str) -> bool:
-    expected = os.getenv("PULSE_HR_TOKEN")
+def hr_allowed(token: str, *, demo=False) -> bool:
+    expected = None if demo else os.getenv("PULSE_HR_TOKEN")
     if expected is None:
         try:
-            expected = (HOME / "hr.key").read_text(encoding="ascii").strip()
+            name = "hr-test.txt" if demo else "hr.key"
+            expected = (HOME / name).read_text(encoding="ascii").strip()
         except (OSError, UnicodeError):
             return False
     return len(expected) >= 24 and hmac.compare_digest(token.encode(), expected.encode())
 
 
 def tenant():
-    return os.getenv("PULSE_CABINET_PARTNER", "campus")
+    partner = os.getenv("PULSE_CABINET_PARTNER", "campus")
+    return "hr-test:" + partner if test_hr_session.get() else partner
+
+
+def _student_signature(key, expiry):
+    partner = os.getenv("PULSE_CABINET_PARTNER", "campus")
+    return hmac.digest(key.encode(), f"demo-student/v1:{partner}:{expiry}".encode(), "sha256").hex()
+
+
+def issue_demo_pass(token):
+    if not hr_allowed(token, demo=True):
+        return None
+    expiry = str(int(time.time()) + 8*3600)
+    return expiry + "." + _student_signature(token, expiry)
+
+
+def valid_demo_pass(value):
+    if not re.fullmatch(r"[0-9]{10}\.[0-9a-f]{64}",value):
+        return False
+    expiry, sig = value.split(".")
+    if int(expiry) <= time.time():
+        return False
+    try:
+        key = (HOME / "hr-test.txt").read_text(encoding="ascii").strip()
+    except (OSError, UnicodeError):
+        return False
+    return len(key)>=24 and hmac.compare_digest(sig, _student_signature(key, expiry))
 
 
 def owner_id(token):
@@ -100,13 +130,15 @@ def profile(a):
     axes=[{"id":x["id"],"value":x["value"]} for x in portrait.get("axes",[])]
     seed=portrait.get("artSeed")
     art={"artSeed":seed} if isinstance(seed,str) and re.fullmatch(r"[a-f0-9]{24}",seed) else {}
-    return {"id": a["id"], **summary(j),
+    return {"id": a["id"], **summary(j), **pick(a, ("shared_at",)),
             "work_format":a.get("work_format",""),
             "role_id":track["id"],"skills":practiced, "studying":studying,
             "axes":axes, **art, "shortlisted":a.get("shortlisted",False),
             "progress": [{"when": v["when"], **summary(v["journey"])} for v in a["versions"][:5]
                          if chosen(v["journey"])],
             "visits": sum(b["status"] == "visited" for b in a["events"]),
+            "portfolio": [pick(x, ("kind","title","summary","skills","when","url","verified"))
+                          for x in a.get("portfolio", []) if x.get("shared")],
             "applications": [pick(x, ("id","kind","url","title","deadline","submission","status","when"))
                              for x in a.get("applications", []) if x["status"] != "cancelled"],
             "invites": [public_invite(invite) for invite in a["invites"]]}

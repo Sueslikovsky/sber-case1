@@ -159,7 +159,7 @@ export default function Voice({onText, onActive, disabled}: Props) {
       const status = await fetch(route + '/status', {signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]), redirect:'error'})
         .then(r => r.ok ? r.json() : null).catch(() => null)
       if (!active) return
-      if (!status?.available) return finish('Локальная модель недоступна. Можно ввести ответ с клавиатуры.', true)
+      if (!status?.available) return finish('Локальная диктовка недоступна.', true)
       setModel(status.engine === 'gigaam-v4' ? 'GigaAM' : 'Vosk')
       stream = await navigator.mediaDevices.getUserMedia({audio: {
         channelCount: 1, noiseSuppression: true, echoCancellation: true, autoGainControl: true
@@ -204,8 +204,8 @@ export default function Voice({onText, onActive, disabled}: Props) {
     {hint && <div className="voiceNotice" data-testid="voice-notice">
       <span><span role="status">{hint}</span>{recording && ' · ' + elapsed + ' / 30 с'}</span>
       {phase === 'offer' && <>
-        <span>Для распознавания речи браузер может передать запись своему поставщику.</span>
-        <button type="button" disabled={disabled} onClick={() => start(true)}>Разрешить диктовку через браузер</button>
+        <span>Браузер может передать запись своему поставщику для распознавания речи.</span>
+        <button type="button" aria-label="Разрешить диктовку через браузер" disabled={disabled} onClick={() => start(true)}>Диктовать в браузере</button>
       </>}
       {phase !== 'idle' && <button type="button" onClick={() => {
         cancel.current()

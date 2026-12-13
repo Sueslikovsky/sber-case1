@@ -29,7 +29,8 @@
 .gMap .gStepHead svg,.gMap .gMoreSteps button svg{border-radius:50%;width:30px;height:30px;padding:6px;flex:none;background:var(--bg-muted);color:var(--fg)}
 .gMap .gStepHead:hover svg,.gMap .gMoreSteps button:hover svg{background:var(--green);color:var(--text-inverse)}
 .gMap .gStepHead:hover strong{color:var(--green)}
-.gMap .gNow{margin-top:11px;gap:8px}
+.gMap .gNow{margin-top:11px;gap:8px;align-items:stretch}
+.gMap .gNow a.gPrimary{text-align:center}
 .gMap .gNow a.gPrimary,.tryActions .gPrimary,.mapPractice .gPrimary,.gMap .gOpen{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:13px;font-size:.95rem;font-weight:560;padding:10px 17px;margin:0;text-decoration:none;background:var(--green);color:var(--text-inverse)}
 .gMap .gNow a.gPrimary:hover,.gMap .gOpen:hover{background:var(--accent-hover)}
 .softAction,.gMap .gAside .calendarActions :is(.send,.link),.gMap .gMoreSteps>summary,.gMap .mScroll button.gText{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 14px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface-solid);color:var(--fg);font-weight:540;font-size:.92rem;text-decoration:none;cursor:pointer}
@@ -76,8 +77,15 @@
 .gMap .mScroll .mLink svg{flex:none;color:var(--green)}
 .gMap .mScroll .mPills.chatNext button{background:var(--bg-surface-solid);border:1px solid var(--border-strong);border-radius:24px;color:var(--fg);display:flex;gap:8px;min-height:40px;padding:8px 14px}
 .gMap .mScroll .mPills.chatNext button:hover{border-color:var(--green)}
-.gMap .mDialog .mCompose{margin:0 22px 22px}
+.gMap .mDialog .mCompose{margin:5px 22px 22px}
+.gMap .mDialog[data-tab=mentor] .mScroll{overscroll-behavior:contain;scroll-padding-block:10px}
+.gMap .mDialog .mCompose .voiceNotice{max-height:30dvh;overflow-y:auto}
+:root[data-large] .gallery .gComposer :is(.gSend,.voiceButton){min-height:42px}
 .tryInterview .tryMeta,.tryFound,.tryDots{display:flex;align-items:center;gap:7px}
+.gSheet[open]:has(.tryInterview){max-height:92dvh;max-width:94vw}
+.gSheet:has(.tryInterview) .dialogBody{max-height:inherit;grid-template-rows:auto minmax(0,1fr)}
+.tryInterview{overflow:auto;overscroll-behavior:contain;padding:5px;margin:-5px;scroll-padding-block:6px}
+.tryInterview .tryActions button{flex:auto}
 .tryInterview .tryMeta{justify-content:space-between;font-size:.9rem;color:var(--muted)}
 .tryMeta b{white-space:nowrap;color:var(--green)}
 .tryDots{margin:13px 0 24px}
@@ -92,6 +100,14 @@
 .tryInterview .tryFound{flex-wrap:wrap;margin:15px 0}
 .tryFound span{display:inline-flex;gap:5px;align-items:center;background:var(--tint);color:var(--green);border-radius:14px;font-size:.86rem;padding:6px 10px}
 .tryActions{margin-top:18px}
+@media(max-height:650px){
+ .gSheet:has(.tryInterview) .dialogBody{padding:14px 16px;gap:12px}
+ .gSheet:has(.tryInterview) .dialogBody h2{font-size:1.16rem}
+ .gSheet .tryInterview h3{margin-bottom:10px;font-size:1.18rem}
+ .tryInterview .tryDots{margin:8px 0 14px}
+ .tryInterview .tryFound{margin:10px 0 9px}
+ .tryInterview .tryActions{margin-top:10px}
+}
 .tryResult{padding:10px 0;border-top:1px solid var(--edge)}
 .tryResult p{margin:3px 0}
 .restartReason{display:grid;gap:8px;font-size:.94rem;margin:18px 0}
@@ -118,6 +134,7 @@
 @media(max-width:760px){
  .gMap .gColumns{grid-template-columns:minmax(0,1fr);gap:14px}
  .gMap .gMapTop{align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+ .gMap .gMapTop:not(:has(.admissionOpen)){flex-wrap:nowrap}
  .gMapTop .mapTools{width:auto;max-width:100%;gap:8px}
  .gMap .gMapTop h1{font-size:1.8rem}
  .gMap .gRoad,.gMap .gAside{padding:16px}
@@ -128,7 +145,8 @@
  .gMap .active .gStepHead strong{font-size:1.08rem}
  .gMap .gNow{margin-left:-38px}
  .gMap .gNow a.gPrimary,.gMap .gNow button{padding-inline:12px;font-size:.9rem}
- .gMap .gNow a.gPrimary{flex:1}
+ .gMap .gNow a.gPrimary{flex:1 1 max-content}
+ .gMap .gNow .softAction{flex:auto}
  .gMap .gMeter{margin-bottom:10px}
  .gMap .gMoreSteps{padding-top:5px}
  .gMap .gMapTop .gExport{min-height:44px;padding:9px 12px}
@@ -136,13 +154,35 @@
  .gMap .gTabs button{font-size:.86rem}
  .gMap .mDialog .mScroll{padding:14px}
  .gMap .mDialog .mTop{padding:14px 16px}
- .gMap .mDialog .mCompose{margin:0 14px 14px}
+ .gMap .mDialog .mCompose{margin:5px 14px 14px}
  .gMap .mScroll .mPills.chatNext button{font-size:.85rem;padding:8px 12px}
  .gMap .chatPrompts button{padding:10px 12px;gap:10px;font-size:.95rem}
  .gMap .mMessage.assistant{padding:12px}
  .gMap .mMessage.assistant p{font-size:.96rem}
 }
+@media(max-width:359px){
+ .gMap .gRoad,.gMap .gAside{padding:12px}
+ .gMap .gNow a.gPrimary,.gMap .gNow button{padding-inline:8px;gap:5px}
+ .gMap .mDialog[data-tab=mentor]{width:94vw;max-width:94vw}
+ .gMap .mScroll .mPills.chatNext button{padding-inline:9px;gap:5px}
+}
+@media(max-height:500px){
+ .gMap .mDialog[data-tab=mentor]{max-height:96dvh}
+ .gMap .mDialog[data-tab=mentor] .mTop{padding:6px 16px}
+ .gMap .mDialog[data-tab=mentor] .mTop>div{display:flex;flex-flow:row-reverse wrap;align-items:center;justify-content:flex-end;gap:4px 14px}
+ .gMap .mDialog[data-tab=mentor] .mTop span{margin:0}
+ .gMap .mDialog[data-tab=mentor] .mScroll{padding:10px 14px}
+ .gMap .mDialog[data-tab=mentor] .mCompose{margin:4px 14px 10px;padding-block:4px}
+ .gMap .chatPrompts{gap:6px;padding:0}
+ .gMap .chatPrompts h3{display:none}
+ .gMap .chatPrompts .actionTile{padding:6px 12px;min-height:44px}
+ .gMap .chatPrompts .actionTile>svg:first-child{width:30px;height:30px;padding:6px}
+}
 :root[data-contrast] .gMap .gStep.active{background:white;border-color:black}
+:root[data-contrast] .gMap .mapTools .gExport{border:1px solid currentColor}
+:root[data-contrast] .gMap .gTabs button[aria-pressed=true]{color:white;background:var(--green)}
+:root[data-large] .gMap .mScroll .mLink{font-size:1rem}
+:root[data-large] .gMap .mScroll .mLink small{font-size:.875rem}
 :root[data-contrast] .gMap .gNow .gPrimary,:root[data-contrast] .gMap .gOpen{color:white;background:#064c30}
 :root[data-contrast] .economy article{border-color:currentColor}
 .miniPulse{width:min(100%,555px);margin:0 auto;padding:24px 16px;align-content:start;gap:26px}

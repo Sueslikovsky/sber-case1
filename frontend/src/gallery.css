@@ -63,7 +63,7 @@ input,textarea,select{background:var(--bg-surface-solid);color:var(--fg);border-
 .gStages{display:grid;gap:12px}
 .gStage,.gChoices button{width:100%;justify-content:flex-start;background:var(--bg-surface);border:1px solid var(--edge);text-align:left;color:var(--fg);font-size:1.125rem;line-height:1.34;font-weight:550;min-height:78px;border-radius:21px;padding:13px 22px 13px 15px;gap:16px;box-shadow:var(--rim)}
 .gStage>svg,.gChoices button>svg{margin-left:auto;color:var(--muted);transition:transform .25s}
-.gStage:hover,.gChoices button:hover:not(:disabled){background:var(--bg-surface-solid);border-color:var(--green);transform:translateY(-2px);box-shadow:0 7px 22px #1643200b;color:var(--green)}
+.gStage:hover,.gChoices button:hover:not(:disabled){background:var(--bg-surface-solid);border-color:var(--green);box-shadow:0 7px 22px #1643200b;color:var(--green)}
 .gStage:hover>svg,.gChoices button:hover>svg{color:var(--green);transform:translateX(4px)}
 .gIcon{flex-shrink:0;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#e6eefe;color:#3659a7}
 .gIcon.student{background:var(--accent-soft);color:var(--green);min-height:0;max-height:none;animation:none}

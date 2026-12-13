@@ -9,6 +9,12 @@
 .cbHR .economy p,.cbHR .economy small{font-size:.875rem;line-height:1.5;color:var(--muted);margin:8px 0}
 .ecoActions{gap:7px;flex-wrap:wrap}
 .ecoPilot{grid-column:1/-1}
+.ecoConfig form{display:grid;gap:12px;padding:12px 0 0}
+.ecoConfig label{font-size:.92rem;display:grid;gap:5px}
+.cbHR .ecoConfig input{box-sizing:border-box;min-width:0;width:100%;border:1px solid var(--border-strong);color:var(--fg);background:var(--panel-bg);border-radius:11px;padding:10px 12px;font:inherit}
+.cbHR .ecoConfig p{margin:0}
+.ecoConfig [role=alert]{color:#a63618}
+.ecoConfig button{justify-self:start}
 .ecoPeriod{justify-content:flex-start;margin-top:12px}
 .cbHR .ecoPeriod input{display:inline-flex;appearance:auto;width:auto;border:1px solid var(--border-strong);border-radius:11px;background:var(--panel-bg);padding:10px;font:inherit}
 .ecoPeriod label{display:flex;align-items:center;gap:8px;font-size:.94rem}

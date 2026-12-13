@@ -24,6 +24,11 @@ def load_secrets(folder=Path("/run/secrets")):
 
 if __name__ == "__main__":
     load_secrets()
+    if sys.argv[1:3] == ["-m", "uvicorn"] and not os.getenv("PULSE_METHOD_TOKEN"):
+        from methodology import init_key
+        from progress import init_lms_key
+        init_key()
+        init_lms_key()
     if sys.argv[1:3] == ["-m", "uvicorn"] and os.environ.get("PULSE_CABINET_POSTGRES"):
         from cabinet_store import HOME, init_hr
         if not (HOME / "hr.key").exists() and not os.getenv("PULSE_HR_TOKEN"):

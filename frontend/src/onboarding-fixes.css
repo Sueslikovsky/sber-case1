@@ -1,0 +1,57 @@
+/* Keep the interview actions in reach on short phones. Long answers still flow. */
+@media (max-width: 509px) and (max-height: 680px) {
+  .gGrid.start { gap: 12px }
+  .gGrid.start .gIntro { margin-block: 8px 12px }
+  .gGrid.start .gArt { width: min(42vw, 21dvh) }
+  .gGrid.education .gPanel > .gBack { margin-bottom: 8px }
+  .gGrid.education .gFields { margin-block: 16px 12px }
+  .gGrid.education form > .gPrimary { margin-top: 12px }
+  .gChat .gChoices.compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 12px;
+  }
+  .gChat .gChoices.compact button {
+    gap: 4px;
+    padding: 10px;
+    overflow-wrap: anywhere;
+  }
+  .gChat .gChoices.compact button svg { width: 15px }
+  .gGrid.chat .gChat h1 { font-size: 1.5rem }
+}
+
+@media (max-width: 359px) and (max-height: 680px) {
+  .gChat .gChoices.compact button { justify-content: center; text-align: center }
+  .gChat .gChoices.compact button svg { display: none }
+}
+
+/* Leave room below the course picker, including keyboard focus. */
+@media (min-width: 960px) and (max-height: 760px) {
+  .gGrid.education .gFields .course .courses { max-height: 40dvh }
+  .gGrid.education .gFields .course .courses > div { min-height: 39px }
+}
+
+.gReview .gInlineTune .gTuneAxis .gEditActions { flex-wrap: wrap; gap: 6px 12px }
+.gReview .gInlineTune .gTuneAxis .gEditActions button { flex-shrink: 0; max-width: 100% }
+
+@media (max-width: 360px) {
+  .gReview .heroIntro .gReviewActions button:first-child.gPrimary { width: 100% }
+  .gReview .gInlineTune .gTuneAxis .gEditActions button { width: 100% }
+}
+
+@media (max-width: 599px) {
+  .gReview .gInlineTune h2 { margin-bottom: 8px }
+  .gReview .heroIntro .gFine > label { margin-block: 8px }
+  .gReview:has(.gInlineTune) .heroArt { width: min(36vw, 15dvh) }
+  .gReview .heroTraits > .gInlineTune { padding-bottom: 0 }
+  .gReview .gReviewList { margin-top: 0 }
+  .gReview .gReviewList > div { padding-block: 7px }
+  .gReview .gReviewList .gEdit textarea { min-height: 78px; padding-block: 8px }
+}
+
+/* Preserve the shared keyboard focus ring without doubling its border. */
+.gReview .gReviewList .gEdit textarea:focus-visible {
+  border-color: transparent;
+  outline-offset: 0;
+  box-shadow: none;
+}

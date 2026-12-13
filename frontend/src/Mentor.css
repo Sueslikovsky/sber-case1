@@ -22,6 +22,14 @@ dialog.mDialog{width:min(630px,94vw);max-height:min(90svh,840px);border:0;border
 .mDialog[open]{display:flex;flex-direction:column}
 .mTop{justify-content:space-between;border-bottom:1px solid var(--edge);padding:21px 26px;flex-wrap:nowrap}
 .mTop span{display:block;color:var(--green);font-size:13px;margin-bottom:5px}
+.mDialog .mentorShare{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 24px;text-align:left;background:transparent;color:var(--fg);border:0;border-bottom:1px solid var(--edge);border-radius:0;font:inherit;font-weight:550;font-size:.88rem;line-height:1.28}
+.mDialog .mentorShare small{display:block;color:var(--muted);font-size:.8rem;font-weight:400;margin-top:3px}
+.mentorShare i{flex:none;padding:3px;width:40px;height:24px;border-radius:20px;background:#778681;display:flex;box-sizing:border-box}
+.mentorShare i:before{content:'';border-radius:50%;width:18px;height:18px;background:white;transition:transform .16s}
+.mentorShare[aria-checked=true] i{background:var(--green)}
+.mentorShare[aria-checked=true] i:before{transform:translateX(16px)}
+.mDialog .mentorShare:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+@media(max-width:600px),(max-height:550px){.mDialog .mentorShare{padding:8px 14px;font-size:.82rem}.mDialog .mentorShare small{font-size:.75rem}}
 .mScroll{overflow:auto;min-height:0;padding:23px 26px;overflow-wrap:anywhere;overscroll-behavior:contain}
 .mScroll h3,.mGap h3,.mExercise h3{font-size:17px;font-weight:620;letter-spacing:-.36px}
 .mScroll p,.mGap p,.mExercise p{font-size:15px;line-height:1.52;color:var(--label);margin:7px 0 15px;white-space:pre-line}
@@ -31,6 +39,15 @@ dialog.mDialog{width:min(630px,94vw);max-height:min(90svh,840px);border:0;border
 .mMessage{margin:17px 0;text-align:left;max-width:95%}
 .mMessage.user{background:var(--tint);padding:12px 15px;border-radius:16px 16px 4px 16px;width:fit-content;margin-left:auto}
 .mMessage p{margin:0}
+.mMessage .mentorCode{min-width:0;max-width:100%;margin-block:10px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface-solid);color:var(--fg);text-align:left}
+.mMessage .mentorCode:last-child{margin-bottom:0}
+.mentorCodeBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--edge);font-size:.875rem;font-weight:550}
+.mentorCodeBar button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 10px;border-radius:9px;color:var(--green);background:var(--tint);font-size:inherit}
+.mentorCodeBar button:hover{text-decoration:underline;text-underline-offset:3px}
+.mentorCodeBar button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
+.mentorCode small[role=status]{display:block;padding:9px 12px 0;color:var(--muted);font-size:.85rem}
+.mentorCode pre{margin:0;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;user-select:text;letter-spacing:normal}
+.mentorCode code{font:normal .875rem/1.55 ui-monospace,Consolas,monospace;font-variant-ligatures:none}
 .mPills{margin:16px 0}
 .mPills button{border:1px solid #c9ded0;color:var(--green);font-weight:480}
 .mPills button:hover,.mPills button[aria-pressed=true],.mChoice:hover{background:var(--tint);border-color:#69af87}

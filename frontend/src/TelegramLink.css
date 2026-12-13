@@ -1,4 +1,8 @@
 .pulseTg{min-width:0;max-width:100%;margin:12px 0;color:#163f35}
+.pulseTg .syncConsent{display:flex;align-items:center;gap:10px;font-size:.95rem;margin-bottom:12px}
+.pulseTg .syncConsent input{appearance:auto;accent-color:var(--green);width:20px;height:20px;flex-shrink:0}
+.pulseTg small{display:block;margin:6px 0 12px}
+.courseGrant{display:block;padding:12px;width:100%;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-canvas);color:var(--fg)}
 .pulseTg .pulseTgToggle,.pulseTg .pulseTgCopy{display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.4;font-weight:600;color:#097848;min-height:38px;transition:color .2s,background-color .2s}
 .pulseTg .pulseTgToggle:hover{color:#06452a}
 .pulseTg .pulseTgBody{position:relative;max-width:695px;box-sizing:border-box;padding:16px 38px 16px 18px;background:#eff8f2;border-radius:14px}

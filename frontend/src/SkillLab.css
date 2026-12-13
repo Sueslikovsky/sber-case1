@@ -11,3 +11,13 @@
 .skillLab .labReview p{margin:5px 0}
 .skillLab .mTop button{min-width:36px;min-height:36px;display:grid;place-items:center}
 .skillLab .send{margin:9px 0}
+.skillLab .mTop{flex:none;overflow-wrap:anywhere}
+.skillLab .labFooter{flex:none;padding:12px 26px 18px;border-top:1px solid var(--edge)}
+.skillLab .labFooter .send{margin:0;height:auto;min-height:44px;padding-block:9px}
+.skillLab .mScroll>div>p:last-child{margin-bottom:0}
+.skillLab .labReason{scroll-margin-bottom:12px}
+@media(max-width:520px), (max-height:650px){
+  .skillLab .mTop,.skillLab .mScroll,.skillLab .labFooter{padding:12px 16px}
+  .skillLab .labOption{padding:10px 12px;margin:9px 0;line-height:1.38}
+  .skillLab .labFooter .send{width:100%}
+}

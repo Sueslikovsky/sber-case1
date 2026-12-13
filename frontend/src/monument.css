@@ -8,8 +8,9 @@
 .gChat h1{font-size:clamp(1.7rem,2.45vw,2.4rem)}
 .gChat .gFoot{margin-top:14px;gap:6px 12px}
 .gChat .idLaunch{margin:0;border:0;padding:6px 8px;min-height:40px;font-size:.92rem;gap:7px}
-.gallery .gComposer:has(textarea:focus-visible){outline:2px solid var(--green);outline-offset:1px;box-shadow:none}
-:root[data-contrast] .gallery .gComposer:has(textarea:focus-visible){outline-color:var(--focus-ring);outline-offset:3px}
+.gallery .gComposer:has(textarea:focus-visible){outline:2px solid var(--green);outline-offset:-2px;box-shadow:none}
+:root[data-contrast] .gallery .gComposer:has(textarea:focus-visible){outline:3px solid var(--focus-ring);outline-offset:-2px}
+:root[data-contrast] .gallery .gComposer textarea{border:0}
 .gComposer textarea,.mDialog .mCompose textarea{min-width:0;min-height:0;max-height:min(8lh,24dvh);line-height:1.45;resize:none;field-sizing:content;flex:1 1 98px;width:auto;padding:5px 0}
 .gComposer .voiceButton,.mCompose .voiceButton{min-width:40px;min-height:42px}
 .gComposer .voiceNotice{order:5;flex-basis:100%}
@@ -110,7 +111,7 @@ summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 .gMap .mScroll summary{display:flex;align-items:center;justify-content:space-between}
 details[open]>summary>svg:last-child{transform:rotate(180deg)}
-.gMap .mTop{padding-block:16px}
+.gMap .mTop{padding-block:16px;flex-shrink:0}
 .mDialog .mCompose{margin:0 20px 20px;padding:7px 8px 7px 16px;flex-shrink:0}
 .gMap .mScroll{padding-block:16px}
 .gMap .mMessage{margin:12px 0}
@@ -125,6 +126,7 @@ details[open]>summary>svg:last-child{transform:rotate(180deg)}
 .gMap .mScroll p{margin-block:0 6px}
 .gMap .mScroll .mMessage p{margin:0}
 .gScene{margin-block:0;padding-block:clamp(10px,2dvh,24px)}
+.gScene :is(.gFeedback,.gSpoken){scroll-margin-block:14px}
 .gSGrid{padding-block:clamp(10px,2.2dvh,26px)}
 .gScene:has(.gFeedback) .gDecisions button{padding-block:10px;min-height:53px}
 .gSituation .gFeedback{margin-top:14px}

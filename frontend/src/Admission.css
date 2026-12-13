@@ -23,7 +23,9 @@
 .admission .gPrimary:hover {background:var(--accent-hover)}
 .adFilters,.adBar {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .adFilters .adSearch {flex:1 1 198px;min-width:0;padding:0 12px;color:var(--muted);background:var(--bg-canvas)}
-.adFilters input {font:inherit;font-weight:430;color:var(--fg);background:transparent;min-width:0;flex:1;border:0;padding:0;min-height:42px}
+.adFilters input {font:inherit;font-weight:430;color:var(--fg);background:transparent;min-width:0;flex:1;border:0;padding:0;height:42px;box-shadow:none}
+.adFilters .adSearch:has(input:focus-visible) {outline:3px solid var(--focus-ring);outline-offset:3px}
+.adFilters .adSearch input:focus-visible {outline:none!important}
 .adFilters .adSearch button {display:grid;place-items:center;min-height:38px;min-width:38px;margin-right:-10px}
 .adFilters [aria-pressed=true] {color:var(--green);background:var(--tint);border-color:var(--green)}
 .adResults button {justify-content:space-between;background:var(--bg-canvas);width:100%;padding-block:14px}

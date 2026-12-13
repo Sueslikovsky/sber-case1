@@ -15,7 +15,7 @@ import economy
 from collections import Counter
 from pathlib import Path
 
-from interview import AVOID, Interview, Result, clauses, is_school, positive_clauses, redact
+from interview import Interview, Result, is_school, positive_clauses, redact
 
 
 DATA = Path(__file__).with_name("data")
@@ -357,8 +357,6 @@ ALTERNATES = {
     "34": ("critical", {"sql": "SQL", "api": "API"}),
 }
 
-NEGATIVE = re.compile(r"\b(?:не\s+(?:уме|зна|работ|проб|дела|изуч|польз|писа|пиш|владе|получ|использ|знаком|осво|разбира)|нет опыта|без опыта|никогда)")
-INTENT = re.compile(r"\b(?:хочу|планирую|хотелось|мечтаю|интересует|научиться|буду)\b")
 NUMERICAL = {"excel", "finance", "stats", "market", "invest", "viz", "performance", "credit"}
 LOGICAL = {"logic", "critical", "check", "sql", "system", "etl", "api", "report", "debug"}
 
@@ -377,23 +375,16 @@ def _mentions(text, case):
 
 
 def _experience(req):
+    from insight import evidence_parts
     examples, missing = {}, set()
     for answer in req.answers:
-        if is_school(req) and answer.id == "experience":
-            # The school branch asks about a desired project, not past evidence.
-            continue
-        for part in clauses(answer.text):
-            if not part.strip():
-                continue
-            for key, case in PRACTICE.items():
-                if not _mentions(part, case):
-                    continue
-                if NEGATIVE.search(part):
-                    missing.add(key)
-                    examples.pop(key, None)
-                elif answer.id in ("experience", "behavior") and not INTENT.search(part) and not AVOID.search(part):
-                    missing.discard(key)
-                    examples[key] = answer.id
+        for key, kind in evidence_parts(answer, is_school(req)):
+            if kind == "missing":
+                missing.add(key)
+                examples.pop(key, None)
+            elif kind == "example":
+                missing.discard(key)
+                examples[key] = answer.id
     return examples, missing
 
 
@@ -421,6 +412,8 @@ def _skill(role_id, key, quote, examples, missing, tests):
     if key in examples:
         status = "Есть пример"
         note = "Из ответа о работе в команде." if examples[key] == "behavior" else "Из ответа об опыте."
+        if examples[key] not in ("behavior", "experience"):
+            note = "Из твоего примера в беседе."
         note += " Уровень пока не проверен."
     elif key in missing:
         status = "Развить"

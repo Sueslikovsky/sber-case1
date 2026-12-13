@@ -8,7 +8,10 @@ from threading import Lock
 from time import monotonic
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import Field
+from pydantic import Field, StrictBool
+from starlette.concurrency import run_in_threadpool
+from cabinet import auth, student
+import progress
 
 from interview import Strict
 from routes import Export, resolve
@@ -17,11 +20,15 @@ router = APIRouter(prefix="/api/v1/telegram", tags=["telegram"])
 TTL = 300
 CAPACITY = 512
 _lock = Lock()
-_pending: dict[bytes, tuple[float, Export]] = {}
+_pending: dict[bytes, tuple[float, Export, tuple|None]] = {}
 
 
 class Claim(Strict):
     code: str = Field(pattern=r"^tg_[A-Za-z0-9_-]{22}$")
+
+
+class Transfer(Export):
+    sync:StrictBool=False
 
 
 def _digest(code):
@@ -34,18 +41,23 @@ def _remove(key):
 
 
 @router.post("/code")
-async def issue(data: Export, request: Request):
+async def issue(data: Transfer, request: Request):
     """Issue a one-use code. Only a signed map and the current checklist are transferable."""
     resolve(request, data)
+    link=None
+    if data.sync:
+        owner=student(auth(request.headers.get("authorization","")))
+        link=await run_in_threadpool(progress.prepare_transfer,data,owner)
+    transfer=Export(**data.model_dump(exclude={"sync"}))
     now = monotonic()
     code = "tg_" + secrets.token_urlsafe(16)
     key = _digest(code)
     with _lock:
-        for old in [k for k, (end, _) in _pending.items() if end <= now]:
+        for old in [k for k, (end, _, _) in _pending.items() if end <= now]:
             del _pending[old]
         if len(_pending) >= CAPACITY:
             raise HTTPException(429, "Много активных кодов. Повтори попытку через пять минут.")
-        _pending[key] = (now + TTL, data)
+        _pending[key] = (now + TTL, transfer, link)
     # Expire even if there is no further traffic. The callback never retains a plain code.
     asyncio.get_running_loop().call_later(TTL, _remove, key)
     username = os.environ.get("PULSE_TELEGRAM_USERNAME", "").strip().lstrip("@")
@@ -70,4 +82,7 @@ def claim(data: Claim, request: Request):
         raise HTTPException(410, "Срок кода истёк или код уже использован.")
     transfer = result[1]
     resolve(request, transfer)
+    if result[2]:
+        sync=progress.activate(transfer,result[2])
+        return {**transfer.model_dump(),"done":sync["done"],"sync":sync}
     return transfer

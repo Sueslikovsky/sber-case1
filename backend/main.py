@@ -21,10 +21,17 @@ from career_life import router as career_life_router
 from coach import Coach
 from routes import router as career
 from mentor import router as mentor
+from insight import router as insight
+from match_review import router as match_review
 from career_files import router as files
 from cabinet import router as cabinet
-from cabinet_store import _postgres
+from portfolio import router as portfolio
+from method_api import router as method_router
+import methodology
+from starlette.concurrency import run_in_threadpool
+from cabinet_store import _postgres, test_hr_session, valid_demo_pass
 from pulse_bot_link import router as telegram
+from progress import router as progress_router
 from legacy_scores import router as scores
 from resume_pdf import router as resume
 from skill_lab import router as skill_lab
@@ -36,8 +43,13 @@ provider = GigaChat()
 app.state.coach = Coach(provider)
 app.include_router(career)
 app.include_router(mentor)
+app.include_router(insight)
+app.include_router(match_review)
 app.include_router(files)
 app.include_router(cabinet)
+app.include_router(portfolio)
+app.include_router(progress_router)
+app.include_router(method_router)
 app.include_router(telegram)
 app.include_router(scores)
 app.include_router(resume)
@@ -52,7 +64,22 @@ app.include_router(career_life_router)
 
 @app.middleware("http")
 async def framing(request:Request, call_next):
-    response=await economy.measure(request,call_next)
+    demo=request.headers.getlist("X-Pulse-Demo-Student")
+    if demo:
+        if len(demo)!=1 or not valid_demo_pass(demo[0]):
+            return JSONResponse(status_code=403,content={"detail":"Открой новую тестовую анкету из кабинета работодателя."})
+        if request.url.path.startswith(("/api/v1/method","/api/v1/cabinet/hr","/api/v1/hr/","/api/v1/cabinet/life/worker","/api/v1/telegram/")):
+            return JSONResponse(status_code=403,content={"detail":"В тестовой анкете этот раздел недоступен."})
+    scope=test_hr_session.set(bool(demo))
+    rules=None
+    try:
+        if request.url.path in economy.ENDPOINTS and request.method=="POST":
+            rules=methodology.current.set(await run_in_threadpool(methodology.read))
+        response=await economy.measure(request,call_next)
+    finally:
+        if rules is not None:
+            methodology.current.reset(rules)
+        test_hr_session.reset(scope)
     if "text/html" in response.headers.get("content-type",""):
         trusted=[]
         for origin in os.environ.get("PULSE_EMBED_ORIGINS","").split(","):
@@ -91,6 +118,12 @@ async def run_interview(payload: Interview) -> Result:
     payload = prepare(payload)
     result = interview(payload)
     economy.interview_stage(payload,result.question)
+    if result.question and economy.simple_language() and not is_school(payload):
+        simple={"goal":"Что хочешь выбрать или найти?", "interest":"Что тебе интересно делать?",
+                "experience":"Что ты уже пробовал делать?", "behavior":"Чем ты помог команде?",
+                "values":"Что для тебя важно в работе?"}
+        if result.question.id in simple:
+            result.question.text = simple[result.question.id]
     if not result.question or is_school(payload) or payload.minor:
         ai_audit.record("local","dialogue","local")
         return result

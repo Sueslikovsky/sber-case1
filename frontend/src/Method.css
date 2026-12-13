@@ -1,0 +1,12 @@
+.methodPage{display:grid;grid-template-columns:minmax(0,1fr);width:min(1120px,100%);gap:22px;margin:0 auto}
+.methodHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cbHR .methodHead h1{font-size:clamp(1.7rem,3vw,2.4rem)}
+.methodColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
+.methodBlock{display:grid;align-content:start;min-width:0;gap:16px;border:1px solid var(--edge);background:var(--bg-surface-solid);padding:clamp(18px,2.5vw,32px);border-radius:24px;margin:0}
+.methodBlock label:not(.cbConsent){display:grid;gap:7px;min-width:0;font-weight:550}
+.methodBlock :is(select,textarea){width:100%;font-size:1rem;font-weight:430;min-width:0;background:var(--bg-canvas);border:1px solid var(--border-strong);padding:10px 12px;border-radius:12px;line-height:1.45;resize:vertical}
+.methodIssue{display:grid;gap:4px;padding:12px;border:1px solid var(--state-error);border-radius:16px;color:var(--state-error)}
+.coverageRow{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:14px 0;border-top:1px solid var(--edge);text-align:left;font-weight:570}
+.coverageRow:hover{color:var(--green)}
+.coverageRow small{font-weight:420}
+@media(max-width:800px){.methodColumns{grid-template-columns:minmax(0,1fr)}.coverageRow{grid-template-columns:1fr auto}.coverageRow>small{grid-area:2/1/3/3}}

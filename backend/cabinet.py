@@ -1,13 +1,4 @@
 """Opt-in student archives and a private organizer desk for one partner."""
-if __name__ == "__main__":
-    import argparse
-    from cabinet_store import init_hr
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--init-hr", action="store_true", required=True)
-    parser.parse_args()
-    init_hr()
-    raise SystemExit
-
 import hashlib
 import hmac
 import json
@@ -27,7 +18,7 @@ import hr_catalog
 import opportunities
 import pilot
 import trajectory
-from cabinet_store import archive, chosen, demo_address, hr_allowed, latest, owner_id, profile, summary
+from cabinet_store import archive, chosen, demo_address, hr_allowed, issue_demo_pass, latest, owner_id, profile, summary, test_hr_session
 from interview import Strict
 from routes import base, sign
 
@@ -55,9 +46,16 @@ def student(token: str = Depends(auth)):
     return owner_id(token)
 
 
-def organizer(token: str = Depends(auth)):
-    if not hr_allowed(token):
+async def organizer(token: str = Depends(auth)):
+    # Bind the workspace to this request before FastAPI dispatches sync endpoints.
+    demo = not hr_allowed(token)
+    if demo and not hr_allowed(token, demo=True):
         raise HTTPException(403, "Проверь ключ организатора или настройки сервера.")
+    context = test_hr_session.set(demo)
+    try:
+        yield
+    finally:
+        test_hr_session.reset(context)
 
 
 def account(db, owner, *, allow_locked=False):
@@ -93,6 +91,7 @@ class Save(Strict):
 
 
 class Prefs(Strict):
+    version: int | None = Field(default=None,ge=0)
     pilot_consent: StrictBool | None = None
     share: bool | None = None
     notify: bool | None = None
@@ -235,15 +234,18 @@ def notify(a, db=None):
 
 
 def view(a, db=None):
+    from match_review import explanation
     from career_life import public_news
     track = chosen(latest(a)) if latest(a) else None
     return {"id": a["id"], "share": a["share"], "notify": a["notify"],
             "pilot": "pilot" in a, "pilot_available": pilot.eligible(a),
             "work_format":a.get("work_format",""),
             "minor":a.get("minor",False), "guardian":a.get("guardian",False),
-            "offers": opportunities.list_open(track,db=db) if track else [],
+            "offers": [{**x, "reason":explanation(track,x,a.get("portfolio",[]))}
+                       for x in opportunities.list_open(track,db=db)] if track else [],
             "applications": a.get("applications", []),
             "version": a["versions"][0]["version"] if a["versions"] else 0,
+            "selected": track["id"] if track else None, "demo": test_hr_session.get(),
             "versions": [{"version": v["version"], "when": v["when"], **summary(v["journey"])}
                          for v in a["versions"]],
             "invites": a["invites"], "notes": a["notes"], "follow": a["follow"],
@@ -299,6 +301,10 @@ def me(owner: str = Depends(student)):
 
 def hide(a):
     a.update(share=False,shortlisted=False)
+    for item in a.get("portfolio", []):
+        if item.get("shared"):
+            item.update(shared=False, revision=item["revision"]+1)
+    a.pop("shared_at",None)
     for invite in a["invites"]:
         invite.pop("demo_contact",None)
 
@@ -315,6 +321,9 @@ def guardian(data:Guardian,owner:str=Depends(student)):
             a.update(notify=False,notes=[],follow=[])
             a.pop("life",None)
             a.pop("pilot",None)
+            a.pop("progress_link",None)
+            a.pop("course_links",None)
+            a["sync_epoch"]=secrets.token_hex(16)
             for record in a["events"]:
                 record.pop("pass",None)
             db.put(owner,a)
@@ -330,6 +339,28 @@ def delete(owner: str = Depends(student)):
     return {"removed": True}
 
 
+def append_version(a,j):
+    versions=a["versions"]
+    previous=latest(a)
+    if j==previous:
+        return
+    revision=versions[0]["version"]+1 if versions else 1
+    versions.insert(0, {"journey":j, "version":revision, "when":now()})
+    if previous:
+        pilot.progress(a,previous,j)
+    del versions[12:]
+    if a.get("conversations"):
+        keep={v["version"] for v in versions}
+        a["conversations"]=[c for c in a["conversations"] if c["version"] in keep]
+    if not chosen(j):
+        hide(a)
+    if not previous or j.get("selected")!=previous.get("selected") or j["plan"]["signature"]!=previous["plan"]["signature"]:
+        a.pop("progress_link",None)
+        a.pop("course_links",None)
+        a.pop("progress_sources",None)
+        a["sync_epoch"]=secrets.token_hex(16)
+
+
 @router.post("/versions")
 def save(data: Save, owner: str = Depends(student)):
     with archive() as db:
@@ -340,14 +371,7 @@ def save(data: Save, owner: str = Depends(student)):
         j = validate(data.journey)
         if j["plan"].get("portrait",{}).get("minor") and not (a.get("minor") and a.get("guardian")):
             raise HTTPException(403,"Открой отдельный кабинет с согласием законного представителя.")
-        if j != latest(a):
-            previous = latest(a)
-            versions.insert(0, {"journey": j, "version": data.version + 1, "when": now()})
-            if previous:
-                pilot.progress(a,previous,j)
-            del versions[12:]
-            if not chosen(j):
-                hide(a)
+        append_version(a,j)
         return persist(db, owner, a)
 
 
@@ -370,11 +394,15 @@ def preferences(data: Prefs, owner: str = Depends(student)):
         if data.work_format is not None:
             a["work_format"]=data.work_format
         if data.share is not None:
+            if data.share and data.version is not None and data.version != (a["versions"][0]["version"] if a["versions"] else 0):
+                raise HTTPException(409, "Карта изменилась на другом устройстве. Обнови кабинет и проверь направление.")
             if data.share and (not latest(a) or not chosen(latest(a))):
                 raise HTTPException(409, "Сохрани карту с выбранным направлением.")
             if not data.share:
                 hide(a)
             else:
+                if not a["share"]:
+                    a["shared_at"] = now()
                 a["share"]=True
         if data.notify is not None:
             a["notify"] = data.notify
@@ -572,7 +600,19 @@ def candidates():
 
 @router.get("/hr/catalog", dependencies=[Depends(organizer)])
 def list_catalog():
-    return hr_catalog.catalog()
+    catalog = hr_catalog.catalog()
+    if test_hr_session.get():
+        catalog["demo"] = True
+    return catalog
+
+
+@router.post("/hr/demo-student")
+def demo_student(response: Response, token: str = Depends(auth)):
+    access = issue_demo_pass(token)
+    if not access:
+        raise HTTPException(403,"Нужен ключ тестового работодателя.")
+    response.headers["Cache-Control"]="no-store"
+    return {"access": access}
 
 
 @router.post("/hr/search", dependencies=[Depends(organizer)])
@@ -594,8 +634,9 @@ def search(data:Filter):
         for candidate in db.public():
             solved=[name for name in skills if name in candidate["skills"]]
             practice=[name for name in skills if name in candidate["studying"]]
+            examples={s for x in candidate.get("portfolio",[]) for s in x["skills"]}
             direct=candidate["role_id"] in roles
-            if (roles or skills) and not (solved or practice or direct):
+            if (roles or skills) and not (solved or practice or direct or examples.intersection(skills)):
                 continue
             if term and not data.offer and not roles and not skills:
                 if term not in candidate["id"] and term not in hr_catalog.norm(candidate["role"]):
@@ -707,3 +748,46 @@ def checkin(data: Scan):
                 db.put(owner, a)
                 return {"title": record["title"], "when": record["when"]}
     raise HTTPException(409, "Пропуск закрыт, использован или относится к другой площадке.")
+
+
+def seed_test_candidates():
+    """Create anonymous fixtures only when the test workspace is first provisioned."""
+    from interview import Answer, Interview, interview
+    if not test_hr_session.get():
+        raise RuntimeError("Требуется тестовый кабинет.")
+    examples = [
+        ("Анализ данных и SQL", "Гибрид", 2),
+        ("Хочу создавать баннеры и иллюстрации", "Удалённо", 1),
+        ("Мне интересно программировать на Python", "В офисе", 3),
+    ]
+    with archive() as db:
+        for interest, work, solved in examples:
+            owner = owner_id("test-profile:" + interest)
+            if db.one(owner):
+                continue
+            req = Interview(answers=[Answer(id="interest", text=interest)], finish=True)
+            plan = trajectory.build_plan(req, interview(req))
+            track = plan["tracks"][0]
+            role = track["id"]
+            answers = [next(i for i, c in enumerate(s["choices"]) if c["correct"])
+                       for s in track["scene"][:solved]]
+            journey = {"plan": plan, "selected": role, "played": {role: answers},
+                       "done": {role: [s["id"] for s in track["steps"][:solved]]}}
+            stamp = now()
+            db.add(owner, {"id": secrets.token_hex(8), "created": stamp, "share": True,
+                           "work_format": work, "events": [], "invites": [], "notify": False,
+                           "versions": [{"version": 1, "when": stamp, "journey": journey}]})
+
+
+if __name__ == "__main__":
+    import argparse
+    from cabinet_store import init_hr
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--init-hr", action="store_true")
+    mode.add_argument("--init-test-hr", action="store_true")
+    options = parser.parse_args()
+    if options.init_test_hr:
+        test_hr_session.set(True)
+        seed_test_candidates()
+    init_hr(demo=options.init_test_hr)

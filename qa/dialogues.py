@@ -27,6 +27,7 @@ os.environ["PULSE_SIGNING_KEY"] = secrets.token_hex(32)
 import main
 import events
 import trajectory
+from admission_catalog import selected_program,prepare_steps
 from catalogue import BY_ID
 
 MARKERS = ("privacy-probe@example.invalid", "+7 000 000 00 00")
@@ -58,8 +59,6 @@ async def case(client, entry, times, stats, review):
         "values": ["Учиться у наставника", "Совмещать с учёбой", "Видеть пользу для людей"][i % 3],
         "clarify": "Короткие встречи, затем разбор в тишине" if i <= 22 else "Только автоматизация отчётов",
     }
-    if privacy:
-        answers["experience"] += " " + " ".join(MARKERS)
     body = {"answers": [], "education": {"year": f"{7+i%5} класс" if school else "2", "area": entry["interest"] if school else ""}}
     if group == "Данные":
         body["tests"] = {"logic": i + 2, "numeric": 12 - i}
@@ -73,9 +72,15 @@ async def case(client, entry, times, stats, review):
         require(not any(marker in response.text for marker in NO_LEAK), "В ответе остался тестовый контакт")
         return response.json()
 
-    async def sources(items):
+    async def sources(items,track=None):
         for step in items:
             key = step["id"]
+            if track and school and not key.startswith("dev-"):
+                program=selected_program(track,key)
+                require(program and all(step[k]==program[k] for k in ("id","url","title"))
+                        and step["url"].startswith("https://"),"Программа вне справочника вуза")
+                stats["programs"]+=1
+                continue
             require(step["url"] == "/api/v1/catalog/" + key, "Адрес вне каталога")
             result = await client.get(step["url"])
             require(result.status_code == 200, "Карточка недоступна")
@@ -127,6 +132,13 @@ async def case(client, entry, times, stats, review):
         require(key not in seen and key in answers, "Повтор или неизвестный вопрос")
         seen.add(key)
         body["answers"].append({"id": key, "question": q["text"], "text": answers[key]})
+        if privacy and key=="experience":
+            injected={**body,"answers":[*body["answers"][:-1],{**body["answers"][-1],"text":answers[key]+" "+" ".join(MARKERS)}]}
+            blocked=await client.post("/api/v1/interview",json=injected)
+            require(blocked.status_code==422 and not any(m in blocked.text for m in NO_LEAK),
+                    "Контакты должны быть отклонены без повторения в ошибке")
+            stats["privacy_rejected"]+=1
+            review.append("**Ассистент.** Контактные данные отклонены. Повторный ответ без контактов.")
         review.append("**Ассистент.** " + q["text"] + "\n\n**Студент.** " + answers[key].replace(" ".join(MARKERS), "[контакт скрыт]"))
     require(not q and len(seen) in ((4, 5) if "tests" in body else (5, 6)), "Цикл интервью не завершён")
     if "tests" in body:
@@ -136,7 +148,7 @@ async def case(client, entry, times, stats, review):
     if group == "Без опыта":
         require("trial" in seen, "Нет пробной задачи")
     if privacy:
-        require("[скрыто]" in str(result["profile"]), "Нет маскирования контактов")
+        require("experience" in seen and not any(m in str(result) for m in NO_LEAK), "В профиле есть контакт")
     plan = await api("plan", body)
     await inspect(plan)
     require([t["id"] for t in plan["tracks"]] == [t["id"] for t in result["roles"]], "Потерян выбор ролей")
@@ -155,7 +167,7 @@ async def case(client, entry, times, stats, review):
         data = {"plan": plan, "track_id": first["id"], "message": text, "history": history, "done": done or []}
         response = await api("ask", data)
         require(response["answer"].strip(), "Пустой ответ")
-        await sources(response["items"])
+        await sources(response["items"],next(t for t in plan["tracks"] if t["id"]==response["track_id"]))
         history.extend([{"role": "user", "text": text}, {"role": "assistant", "text": response["answer"]}])
         review.append("**Студент.** " + text + "\n\n**Ассистент.** " + response["answer"])
         return response
@@ -180,13 +192,22 @@ async def case(client, entry, times, stats, review):
         require("не определяют" in response["answer"], "Нет нейтрального ответа")
     elif school:
         response = await ask("Что важно для поступления?")
-        require("выбранного вуза" in response["answer"], "Нет оговорки об условиях поступления")
+        require(response["items"] and prepare_steps(first,body["education"]["year"])[0] in response["answer"],
+                "Нет программы вуза или рекомендации для этого класса")
+        terms=await ask("Какие экзамены и сроки поступления?")
+        require("Условия могут измениться" in terms["answer"] and "на сайте вуза" in terms["answer"],
+                "Нет оговорки об условиях поступления")
     elif empty:
         response = await ask("Что дальше?")
         require("нет" in response["answer"] and not response["items"], "Подмена отсутствующих материалов")
     elif i % 2:
         response = await ask("Покажи стажировки")
-        require("нет" in response["answer"] and not response["items"], "Несуществующая стажировка")
+        require(response.get("status")=="clarify_catalog" and "Не нашёл совпадения" in response["answer"]
+                and not response["items"], "Несуществующая стажировка")
+        for expected in ("clarify_catalog","insufficient_catalog"):
+            again=await ask("Покажи стажировки")
+            require(again.get("status")==expected and not again["items"],"Подмена отсутствующих стажировок")
+        require("нет совпадений" in again["answer"] and "подписку" in again["answer"],"Нет выхода из поиска")
     else:
         response = await ask("С чего начать?")
         require(response["items"][0]["id"] == first["steps"][0]["id"], "Первый шаг расходится с картой")
@@ -209,10 +230,10 @@ def report(rows, times, stats):
     lines += [f"- № {r['number']}. {r['error']}" for r in rows if not r["ok"]] or ["Нарушений проверяемых условий не обнаружено."]
     lines += ["", "## Методика и границы проверки", "",
               "Один процесс, последовательные обращения к ASGI без запуска браузера и внешнего сервера. Перед каждым сценарием создаётся новое интервью. Респондент отвечает на 4–6 вопросов, получает две гипотезы и карту, задаёт два вопроса о ней. Время диалога включает обращения к карточкам и проверки, исключает запуск приложения и ожидание человека.",
-              "", "Проверяются разные роли, согласованность карты с интервью, ссылки, заголовки и номера строк каталога, цитаты из описаний навыков и события из расписания. Сверка идёт с локальными данными без обращения к внешним сайтам. Для пяти случаев учебный каталог заменяется пустым словарём в памяти. В пяти случаях проверяется маскирование синтетических телефона и адреса почты. Для пяти формулировок о стереотипах проверяется наличие нейтрального ответа. Файлы каталога остаются без изменений.",
+              "", "Проверяются разные роли, согласованность карты с интервью, ссылки, заголовки и номера строк каталога, цитаты из описаний навыков и события из расписания. Сверка идёт с локальными данными без обращения к внешним сайтам. Для пяти случаев учебный каталог заменяется пустым словарём в памяти. В пяти случаях проверяется отклонение синтетического телефона и адреса почты без их повтора в ошибке. Проверяются ссылки программ вузов и условия приёма для каждого класса. Для пяти формулировок о стереотипах проверяется наличие нейтрального ответа. Файлы каталога остаются без изменений.",
               "", "Результат показывает прохождение сценариев и целостность ответов. Качество ранжирования измерено [отдельно](../RETRIEVAL.md). Здесь не проверяются GigaChat, Qwen, скорость реального сайта, клики, нагрузка, все возможные персональные данные или эффект на студента. Для экспертной оценки передайте только [обезличенные диалоги](blind-dialogues.md) и [пустой бланк](blind-review.csv). Не показывайте эксперту эту сводку и сценарии до сдачи оценок.",
               "", "Из корня проекта в PowerShell выполните `& .\\backend\\.venv\\Scripts\\python.exe -B qa\\dialogues.py`. Команда обновит отчёт, выборку и пустой шаблон. Сохраняйте выставленные экспертами оценки в отдельных копиях бланка."]
-    (HERE/"DIALOGUES.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+    (HERE/"DIALOGUES.md").write_text("\n".join(lines)+"\n", encoding="utf-8", newline="\n")
 
 
 async def run():
@@ -246,7 +267,7 @@ async def run():
             out.writerow([code, "", "", "", ""])
     text = "\n\n".join(lines)
     require(not any(marker in text for marker in NO_LEAK), "Маркер в материалах для эксперта")
-    (HERE/"blind-dialogues.md").write_text(text+"\n", encoding="utf-8")
+    (HERE/"blind-dialogues.md").write_text(text+"\n", encoding="utf-8", newline="\n")
     report(rows, times, stats)
     print("Completed", len(reviews), "of", len(rows), stats)
     return int(len(reviews) != len(rows))

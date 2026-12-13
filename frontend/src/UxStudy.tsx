@@ -188,10 +188,10 @@ function Feedback({trial,save}:{trial:Trial,save:(t:Trial)=>void}){
     <div className="stack">
       {t.end==='choice'&&<>
         <label className="field">Чем тебе подходит эта работа?
-          <input name="ux-reason" autoComplete="off" maxLength={240} placeholder="Если пока не знаешь, оставь пустым" value={t.reason} onChange={e=>patch({reason:e.target.value})}/>
+          <input name="ux-reason" autoComplete="off" maxLength={240} placeholder="Можно пропустить" value={t.reason} onChange={e=>patch({reason:e.target.value})}/>
         </label>
         <label className="field">Что ты сделаешь в первую очередь?
-          <input name="ux-action" autoComplete="off" maxLength={240} placeholder="Если пока не знаешь, оставь пустым" value={t.action} onChange={e=>patch({action:e.target.value})}/>
+          <input name="ux-action" autoComplete="off" maxLength={240} placeholder="Можно пропустить" value={t.action} onChange={e=>patch({action:e.target.value})}/>
         </label>
         <label className="ux-check"><input type="checkbox" name="ux-solo" checked={t.solo} onChange={e=>patch({solo:e.target.checked})}/>Я выбрал направление без помощи ведущего</label>
       </>}
@@ -263,7 +263,7 @@ function Report({data,change}:{data:Study,change:(d:Study)=>void}){
       </div>)}</div>
       {pair.length===2&&<div className="ux-change">
         <strong>Исключить пару при необходимости</strong>
-        <textarea aria-label={'Причина исключения '+number(pair[0].person)} rows={2} maxLength={300} placeholder="Укажи причину для исключения из среднего. Оставь пустым, чтобы не исключать." value={data.exclusions[pair[0].person]} onChange={e=>{
+        <textarea aria-label={'Причина исключения '+number(pair[0].person)} rows={2} maxLength={300} placeholder="Укажи причину или оставь поле пустым." value={data.exclusions[pair[0].person]} onChange={e=>{
           const exclusions=data.exclusions.slice();exclusions[pair[0].person]=e.target.value;change({...data,exclusions})
         }}/>
         <div className="ux-print">{data.exclusions[pair[0].person].trim()?'Причина исключения — '+data.exclusions[pair[0].person]:'Исключений ведущим нет.'}</div>
@@ -368,7 +368,7 @@ export default function UxStudy({renderAssistant}:Props){
         </div></>}
       <p className="ux-muted">Без регистрации · замеры доступны до закрытия вкладки</p>
     </section>}
-    {screen==='ready'&&<section className="ux-panel">{test}</section>}
+    {screen==='ready'&&<section className="ux-panel ux-ready">{test}</section>}
     {task&&(route==='form'?<Quiz choose={role=>stop('choice',role)}/>:renderAssistant(role=>stop('choice',role)))}
     {screen==='feedback'&&trial&&<Feedback trial={trial} save={save}/>}
     {report&&<><Report data={data} change={change}/><div className="ux-bottom">

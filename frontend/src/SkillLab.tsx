@@ -1,3 +1,4 @@
+import {demoHeaders} from './demoStudent'
 import {useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {ClipboardCheck,X} from 'lucide-react'
@@ -15,6 +16,7 @@ export default function SkillLab({journey,track,save}:Props){
   const current=track as Track&{lab?:Result,labReview?:Review[]}
   const key='pulse.lab.'+journey.plan.signature+'.'+track.id
   const modal=useRef<HTMLDialogElement>(null)
+  const body=useRef<HTMLDivElement>(null)
   const running=useRef(false)
   const [attempt,setAttempt]=useState<Attempt>()
   const [feedback,showFeedback]=useState(false)
@@ -27,6 +29,10 @@ export default function SkillLab({journey,track,save}:Props){
   const question=feedback?last:attempt?.next
   const active=useRef(key)
   active.current=key
+  useEffect(()=>{
+    if(feedback)body.current?.querySelector('.labReason')?.scrollIntoView({block:'nearest',behavior:'instant'})
+    else body.current?.scrollTo(0,0)
+  },[question,feedback])
   useEffect(()=>{
     setAttempt(undefined);showFeedback(false);warn('');request(undefined)
     modal.current?.close()
@@ -44,7 +50,7 @@ export default function SkillLab({journey,track,save}:Props){
     }
     try{
       const response=await fetch('/api/v1/skills/lab',{method:'POST',
-        headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(15000),
+        headers:{...demoHeaders(),'Content-Type':'application/json'}, signal:AbortSignal.timeout(15000),
         body:JSON.stringify({plan:journey.plan,track_id:track.id,done:journey.done[track.id]??[],action,selected,proof,answer})})
       const data=await response.json()
       if(active.current!==key)return
@@ -76,7 +82,7 @@ export default function SkillLab({journey,track,save}:Props){
       <div className="mTop"><div><span>Практическая проверка</span><strong>{track.title}</strong></div>
         <button type="button" disabled={busy} aria-label="Закрыть проверку" onClick={()=>modal.current?.close()}><X size={21}/></button>
       </div>
-      <div className="mScroll" aria-live="polite">
+      <div className="mScroll" aria-live="polite" ref={body}>
         {question&&<div key={question.prompt}>
           <div className="labCaption">Уровень {question.level} из 3 · Задача {(attempt?.selected.length??0)+(feedback?0:1)} из 6</div>
           <h3>{question.prompt}</h3>
@@ -84,12 +90,12 @@ export default function SkillLab({journey,track,save}:Props){
           {question.options.map((text,i)=><button type="button" key={text} data-testid="lab-option"
             disabled={busy||feedback||pending==='answer'} aria-pressed={feedback&&last?.choice===i}
             className={'labOption '+(feedback?last?.right===i?'labGood':'labWrong':'')}
-            onClick={()=>void send('answer',i)}>{feedback&&last?.choice===i?'Твой ответ · ':''}{text}</button>)}
-          {feedback&&last&&<>
-            <p><strong>{last.choice===last.right?'Верно. ':'Есть ошибка. '}</strong>{last.why}</p>
-            {last.choice!==last.right&&<p>Верный ответ · {last.options[last.right]}</p>}
-            <button type="button" className="send" onClick={()=>showFeedback(false)}>{result?'К результату':'Следующая задача'}</button>
-          </>}
+            onClick={()=>void send('answer',i)}>
+            {feedback&&last&&(last.choice===i||last.right===i)&&
+              <strong>{last.choice===i?'Твой ответ':'Верный ответ'} · </strong>}
+            {text}
+          </button>)}
+          {feedback&&last&&<p className="labReason"><strong>{last.choice===last.right?'Верно. ':'Есть ошибка. '}</strong>{last.why}</p>}
         </div>}
         {!feedback&&result&&<>
           <h3>Правильных решений — {result.score} из {result.total}</h3>
@@ -105,6 +111,9 @@ export default function SkillLab({journey,track,save}:Props){
         {busy&&<p>Проверяем…</p>}
         {error&&<p role="alert">{error} {pending&&<button className="link" type="button" onClick={()=>void send(pending,retryChoice)}>Повторить</button>}</p>}
       </div>
+      {feedback&&last&&<div className="labFooter">
+        <button type="button" className="send" onClick={()=>showFeedback(false)}>{result?'К результату':'Следующая задача'}</button>
+      </div>}
     </dialog>,document.body)}
   </div>
 }

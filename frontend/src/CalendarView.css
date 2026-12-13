@@ -12,6 +12,16 @@
 .calendarPage nav a:hover,.icsViewer aside a:hover{text-decoration:underline;text-underline-offset:3px}
 .icsViewer{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr);gap:22px clamp(22px,3vw,48px);align-items:start}
 .icsViewer .month{min-width:0;--fc-border-color:#dbe5e0;--fc-event-bg-color:#087745;--fc-event-border-color:#087745;--fc-today-bg-color:#eff7f3}
+/* The shared sheet normally caps its content at 635px, too narrow for seven days and a sidebar. */
+dialog.gSheet.wide[open]:has(.icsViewer){width:min(1180px,94vw);max-width:94vw}
+.icsViewer .fc .fc-daygrid-day-number{white-space:nowrap}
+.icsViewer .fc .fc-daygrid-day-events{margin-bottom:0}
+.icsViewer .fc .fc-daygrid-event-harness{container-type:inline-size}
+@container (max-width:110px){
+  .icsViewer .fc .fc-daygrid-block-event{padding-inline:0;display:grid;place-items:center}
+  .icsViewer .fc .fc-daygrid-block-event::before{content:"";width:8px;height:8px;border-radius:50%;background:white;margin-block:6px}
+  .icsViewer .fc .fc-event-main{display:none}
+}
 .icsViewer .fc .fc-button-primary{background:var(--tint);border:none;color:var(--green);box-shadow:none;padding:7px 11px}
 .icsViewer .fc .fc-button-primary:hover{background:#d7f0e2}
 .icsViewer .fc .fc-toolbar-title{font-size:22px;letter-spacing:-.03em}
@@ -23,7 +33,7 @@
 .icsViewer .fc .fc-daygrid-day-frame{min-height:78px}
 .icsViewer .fc .fc-daygrid-block-event{border-radius:7px;padding:5px 8px;cursor:pointer;font-size:14px}
 .icsViewer .fc .fc-event-title{font-weight:530;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icsViewer aside{border-top:3px solid var(--green);padding-top:18px;outline-offset:6px;min-width:0}
+.icsViewer aside{border-top:3px solid var(--green);padding-top:18px;outline-offset:6px;min-width:0;overflow-wrap:anywhere}
 .icsViewer aside small{font-size:15px;color:var(--green);font-weight:560}
 .icsViewer aside h2{margin:8px 0 12px;font-size:clamp(21px,1.8vw,26px)}
 .icsViewer aside p,.icsViewer aside li{font-size:16px;line-height:1.46;color:var(--label);margin:0 0 9px}
@@ -63,6 +73,14 @@
   .calendarPage .calendarTools .send{gap:6px;padding:0 10px}
 }
 @media(max-width:520px){.calendarPage .calendarTools{width:100%}}
+@media(max-width:520px){
+  .gSheet .dialogBody:has(.icsViewer){padding:14px;gap:12px}
+  .gSheet .dialogBody:has(.icsViewer) .split h2{font-size:1.13rem}
+  .icsViewer .fc .fc-daygrid-day-top{justify-content:center}
+  .icsViewer .fc .fc-daygrid-day-number{padding-inline:2px}
+  .icsViewer .fc .fc-daygrid-day-events{min-height:25px}
+  .icsViewer .fc .fc-button-primary{padding-inline:8px}
+}
 @media(max-width:355px){
   .calendarPage .calendarTools :is(a,button){font-size:13px;letter-spacing:-.3px}
   .calendarPage .calendarTools svg{display:none}

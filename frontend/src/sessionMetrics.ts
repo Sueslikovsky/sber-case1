@@ -1,7 +1,8 @@
+import {demoStudent,demoHeaders} from './demoStudent'
 import type {Plan} from './api'
 
 // Only this tab knows its random dialogue identifier. No account ID or free text.
-const storageKey='pulse.dialogue.v1'
+const storageKey=demoStudent?'pulse.demo.dialogue.v1':'pulse.dialogue.v1'
 const ephemeral=location.pathname==='/embed'||new URLSearchParams(location.search).has('study')||new URLSearchParams(location.search).get('assistant')==='1'
 let current=''
 function restoreId(){
@@ -26,7 +27,7 @@ export function conversation(){
 export function endConversation(reason?:string){
   meter=undefined
   const id=current||restoreId()
-  if(id&&reason)void fetch('/api/v1/economy/exit',{method:'POST',headers:{'Content-Type':'application/json','X-Pulse-Session':id},body:JSON.stringify({reason}),keepalive:true}).catch(()=>{})
+  if(id&&reason)void fetch('/api/v1/economy/exit',{method:'POST',headers:{...demoHeaders(),'Content-Type':'application/json','X-Pulse-Session':id},body:JSON.stringify({reason}),keepalive:true}).catch(()=>{})
   replaceId('')
 }
 type Meter={tokens:number,estimated:number,limit:number,remaining:number}
@@ -40,7 +41,7 @@ export const readMeter=()=>meter
 export function recordMap(plan:Plan,track_id:string,stage:'map'|'choices'='map'){
   const id=current||restoreId()
   if(!id)return
-  const post=()=>fetch('/api/v1/economy/'+stage,{method:'POST',headers:{'Content-Type':'application/json','X-Pulse-Session':id},
+  const post=()=>fetch('/api/v1/economy/'+stage,{method:'POST',headers:{...demoHeaders(),'Content-Type':'application/json','X-Pulse-Session':id},
     body:JSON.stringify({plan,track_id}),signal:AbortSignal.timeout(10000)})
   void post().then(r=>{if(r.status>=500)throw Error()}).catch(()=>{
     setTimeout(()=>{if(current===id)void post().catch(()=>{})},1500)

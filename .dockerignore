@@ -25,6 +25,7 @@
 !frontend/public/demo/standard-calendar-gnome.png
 !frontend/public/demo/standard-calendar-month.png
 !backend/requirements.txt
+!backend/certs/russian_trusted_root_ca.crt
 !backend/requirements-voice.txt
 !backend/cabinet-postgres.txt
 !backend/cabinet.py
@@ -46,6 +47,13 @@
 !backend/skill_lab_bank.py
 !backend/main.py
 !backend/mentor.py
+!backend/insight.py
+!backend/message_retry.py
+!backend/portfolio.py
+!backend/progress.py
+!backend/match_review.py
+!backend/methodology.py
+!backend/method_api.py
 !backend/opportunities.py
 !backend/pulse_bot.py
 !backend/pulse_bot_link.py

@@ -7,8 +7,10 @@ from urllib.parse import urlsplit
 
 import httpx
 import economy
+import methodology
 from catalogue import BY_ID
-from gigachat import GigaChat, MENTOR_SYSTEM, mentor_prompt, valid_mentor_reply
+from gigachat import (GigaChat, MENTOR_SYSTEM, CHAT_SYSTEM, PYTHON_SYSTEM, failure,
+                      mentor_prompt, valid_mentor_reply, checked_python_reply)
 from interview import CHOICES, Interview, Question, rank, is_school
 from ai_audit import record
 
@@ -62,33 +64,50 @@ class Coach:
                 return data["content"]
 
     async def discuss(self, context):
-        """Only server-owned topics, role data and trusted card titles reach a model."""
+        """Only an explicitly opted-in question may contain a student's wording."""
         engine=self.engine
+        failure.set(None)
         if engine=="local":
             record("local","mentor","local")
             return None
+        mode=context.get("режим")
+        system=PYTHON_SYSTEM if mode=="python" else CHAT_SYSTEM if mode else MENTOR_SYSTEM
+        task="direct" if "текст вопроса" in context else "mentor"
+        if economy.simple_language():
+            context={**context,"стиль":"Ответь простыми словами. Одно действие за раз, объясни термин на коротком примере."}
+        rules=methodology.current.get()
+        if rules["instruction"] and mode!="python":
+            context={**context,"рекомендация методиста":rules["instruction"]}
         prompt=mentor_prompt(context)
         try:
             if self.local:
-                # The local model uses the same restricted vocabulary and output checks.
-                chat=("<|im_start|>system\n"+MENTOR_SYSTEM+"<|im_end|>\n<|im_start|>user\n"+
+                chat=("<|im_start|>system\n"+system+"<|im_end|>\n<|im_start|>user\n"+
                       prompt+" /no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
                 text=await self._qwen(chat,10,n_predict=320,temperature=.25,stop=["<|im_end|>"])
                 if isinstance(text,str):
                     text=text.strip()
             else:
-                text=await asyncio.wait_for(self.provider.complete(MENTOR_SYSTEM,prompt),9)
-            if valid_mentor_reply(text,context):
-                record(engine,"mentor","used")
-                return text
+                # Remain in the current task so provider errors are scoped to this request.
+                async with asyncio.timeout(16 if mode=="python" else 13):
+                    text=await self.provider.complete(system,prompt)
+            if mode=="python":
+                accepted=checked_python_reply(text,context)
+            else:
+                accepted=text if valid_mentor_reply(text,context) else None
+            if accepted:
+                record(engine,task,"used")
+                return accepted
             turn=economy.current.get()
             if turn and turn.calls:
                 turn.failed=True
-            record(engine,"mentor","unsafe" if text else "fallback")
+            failure.set("validation" if text else failure.get() or "unavailable")
+            record(engine,task,"unsafe" if text else "fallback")
         except (TimeoutError,httpx.TimeoutException):
-            record(engine,"mentor","timeout")
+            failure.set("timeout")
+            record(engine,task,"timeout")
         except (ValueError, KeyError, TypeError, AttributeError, OSError, httpx.HTTPError):
-            record(engine,"mentor","fallback")
+            failure.set("unavailable")
+            record(engine,task,"fallback")
         return None
 
     async def choose(self, task, options, facts, count, purpose="mentor"):
@@ -143,6 +162,11 @@ class Coach:
         # The cloud model sees only known catalogue terms, categories and curated choices.
         facts={"format":priority(req),"evidence":list(dict.fromkeys(a.text for a in req.answers if a.text in CHOICES))[-5:],
                "topics":[BY_ID[i].title for i in rank(req)[0][:3]]}
+        rules=methodology.current.get()
+        if rules["version"]:
+            facts["версия методики"]=rules["version"]
+        if rules["instruction"]:
+            facts["методика"]=rules["instruction"]
         options=[[t["title"], *[f"{i}. {s['skill']} / {s['title']}" for i,s in enumerate(t["steps"],1)]]
                  for t in tracks]
         selected=await self.choose(
@@ -158,5 +182,7 @@ class Coach:
             t["advice"]=GUIDANCE[priority(req)] if t["steps"] else "Материала пока нет. Пройди мини-тест или попробуй задание самостоятельно."
             if t["steps"] and is_school(req):
                 t["advice"]="Выбери проект по силам. Можно начать с одного примера и обсудить его с учителем."
+            methodology.apply(t,school=is_school(req))
+        plan["methodVersion"]=rules["version"]
         plan["engine"]=self.engine if selected else "local"
         return plan

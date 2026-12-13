@@ -72,6 +72,7 @@ class Session:
     trying: bool = False
     dictated: str = ""
     incoming: dict | None = None
+    sync: dict | None = None
     test: list = field(default_factory=list)
     test_questions: list = field(default_factory=list)
     practice_index: int | None = None
@@ -108,6 +109,8 @@ class Session:
                     break
                 remapped.append(index)
             self.played[key] = remapped
+        if self.plan and self.plan.get("signature")!=plan.get("signature"):
+            self.sync=None
         self.plan = plan
         self.practice_index = None
         self.practice_notes = []
@@ -181,10 +184,29 @@ class Bot:
             except (httpx.HTTPError,ValueError):
                 pass
 
-    async def steps(self, chat):
+    async def sync_progress(self,s,step=None):
+        if not s.sync or s.selected!=s.sync["track"]:
+            return ""
+        change={"step":step,"checked":step not in s.done[s.selected],"revision":s.sync["revision"]} if step else None
+        res=await self.api.post("/api/v1/telegram/progress",json={"grant":s.sync["grant"],"change":change})
+        if res.status_code in (401,403,410):
+            s.sync=None
+            return "Связь с кабинетом отключена. Для синхронизации запроси новый код на сайте."
+        if res.status_code==409 and change:
+            await self.sync_progress(s)
+            return "На сайте изменились отметки. Проверь их и при необходимости повтори действие."
+        res.raise_for_status()
+        data=res.json()
+        s.sync["revision"]=data["revision"]
+        s.done[s.selected]=data["done"]
+        return "Отметки связаны с сайтом." if not step else "Прогресс сохранён в кабинете."
+
+    async def steps(self, chat, notice=""):
         s = self.sessions[chat]
         t = s.track
-        lines = [t["title"], t.get("advice", "")]
+        if not notice:
+            notice=await self.sync_progress(s)
+        lines = [t["title"], notice, t.get("advice", "")]
         if t.get("hours"):
             lines.append(f"До {t['hours']} ч в неделю.")
         buttons = []
@@ -355,9 +377,10 @@ class Bot:
         response.raise_for_status()
         s.incoming = response.json()
         if s.plan or s.answers:
+            detail=("Отметки выбранной роли будут видны на сайте." if s.incoming.get("sync") else
+                    "Новые изменения в Telegram и на сайте сохраняются отдельно.")
             return await self.menu(chat, "Заменить текущую беседу копией карты с сайта? "
-                                   "Старые ответы в памяти бота будут удалены. Новые изменения "
-                                   "в Telegram и на сайте сохраняются отдельно.",
+                                   "Старые ответы в памяти бота будут удалены. "+detail,
                                    [("Загрузить карту", ("import",)), ("Отменить", ("continue",))])
         await self.action(chat, ("import",))
 
@@ -433,6 +456,8 @@ class Bot:
             linked = Session()
             linked.use_plan(transfer["plan"], transfer["track_id"])
             linked.done[linked.selected] = transfer["done"]
+            if transfer.get("sync"):
+                linked.sync={**transfer["sync"],"track":linked.selected}
             self.sessions[chat] = linked
             return await self.steps(chat)
         if cmd == "back" and not s.plan:
@@ -490,6 +515,8 @@ class Bot:
         if cmd == "select":
             s.selected = args[0]
         if cmd == "toggle":
+            if s.sync and s.sync["track"]==s.selected:
+                return await self.steps(chat,await self.sync_progress(s,args[0]))
             done = s.done[s.selected]
             if args[0] in done:
                 done.remove(args[0])

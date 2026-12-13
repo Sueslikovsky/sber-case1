@@ -3,11 +3,53 @@ from datetime import timedelta
 import asyncio
 import httpx
 import pytest
+import cabinet
+import cabinet_store
 import events
 import main
 import opportunities
 from routes import sign
 from test_cabinet import ADMIN, call, create, isolated, journey, save
+
+
+def test_separate_test_employer(tmp_path, monkeypatch, journey):
+    from concurrent.futures import ThreadPoolExecutor
+    monkeypatch.setattr(cabinet_store, "HOME", tmp_path)
+    test_file = tmp_path / "hr-test.txt"
+    call("/hr/catalog", "test-"+"0"*43, code=403)
+    cabinet_store.init_hr(demo=True)
+    key = test_file.read_text()
+    cabinet_store.init_hr(demo=True)
+    assert key == test_file.read_text()
+    context = cabinet_store.test_hr_session.set(True)
+    try:
+        cabinet.seed_test_candidates()
+        cabinet.seed_test_candidates()
+    finally:
+        cabinet_store.test_hr_session.reset(context)
+    real = create()
+    save(real,journey)
+    call("/preferences",real,{"share":True})
+    [a] = call("/hr",ADMIN)["candidates"]
+    profiles = call("/hr",key)["candidates"]
+    assert len(profiles) == 3 and a["id"] not in {p["id"] for p in profiles}
+    call("/hr/shortlist",key,{"candidate":a["id"],"selected":True},404)
+    call("/hr/invite",ADMIN,{"candidate":profiles[0]["id"],"topic":"Собеседование"},404)
+    call("/hr/invite",key,{"candidate":profiles[0]["id"],"topic":"Собеседование"})
+    assert not call("/me",real)["invites"]
+    publish()
+    assert call("/hr/catalog",key)["items"] == []
+    call("/hr/catalog",key,{"kind":"article","title":"Тестовый материал","description":"Данные в SQL","url":"https://example.org/study"})
+    assert call("/hr/catalog",ADMIN)["items"][0]["kind"] == "vacancy"
+    def check(token):
+        state=call("/hr/catalog",token)
+        assert bool(state.get("demo")) == (token==key)
+        return len(call("/hr/search",token,{"text":""})["candidates"])
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        assert list(pool.map(check,[ADMIN,key]*3))==[1,3]*3
+    test_file.unlink()
+    call("/hr/catalog",key,code=403)
+    call("/hr/catalog",ADMIN)
 
 
 def publish(kind="vacancy", **patch):

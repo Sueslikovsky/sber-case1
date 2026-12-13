@@ -1,3 +1,4 @@
+import {demoStudent,demoHeaders} from './demoStudent'
 import {conversation,updateMeter} from './sessionMetrics'
 export type Mode = 'local' | 'gigachat' | 'qwen'
 export type Item={id:string,title:string,url:string,kind:string,description:string,skill:string}
@@ -5,18 +6,18 @@ export type Scene={daypart?:string,skill?:string,prompt:string,choices:{text:str
 export type Axis={id:string,label:string,value:number,evidence:string,source:string}
 export type ScheduleEvent={id:string,title:string,description:string,label:string,source:string,url:string,start:string,end:string,
   document_required?:boolean,document_label?:string}
-export type Track=Role&{attempt?:number[],advice:string,skills:{name:string,status:string,evidence:string,practice?:string}[],steps:(Item&{week?:number,due?:string})[],scene:Scene[],
+export type Track=Role&{methodVersion?:number,mentorNote?:string,attempt?:number[],advice:string,skills:{name:string,status:string,evidence:string,practice?:string,selfReport?:string}[],steps:(Item&{week?:number,due?:string})[],scene:Scene[],
   event?:ScheduleEvent|null,event_reason?:string,hours?:number,paused?:boolean,gaps?:string[],communication?:number,exercise?:string,school?:string,
   school_area?:string,continuation?:Item[],lab?:{score:number,total:number,advice:string}}
-export type Plan={signature:string,engine:Mode,tracks:Track[],event:ScheduleEvent|null,version?:number,
+export type Plan={signature:string,engine:Mode,tracks:Track[],event:ScheduleEvent|null,version?:number,methodVersion?:number,
   portrait?:{artSeed?:string,signals:string[],grade?:string,minor?:boolean,axes?:Axis[],tests:{logic?:number,numeric?:number}}}
 export type Dialogue={engine?:Mode,fallback?:boolean,role:'user'|'assistant',text:string}
-export type Journey={plan:Plan,admission?:Record<string,string>,legacyVisual?:string,selected?:string,done:Record<string,string[]>,played:Record<string,number[]>,history?:Record<string,Dialogue[]>}
+export type Journey={plan:Plan,admission?:Record<string,string>,legacyVisual?:string,selected?:string,done:Record<string,string[]>,played:Record<string,number[]>,history?:Record<string,Dialogue[]>,openChat?:boolean}
 export type Answer = {id:string, question:string, text:string}
 export type Question = {id:string, text:string, examples:string[]}
 export type Fact = {id:string,label:string,value:string,source:string}
 export type Role = {id:string,title:string,why:string,next:string}
-export type Survey = {mode:Mode,question:Question|null,profile:Fact[],roles:Role[]}
+export type Survey = {mode:Mode,question:Question|null,profile:Fact[],roles:Role[],insights?:Fact[]}
 export type Profile = {
   stage?:'student'|'school'|'graduate',minor?:boolean,guardian?:boolean,sber?:boolean,
   firstName:string, lastName:string,email:string,
@@ -35,7 +36,7 @@ export function withProject(p:Profile,answers:Answer[]){
 export type Step = 'contact'|'education'|'chat'|'review'|'results'
 export type Session = {step:Step,rating?:number,person:Profile,answers:Answer[],survey:Survey|null,draft:string,forward?:Answer[],journey?:Journey,restored?:boolean}
 export const initial:Session={step:'contact',person:empty,answers:[],survey:null,draft:''}
-const key='pulse.gallery.v1'
+const key=demoStudent?'pulse.demo.gallery.v1':'pulse.gallery.v1'
 export function restore():Session{
   try {
     const data=JSON.parse(sessionStorage.getItem(key) || 'null')
@@ -82,7 +83,9 @@ function payload(p:Profile,answers:Answer[],finish=false){
   }
 }
 async function post(path:string,body:unknown,artSeed?:string){
-  const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Pulse-Session':conversation(),...(artSeed&&/^[0-9a-f]{24}$/.test(artSeed)?{'X-Pulse-Art-Seed':artSeed}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(35000)})
+  const res=await fetch(path,{method:'POST',headers:{...demoHeaders(),'Content-Type':'application/json','X-Pulse-Session':conversation(),
+    ...(document.documentElement.hasAttribute('data-simple')?{'X-Pulse-Simple':'1'}:{}),
+    ...(artSeed&&/^[0-9a-f]{24}$/.test(artSeed)?{'X-Pulse-Art-Seed':artSeed}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(35000)})
   updateMeter(res)
   return res
 }
@@ -104,7 +107,7 @@ export type CalendarLinks=Partial<Record<'outlook'|'office'|'google',string>>
 export class StaleCalendarError extends Error {}
 export async function calendarLinks(plan:Plan,track_id:string,done:string[],signal:AbortSignal):Promise<CalendarLinks>{
   const res=await fetch('/api/v1/exports/calendar-links',{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan,track_id,done}),signal
+    method:'POST',headers:{...demoHeaders(),'Content-Type':'application/json'},body:JSON.stringify({plan,track_id,done}),signal
   })
   if(res.status===409)throw new StaleCalendarError()
   if(!res.ok)throw Error('Не удалось получить ссылки на календари.')

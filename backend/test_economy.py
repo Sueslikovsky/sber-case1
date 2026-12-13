@@ -42,6 +42,18 @@ def session():
     return {e.SESSION:str(uuid.uuid4())}
 
 
+def test_hr_demo_does_not_read_live_dialogs(tmp_path, monkeypatch):
+    import cabinet_store
+    monkeypatch.setattr(cabinet_store,"HOME",tmp_path)
+    cabinet_store.init_hr(demo=True)
+    key=(tmp_path/"hr-test.txt").read_text()
+    call(session())
+    assert report()["dialogs"]==1
+    result=client.get(root+"hr/economy",headers={"Authorization":"Bearer "+key})
+    assert result.status_code==200 and result.json()["dialogs"]==0
+    assert report()["dialogs"]==1
+
+
 def report():
     result=client.get(root+"hr/economy?days=7",headers=admin)
     assert result.status_code==200

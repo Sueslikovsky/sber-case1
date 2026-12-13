@@ -23,6 +23,7 @@ import uuid
 from starlette.concurrency import run_in_threadpool
 
 from identity import signing_key
+from cabinet_store import tenant, test_hr_session
 
 ROOT = Path(__file__).resolve().parent / ".runtime"
 IDLE = 30
@@ -74,7 +75,7 @@ def digest(*parts):
 
 
 def partner():
-    return digest("economy/v1", os.getenv("PULSE_CABINET_PARTNER", "campus"))
+    return digest("economy/v1", tenant())
 
 
 def session_id(token):
@@ -103,9 +104,15 @@ class Turn:
     unavailable: bool = False
     meter: dict | None = None
     requested: int = 0
+    simple: bool = False
 
 
 current: ContextVar[Turn | None] = ContextVar("pulse_economy", default=None)
+
+
+def simple_language():
+    turn = current.get()
+    return bool(turn and turn.simple)
 
 
 def interview_stage(req, question):
@@ -148,6 +155,11 @@ CREATE TABLE IF NOT EXISTS pending_calls (
  reserved INTEGER NOT NULL, cloud INTEGER NOT NULL, began REAL NOT NULL
 );
 CREATE INDEX IF NOT EXISTS pending_age ON pending_calls(began);
+CREATE TABLE IF NOT EXISTS model_policy (
+ org TEXT NOT NULL, revision INTEGER NOT NULL, changed REAL NOT NULL,
+ cap INTEGER NOT NULL, reserve INTEGER NOT NULL, rate REAL NOT NULL,
+ PRIMARY KEY(org,revision)
+);
 CREATE TABLE IF NOT EXISTS model_hours (
  org TEXT NOT NULL, hour INTEGER NOT NULL, event TEXT NOT NULL,
  calls INTEGER NOT NULL DEFAULT 0, tokens INTEGER NOT NULL DEFAULT 0, errors INTEGER NOT NULL DEFAULT 0,
@@ -179,8 +191,25 @@ def _prepare(path):
         # infer interest from a complete profile or from a map alone.
         with db:
             db.execute("BEGIN IMMEDIATE")
-            if "interest" not in {col[1] for col in db.execute("PRAGMA table_info(dialogs)")}:
-                db.execute("ALTER TABLE dialogs ADD COLUMN interest INTEGER DEFAULT 0")
+            fields = {
+                "dialogs":{"interest":"INTEGER","map_builds":"INTEGER","quoted_cost":"REAL",
+                            "unpriced":"INTEGER","later_cost":"REAL","later_unpriced":"INTEGER",
+                            "later_cloud":"INTEGER","later_hits":"INTEGER"},
+                "pending_calls":{"rate":"REAL","cap":"INTEGER","later":"INTEGER","hour":"INTEGER"}
+            }
+            for table, columns in fields.items():
+                existing={col[1] for col in db.execute(f"PRAGMA table_info({table})")}
+                for name,kind in columns.items():
+                    if name in existing:
+                        continue
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind} DEFAULT 0")
+                    # The historic tariff was never stored. Retroactive prices would be misleading.
+                    if name=="unpriced":
+                        db.execute("UPDATE dialogs SET unpriced=cloud")
+                    if name=="later_unpriced":
+                        db.execute("UPDATE dialogs SET later_unpriced=later_tokens")
+                    if name=="map_builds":
+                        db.execute("UPDATE dialogs SET map_builds=1 WHERE mapped>0 OR art<>''")
 
 
 @contextmanager
@@ -193,6 +222,27 @@ def tx(write=True):
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
         yield db
+
+
+def _policy(db):
+    row=db.execute("""SELECT revision,cap,reserve,rate,changed FROM model_policy
+                      WHERE org=? ORDER BY revision DESC LIMIT 1""",(partner(),)).fetchone()
+    return dict(row) if row else {"revision":0,"cap":limit(),"reserve":0,"rate":price(),"changed":0}
+
+
+def policy():
+    with tx(write=False) as db:
+        return _policy(db)
+
+
+def set_policy(revision, cap, reserve, rate):
+    from fastapi import HTTPException
+    with tx() as db:
+        if revision != _policy(db)["revision"]:
+            raise HTTPException(409,"Настройки уже изменились. Обновите сводку и проверьте значения.")
+        db.execute("""INSERT INTO model_policy(org,revision,changed,cap,reserve,rate)
+                      VALUES (?,?,?,?,?,?)""", (partner(), revision+1, time.time(), cap, reserve, rate))
+        return _policy(db)
 
 
 def _insert(db, turn):
@@ -212,22 +262,37 @@ def _hour(db, turn, *, calls=0, tokens=0, errors=0):
                (partner(),turn.requested,turn.event,calls,tokens,errors))
 
 
+def _account(db,row,used,actual):
+    cloud=used if row["cloud"] else 0
+    cost=cloud*row["rate"]/1000
+    unpriced=cloud if not row["rate"] else 0
+    if row["later"]:
+        db.execute("""UPDATE dialogs SET later_tokens=later_tokens+?,later_cloud=later_cloud+?,
+                      later_cost=later_cost+?,later_unpriced=later_unpriced+? WHERE sid=?""",
+                   (used,cloud,cost,unpriced,row["sid"]))
+    else:
+        db.execute("""UPDATE dialogs SET pending=pending-?,spent=spent+?,provider=provider+?,
+                      estimated=estimated+?,cloud=cloud+?,quoted_cost=quoted_cost+?,unpriced=unpriced+?,
+                      over_budget=max(over_budget,spent+?>?) WHERE sid=?""",
+                   (row["reserved"],used,used if actual else 0,0 if actual else used,
+                    cloud,cost,unpriced,used,row["cap"] or limit(),row["sid"]))
+
+
 def _expire(db, now, sid=None):
     # A worker may have died after submitting a request. Count the entire reservation
     # as estimated instead of silently refunding a possibly billed generation.
     sql="""SELECT p.*,d.org FROM pending_calls p JOIN dialogs d ON d.sid=p.sid WHERE p.began < ?"""
     records=db.execute(sql+" AND p.sid=?", (now-90,sid)) if sid else db.execute(sql,(now-90,))
     for row in records.fetchall():
-        db.execute("""UPDATE dialogs SET pending=pending-?,spent=spent+?,estimated=estimated+?,
-                      cloud=cloud+?,errors=errors+1 WHERE sid=?""",
-                   (row["reserved"], row["reserved"], row["reserved"], row["cloud"]*row["reserved"], row["sid"]))
+        _account(db,row,row["reserved"],False)
+        db.execute("UPDATE dialogs SET errors=errors+1 WHERE sid=?", (row["sid"],))
         # Ticket prefixes carry the public operation label. Legacy tickets may
         # contain just a random ID, so no task is inferred for those.
         event = row["ticket"].partition(".")[0]
         if event in TASKS:
             db.execute("""UPDATE model_hours SET tokens=tokens+?,errors=errors+1
                           WHERE org=? AND event=? AND hour=?""",
-                       (row["reserved"],row["org"],event,int(row["began"]//3600)*3600))
+                       (row["reserved"],row["org"],event,row["hour"] or int(row["began"]//3600)*3600))
         db.execute("DELETE FROM pending_calls WHERE ticket=?", (row["ticket"],))
     if not sid:
         db.execute("DELETE FROM dialogs WHERE began < ?", (now - 366*86400,))
@@ -246,14 +311,20 @@ def _finish(turn, ok):
         if turn.calls and (turn.failed or not ok):
             _hour(db, turn, errors=1)
         if row["stage"]:
-            cap = limit()
+            policy = _policy(db)
+            cap = policy["cap"]
             turn.meter = {"X-Pulse-Tokens":str(row["spent"]),
                           "X-Pulse-Estimated":str(row["estimated"]),
                           "X-Pulse-Token-Limit":str(cap),
+                          "X-Pulse-Plan-Reserve":str(policy["reserve"]),
                           "X-Pulse-Remaining":str(max(0,cap-row["spent"]-row["pending"]))}
         db.execute("UPDATE dialogs SET searches=searches+?, search_hits=search_hits+? WHERE sid=?",
                    (turn.searches,turn.search_hits,turn.sid))
+        if ok and turn.art and turn.event=="plan":
+            db.execute("UPDATE dialogs SET map_builds=map_builds+1 WHERE sid=?",(turn.sid,))
         if row["mapped"] or not row["stage"] or turn.event == "feed":
+            if turn.hits:
+                db.execute("UPDATE dialogs SET later_hits=later_hits+? WHERE sid=?",(turn.hits,turn.sid))
             return
         if ok and turn.interest:
             db.execute("UPDATE dialogs SET interest=1 WHERE sid=?", (turn.sid,))
@@ -298,10 +369,10 @@ async def measure(request, call_next):
             raise ValueError
     except ValueError:
         return JSONResponse(status_code=422,content={"detail":"Проверь код диалога."})
-    turn = Turn(sid,event,time.time())
+    turn = Turn(sid,event,time.time(),simple=request.headers.get("X-Pulse-Simple") == "1")
     if event in {"ask","adjust","rehearse"}:
         body = await request.body()
-        turn.fingerprint = hmac.digest(_key(),turn.sid.encode()+event.encode()+body,"sha256").hex()
+        turn.fingerprint = hmac.digest(_key(),turn.sid.encode()+event.encode()+bytes([turn.simple])+body,"sha256").hex()
     token = current.set(turn)
     response = None
     try:
@@ -349,33 +420,30 @@ def _reserve(turn, maximum, cloud):
         _expire(db,time.time(),turn.sid)
         row = db.execute("SELECT spent,pending,mapped,stage FROM dialogs WHERE sid=?", (turn.sid,)).fetchone()
         turn.requested = int(time.time()//3600)*3600
-        if row["mapped"] or not row["stage"]:
-            db.execute("UPDATE dialogs SET later_calls=later_calls+1 WHERE sid=?", (turn.sid,))
-            _hour(db,turn,calls=1)
-            return "later"
-        if row["spent"]+row["pending"]+maximum > limit():
+        config = _policy(db)
+        later = bool(row["mapped"] or not row["stage"])
+        available = config["cap"] - (0 if turn.event=="plan" else config["reserve"])
+        if not later and row["spent"]+row["pending"]+maximum > available:
             return ""
         ticket = turn.event+"."+secrets.token_hex(16)
-        db.execute("INSERT INTO pending_calls VALUES (?,?,?,?,?)", (ticket,turn.sid,maximum,int(cloud),time.time()))
+        db.execute("""INSERT INTO pending_calls(ticket,sid,reserved,cloud,began,rate,cap,later,hour)
+                      VALUES (?,?,?,?,?,?,?,?,?)""", (ticket,turn.sid,maximum,int(cloud),time.time(),
+                                                    config["rate"],config["cap"],int(later),turn.requested))
         _hour(db,turn,calls=1)
-        db.execute("UPDATE dialogs SET pending=pending+?,calls=calls+1 WHERE sid=?", (maximum,turn.sid))
+        if later:
+            db.execute("UPDATE dialogs SET later_calls=later_calls+1 WHERE sid=?", (turn.sid,))
+        else:
+            db.execute("UPDATE dialogs SET pending=pending+?,calls=calls+1 WHERE sid=?", (maximum,turn.sid))
         return ticket
 
 
 def _settle(turn,ticket,used,actual,cloud):
     with tx() as db:
-        if ticket == "later":
-            db.execute("UPDATE dialogs SET later_tokens=later_tokens+? WHERE sid=?", (used,turn.sid))
-            _hour(db,turn,tokens=used)
-            return
-        reservation = db.execute("SELECT reserved FROM pending_calls WHERE ticket=?", (ticket,)).fetchone()
+        reservation = db.execute("SELECT * FROM pending_calls WHERE ticket=? AND sid=?", (ticket,turn.sid)).fetchone()
         if not reservation:
             return
         _hour(db,turn,tokens=used)
-        db.execute("""UPDATE dialogs SET pending=pending-?,spent=spent+?,provider=provider+?,
-                      estimated=estimated+?,cloud=cloud+?,over_budget=max(over_budget,spent+?>?) WHERE sid=?""",
-                   (reservation[0],used,used if actual else 0,0 if actual else used,
-                    used if cloud else 0,used,limit(),turn.sid))
+        _account(db,reservation,used,actual)
         db.execute("DELETE FROM pending_calls WHERE ticket=?", (ticket,))
 
 
@@ -481,10 +549,14 @@ def cache_key(*parts):
 async def cached(key, request, valid):
     """Reuse only a validated catalogue question or a numeric ranking. Never an open reply."""
     turn = current.get()
-    if turn and limit() == 0:
+    if turn and key:
         # Even a previously cached suggestion must use the fully local path
         # if the operator switches the project into local-only mode.
-        key=""
+        try:
+            if (await run_in_threadpool(policy))["cap"] == 0:
+                key=""
+        except (OSError, sqlite3.Error):
+            key=""
     if not turn or not key:
         result = await request()
         if result is None or not valid(result):
@@ -542,12 +614,14 @@ def report(days, since=None, until=None):
     hours = {h:{"hour":datetime.fromtimestamp(h,ZONE).isoformat(),"calls":0,"tokens":0,"errors":0}
              for h in range(first_hour,first_hour+24*3600,3600)}
     by_task=Counter()
-    with tx() as db:
-        _expire(db, now)
+    if not test_hr_session.get():
+        with tx() as db:
+            _expire(db, now)
     with tx(write=False) as db:
         # Only aggregated columns leave SQLite. Neither full rows nor identifiers
         # are materialized in the reporting process, even for long date ranges.
         scope=(partner(),start,stop)
+        settings=_policy(db)
         sums=db.execute("""
             SELECT count(*) AS dialogs,
                    count(*) FILTER (WHERE mapped>0) AS maps,
@@ -556,13 +630,21 @@ def report(days, since=None, until=None):
                    total(max(0,last-began)) AS seconds, total(messages) AS messages,
                    total(spent) AS tokens, total(provider) AS provider_tokens,
                    total(estimated) AS estimated_tokens, total(cloud) AS cloud_tokens,
-                   total(cloud) FILTER (WHERE mapped>0) AS finished_cloud,
+                   total(map_builds) AS map_builds, count(*) FILTER (WHERE map_builds>0) AS built_sessions,
+                   total(max(map_builds-1,0)) AS repeat_builds,
+                   count(*) FILTER (WHERE map_builds>0 AND mapped=0) AS unopened,
+                   total(spent) FILTER (WHERE mapped=0) AS without_map_tokens,
+                   total(quoted_cost) AS quoted_cost, total(unpriced) AS unpriced,
+                   total(quoted_cost) FILTER (WHERE mapped>0) AS finished_cost,
+                   total(unpriced) FILTER (WHERE mapped>0) AS finished_unpriced,
                    total(pending) AS pending_tokens, total(over_budget) AS over_budget,
                    total(calls) AS calls, total(hits) AS cache_hits,
                    total(limited) AS limited, total(local) AS local_replies, total(errors) AS errors
             FROM dialogs WHERE org=? AND began>=? AND began<? AND stage>0""",scope).fetchone()
         extra=db.execute("""
             SELECT total(searches) AS searches, total(search_hits) AS search_hits,
+                   total(later_cost) AS later_cost, total(later_unpriced) AS later_unpriced,
+                   total(later_cloud) AS later_cloud, total(later_hits) AS later_hits,
                    total(later_tokens) AS after_map_tokens, total(later_calls) AS after_map_calls
             FROM dialogs WHERE org=? AND began>=? AND began<?""",scope).fetchone()
         stages,stops,reasons = Counter(),Counter(),Counter()
@@ -590,9 +672,9 @@ def report(days, since=None, until=None):
     dropped = sum(stops.values())
     def ratio(value,size):
         return round(value/size,4) if size else 0
-    rate = price()
-    def rubles(tokens,count=1):
-        return round(tokens * rate / (1000*count),6) if rate and count else None
+    rate = settings["rate"]
+    def rubles(cost,missing,count=1):
+        return round(cost/count,6) if (rate or cost) and not missing and count else None
     def series(labels,counts):
         return [{"id":name,"label":label,"count":counts[name]} for name,label in labels]
     return {
@@ -603,11 +685,16 @@ def report(days, since=None, until=None):
         "active":n-m-dropped,"abandoned":dropped,"idle_minutes":IDLE,
         "avg_messages":ratio(sums["messages"],n),"avg_seconds":ratio(sums["seconds"],n),
         **{name:int(sums[name]) for name in ("tokens","provider_tokens","estimated_tokens","cloud_tokens",
-             "pending_tokens","over_budget","calls","cache_hits","limited","local_replies","errors")},
-        **{name:int(extra[name]) for name in extra.keys()},
-        "token_limit":limit(),"price_per_1k":rate,"cost":rubles(sums["cloud_tokens"]),
-        "cost_per_map":rubles(sums["finished_cloud"],m),
-        "cost_all_per_map":rubles(sums["cloud_tokens"],m),"tokens_per_map":ratio(sums["tokens"],m) if m else None,
+             "pending_tokens","over_budget","calls","cache_hits","limited","local_replies","errors",
+             "map_builds","built_sessions","repeat_builds","unopened","without_map_tokens","unpriced")},
+        **{name:int(extra[name]) for name in extra.keys() if name!="later_cost"},
+        "token_limit":settings["cap"],"price_per_1k":rate,"policy":settings,"editable":not test_hr_session.get(),
+        "cost":rubles(sums["quoted_cost"],sums["unpriced"]),
+        "priced_subtotal":round(sums["quoted_cost"],6),
+        "without_map_cost":rubles(sums["quoted_cost"]-sums["finished_cost"],sums["unpriced"]-sums["finished_unpriced"]),
+        "after_map_cost":rubles(extra["later_cost"],extra["later_unpriced"]),
+        "cost_per_map":rubles(sums["finished_cost"],sums["finished_unpriced"],m),
+        "cost_all_per_map":rubles(sums["quoted_cost"],sums["unpriced"],m),"tokens_per_map":ratio(sums["tokens"],m) if m else None,
         "cache_ttl":ttl(),"funnel":series(STAGES,stages),"stops":series(STAGES[:-1],stops),
         "reasons":series(REASONS.items(),reasons),"daily":daily,
         "hourly":list(hours.values()),"tasks":series(TASKS.items(),by_task),
@@ -616,7 +703,8 @@ def report(days, since=None, until=None):
 
 
 def question_prompt(subject, question):
-    return f"Тема: {subject}. Вопрос: {question.text} Примеры: {', '.join(question.examples)}"
+    text = f"Тема: {subject}. Вопрос: {question.text} Примеры: {', '.join(question.examples)}"
+    return text + (" Используй простые слова. Задай только один короткий вопрос." if simple_language() else "")
 
 
 @lru_cache(maxsize=1)

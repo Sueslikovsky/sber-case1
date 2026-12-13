@@ -3,8 +3,8 @@ import {Check,ChevronDown,X} from 'lucide-react'
 import type {Axis} from './api'
 import {readMeter} from './sessionMetrics'
 
-type Prefs={contrast:boolean,large:boolean,still:boolean}
-const defaults:Prefs={contrast:false,large:false,still:false}
+type Prefs={contrast:boolean,large:boolean,still:boolean,simple:boolean}
+const defaults:Prefs={contrast:false,large:false,still:false,simple:false}
 export function useAccess(){
  const [access,set]=useState<Prefs>(()=>{try{return {...defaults,...JSON.parse(localStorage.getItem('pulse.access.v1')||'{}')}}catch{return defaults}})
  useEffect(()=>{
@@ -16,15 +16,15 @@ export function useAccess(){
  return {access,toggle:(key:keyof Prefs|'all')=>set(v=>{
    if(key!=='all')return {...v,[key]:!v[key]}
    const enabled=!(v.contrast&&v.still&&v.large)
-   return {contrast:enabled,large:enabled,still:enabled}
+   return {contrast:enabled,large:enabled,still:enabled,simple:enabled}
  })}
 }
 export function Access({access,toggle}:ReturnType<typeof useAccess>){
  return <div className="gAccess">
    <button type="button" className="gAllAccess" data-testid="access-all" onClick={()=>toggle('all')}>{access.contrast&&access.still&&access.large?'Вернуть обычный вид':'Включить всё'}</button>
-   {(['contrast','large','still'] as const).map((id,i)=>
+   {(['contrast','large','still','simple'] as const).map((id,i)=>
    <button key={id} role="switch" aria-checked={access[id]} data-testid={'access-'+id} onClick={()=>toggle(id)}>
-     {['Высокий контраст','Крупный текст','Без анимаций и 3D'][i]}<i/>
+     {['Высокий контраст','Крупный текст','Без анимаций и 3D','Объяснять проще'][i]}<i/>
    </button>)}</div>
 }
 export function Logo(){
@@ -66,7 +66,7 @@ export function Audit(){
  },[])
  return <>
   <p>Для подбора нужны только ответы об учёбе, интересах и опыте. Не вводи контакты, номера документов и сведения о здоровье.</p>
-  <p>При подключении GigaChat получает темы и варианты из каталога. Диктовка через браузер включается отдельно и может передать запись поставщику браузера.</p>
+  <p>GigaChat получает темы, навыки и задания из карты. Если включить передачу текста в «Диалоге», модель также получит текущий вопрос без переписки. При закрытии диалога разрешение сбрасывается. Диктовка через браузер включается отдельно и может передать запись поставщику браузера.</p>
   {meter&&<div className="gAudit" data-testid="token-meter"><strong>До первой карты · {meter.tokens} из {meter.limit} токенов</strong>
    <p>{meter.limit?'Осталось '+meter.remaining:'Только локальные ответы'}{meter.estimated?' · по оценке '+meter.estimated:''}</p></div>}
   {data?<><strong>Журнал ИИ · {data.total} операций</strong><small>{data.policy}</small>

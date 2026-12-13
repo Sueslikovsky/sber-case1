@@ -79,6 +79,7 @@ class Result(Strict):
     question: Question | None = None
     profile: list[Fact] = Field(default_factory=list)
     roles: list[Suggestion] = Field(default_factory=list)
+    insights: list[Fact] = Field(default_factory=list)
 
 
 LABELS = {
@@ -115,7 +116,7 @@ PRACTICE = {
     "dev": ["Сайт на JavaScript", "Сервис на Python", "Приложение на Java"],
     "finance": ["Бюджет проекта", "Финансовая отчётность", "Анализ рынка"],
 }
-NO_DATA = re.compile(r"^(?:(?:я |пока )?(?:не знаю|не решил[аи]?|не уверен[а]?|ничего|не помню|нет|не пробовал[аи]?|затрудняюсь|нет опыта|опыта нет)|[-—?.]+)[ .,?!]*$")
+NO_DATA = re.compile(r"^(?:(?:я |пока )*(?:не знаю|не решил[аи]?|не уверен[а]?|ничего|не помню|нет|не пробовал[аи]?|затрудняюсь(?: ответить)?|сложно (?:ответить|сказать)|трудно (?:ответить|сказать)|не могу (?:ответить|сказать)|не определил(?:ся|ась)|пропустить|нет опыта|опыта нет)|[-—?.]+)[ .,?!]*$")
 AVOID = re.compile(
     r"\b(?:не (?:хочу|нравит|люблю|интерес|подход|буду|могу|вижу себя|планирую|желаю|мое\b)|"
     r"ненавижу|без (?!опыта|практики|знани)|избега|исключи|передумал|отказываюсь|надоел|не для меня|"
@@ -749,6 +750,9 @@ def explanation(answer: Answer, work: str) -> str:
 
 
 def suggest(ranked: list[int], blocked: set[int], evidence: dict[int, Answer]) -> list[Suggestion]:
+    from methodology import archived
+    blocked=blocked|archived()
+    ranked=[i for i in ranked if i not in blocked]
     candidates = ranked.copy()
     if ranked:
         candidates.extend(NEIGHBOURS[BY_ID[ranked[0]].group])
@@ -777,8 +781,6 @@ def suggest(ranked: list[int], blocked: set[int], evidence: dict[int, Answer]) -
 def interview(req: Interview) -> Result:
     ranked, blocked, evidence = rank(req)
     question = next_question(req, ranked)
-    if question is not None:
-        return Result(question=question)
     labels = LABELS
     if is_school(req):
         labels = {**LABELS, "interest": "Предметы и кружки", "experience": "Идея проекта",
@@ -791,4 +793,8 @@ def interview(req: Interview) -> Result:
              source="Нужно уточнить" if NO_DATA.match(normalize(a.text)) else "Твой ответ")
         for a in req.answers
     ]
-    return Result(profile=facts, roles=suggest(ranked, blocked, evidence))
+    # Keep student wording in the editable questionnaire only. Summaries contain
+    # catalogue labels and explicit unknowns, never inferred percentages.
+    from insight import observations
+    return Result(question=question, profile=facts, insights=observations(req),
+                  roles=[] if question else suggest(ranked, blocked, evidence))

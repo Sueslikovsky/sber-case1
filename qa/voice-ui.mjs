@@ -66,9 +66,10 @@ try {
     assert.equal(calls.length, before, 'Enter should not send while recording')
     await capture('recording')
     await page.waitForFunction(() => window.fakeAudio.ended)
-    const result = page.waitForResponse(r => r.url().endsWith('/voice/transcribe'), { timeout:45000 })
-    await mic.click()
-    const response = await result
+    const [response]=await Promise.all([
+      page.waitForResponse(r=>r.url().endsWith('/voice/transcribe'),{timeout:45000}),
+      mic.click({timeout:5000})
+    ]).catch(async e=>{console.error('Voice state',await note.innerText().catch(()=>''));throw e})
     assert.equal(response.status(), 200)
     const { text } = await response.json()
     assert.match(text, /^я хочу работать в команде[.!]?$/iu)

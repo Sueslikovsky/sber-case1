@@ -137,6 +137,9 @@ body:has(.cbHR){background:var(--bg-canvas,#F4F5F2)}
 .hrContent{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-content:start}
 .hrContent h2{font-size:clamp(1.25rem,1.8vw,1.65rem);display:block;font-weight:590;align-self:center;line-height:1.25;min-height:2.7rem}
 .hrContent h2 span{color:var(--muted);font-weight:430;margin-left:.2em}
+.hrDemo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--edge);background:var(--panel);border-radius:18px}
+.hrDemo p{flex:1 1 17rem}
+.hrDemo .cbAction{flex:auto;min-width:0;padding-inline:12px}
 .hrCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .hrPerson,.hrPost,.hrEmpty{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);align-items:start;background:var(--panel);border:1px solid var(--edge);border-radius:24px;gap:.85rem;padding:clamp(16px,1.6vw,24px)}
 .hrPerson{grid-template-rows:auto 1fr auto;transition:box-shadow .18s,transform .18s}
@@ -213,7 +216,7 @@ dialog.hrSheet[open]{animation:hrReveal .22s ease-out}
 :is([data-contrast],[data-still]) .cbScope :is(.hrPerson:hover,.cbAction:hover){transform:none}
 :is([data-contrast],[data-still]) dialog.cbModal[open]{animation:none}
 @media(max-width:375px){
- .cbModal .cbTabs,.cbHR .hrTop .cbTabs{display:flex;flex-wrap:wrap}
+ .cbHR .hrTop .cbTabs{display:flex;flex-wrap:wrap}
  .cbHR .hrTop .cbTabs button,.cbScope .cbTabs button{flex:auto}
  .cbHR .hrTop{gap:10px}
 }
@@ -229,6 +232,19 @@ dialog.cbModal .cbTabs button{flex:1 0 auto;min-height:2.5rem}
 dialog.cbModal .cbLine+.cbGroup>.cbBlock:first-child{border-top:0;padding-top:0}
 dialog.cbModal .cbBlock{padding-top:.9rem;gap:.65rem}
 dialog.cbModal .cbKey{gap:.6rem;padding:1rem}
+dialog.cbModal .cbKey .cbLine input{flex:1 1 5rem;padding-inline:.6rem}
+dialog.cbModal .cbKey .cbAction{padding-inline:.75rem}
+/* Keep feedback visible without covering actions in a long account page. */
+.cbStudent .cbContent{display:grid;grid-template-columns:minmax(0,1fr);gap:inherit;min-height:0}
+.cbStudent .cbTabs+.cbLine{flex-wrap:nowrap}
+.cbStudent .cbTabs+.cbLine .cbLink{flex:none}
+.cbStudent :is(.cbNotice,.cbError){position:static}
+@media(min-height:481px){
+ dialog.cbModal>.cbStudent{max-height:inherit;grid-template-rows:auto minmax(0,1fr) auto;row-gap:0;padding:0}
+ .cbStudent .cbContent{overflow:auto;overscroll-behavior:contain;padding:0 var(--inset) var(--inset);gap:.85rem;scroll-padding-block:8px}
+ dialog.cbModal .cbStudent .cbHeading{position:static;padding-inline:var(--inset);margin:0}
+ .cbStudent>:is(.cbNotice,.cbError){margin:0 var(--inset) var(--inset)}
+}
 dialog.cbModal .cbRow{padding:.4rem 0}
 dialog.cbModal .cbGroup .cbRow+.cbRow{margin-top:-.5rem}
 .cbScope .cbFold{min-width:0;margin:0;padding:0;border:0}

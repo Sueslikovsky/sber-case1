@@ -163,7 +163,8 @@ def revise(portrait, current, previous, correction, dismiss, confirm=None):
     portrait["excludedRoles"]=[str(i) for i in sorted(rejected)]
     refresh_signals(portrait)
     # A dismissal must survive further edits, without ruling out every profession.
-    unavailable = rejected | {i for i,role in BY_ID.items() if AXIS_FOR_GROUP[role.group] in ignored}
+    from methodology import archived
+    unavailable = rejected | archived() | {i for i,role in BY_ID.items() if AXIS_FOR_GROUP[role.group] in ignored}
     if len(set(BY_ID)-unavailable)<2:
         raise HTTPException(422,"Осталось мало оснований для подбора. Добавь занятие, которое нравится.")
     if confirm:

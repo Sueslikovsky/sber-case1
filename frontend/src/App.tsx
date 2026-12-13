@@ -1,3 +1,4 @@
+import {demoStudent} from './demoStudent'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ArrowUp,BookOpen,BriefcaseBusiness,Check,ChevronRight,CircleHelp,Ellipsis,GraduationCap,History,Menu,PenLine,ShieldCheck,Sparkles,Type,X} from 'lucide-react'
 import Voice from './Voice'
@@ -13,7 +14,7 @@ import {Sheet,Audit,AxisList,Logo,useAccess,Access,Progress,StageArt} from './Ga
 import {makePlan,initial,interview,restore,sample,sensitive,stash,withProject} from './api'
 import type {Session,Step,Profile,Answer,Survey,Journey,Track,Axis} from './api'
 
-type Modal='help'|'history'|'reset'|'access'|'menu'|'audit'|'imports'|'sber'|null
+type Modal='help'|'history'|'reset'|'access'|'menu'|'audit'|'imports'|'sber'|'stage'|null
 type Options={embedded?:boolean,onChoice?:(role:string)=>void,notify?:(r:Track)=>void,seed?:Partial<Profile>}
 const titles:Record<string,string>={goal:'Цель',interest:'Интересы',experience:'Опыт',behavior:'В команде',values:'Приоритеты',clarify:'Уточнение',trial:'Пробная задача'}
 const stages=[
@@ -38,6 +39,7 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
  const [rating,rate]=useState(s.step==='review'?(s.rating??0):0)
  const [tuning,setTuning]=useState<Axis>()
  const [undo,setUndo]=useState<Session>()
+ const [branch,setBranch]=useState<{year:string,stage:'school'|'student',answer:Answer}>()
  const [isPlaying,play]=useState(false)
  const {access,toggle}=useAccess()
  const title=useRef<HTMLHeadingElement>(null)
@@ -51,6 +53,7 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
  const update=(patch:Partial<Session>)=>setS(prev=>({...prev,...patch}))
  function change(fields:Partial<Profile>){error('');setS(prev=>({...prev,person:{...prev.person,...fields}}))}
  const close=()=>open(null)
+ const history=()=>{editing(undefined);correct('');error('');open('history')}
  useEffect(()=>{if(!embedded)stash(s===initial?s:{...s,rating})},[s,rating,embedded])
  useEffect(()=>{if(embedded){endConversation();void request([])}else if(s.step==='contact')endConversation()},[])
  useEffect(()=>{
@@ -115,7 +118,7 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
   return <section className="gPanel gWelcome" key="start">
     <div className="gOver"><span/> Карьерный навигатор</div>
     <h1 ref={title} tabIndex={-1}>На каком ты этапе?</h1>
-    <p className="gIntro">Подберём профессии и первые шаги к ним.</p>
+    <p className="gIntro">Подберём профессии и первые шаги.</p>
     <div className="gStages">{stages.map(({id,title:label,Icon})=><button type="button" className="gStage" key={id} data-testid={'stage-'+id} onClick={()=>begin(id)}>
       <span className={'gIcon '+id}><Icon size={24}/></span>{label}<ArrowRight size={21}/></button>)}</div>
     <button className="gText gDemo" data-testid="demo" onClick={()=>begin('student',true)}><Sparkles size={16}/>Попробовать на примере</button>
@@ -150,9 +153,19 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
  function chat(){
     if(!question)return <section className="gPanel"><h2>{busy?'Начинаем беседу…':'Не удалось начать беседу'}</h2>{alert}{!busy&&<button className="link" onClick={()=>request([])}>Повторить</button>}</section>
     const n=answers.length
+    const paired=question.examples.length>=4&&question.examples.every(v=>v.length<=42)
+    const compact=question.id==='interest'&&question.examples.length===4&&question.examples.every(v=>v.length<=24)
+    const insight=survey?.insights?.at(-1)
     const send=(value:string)=>{
       if(!value.trim()||busy||dictating)return
       if(sensitive(value)){error('Убери личные сведения из ответа. Для подбора хватит описания интересов и задач.');return}
+      const grade=value.match(/(?:^|[\s,.])(?:я\s+(?:учусь\s+)?|учусь\s+)в\s+([5-9]|10|11)(?:-?м)?\s+класс[еа]?(?:$|[\s.,!?])/i)
+      const course=value.match(/(?:^|[\s,.])(?:я\s+(?:учусь\s+)?|учусь\s+)на\s+([1-6])(?:-?м)?\s+курсе(?:$|[\s.,!?])/i)
+      const year=grade?grade[1]+' класс':course?.[1]
+      if(!embedded&&year&&p.year!==year){
+        setBranch({year,stage:grade?'school':'student',answer:{id:question.id,question:question.text,text:value.trim()}})
+        open('stage');return
+      }
       const saved=s.forward??[]
       request([...answers,{id:question.id,question:question.text,text:value.trim()}],false,r=>{
         const same=saved[0]?.id===question.id&&saved[0]?.text.trim()===value.trim()
@@ -160,11 +173,17 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
       })
     }
     return <section className="gPanel gChat" key={question.id+String(n)} data-testid="interview">
-      <div className="gOver"><span/>{school&&question.id==='experience'?'Идея проекта':school&&question.id==='behavior'?'Что уже получается':titles[question.id]||'Уточнение'}</div>
+      <div className="questionHead">
+        <div className="gOver"><span/>{school&&question.id==='experience'?'Идея проекта':school&&question.id==='behavior'?'Что уже получается':titles[question.id]||'Уточнение'}</div>
+        {insight&&<button type="button" className="lastFact" data-testid="last-fact" onClick={history} disabled={busy||dictating}
+            title="Проверить и поправить вывод" aria-label={'Мои ответы. '+insight.label+' — '+insight.value}>
+          <Check size={15}/><span aria-live="polite">{insight.label} · {insight.value.split(', ')[0]}</span><PenLine size={14}/>
+        </button>}
+      </div>
       <h1 ref={title} tabIndex={-1}>{question.text}</h1>
-      <div className={'gChoices'+(question.examples.length>=4&&question.examples.every(v=>v.length<=42)?' paired':'')}>{question.examples.map(ex=><button key={ex} data-testid="example" onClick={()=>send(ex)} disabled={busy||dictating}>{ex}<ChevronRight size={18}/></button>)}</div>
+      <div className={'gChoices'+(paired?' paired':'')+(compact?' compact':'')}>{question.examples.map(ex=><button key={ex} data-testid="example" onClick={()=>send(ex)} disabled={busy||dictating}>{ex}<ChevronRight size={18}/></button>)}</div>
       <form className="gComposer" onSubmit={e=>{e.preventDefault();send(draft)}}>
-       <textarea name="answer" aria-label="Твой ответ" maxLength={700} rows={1} placeholder="Или ответь своими словами" value={draft} ref={answerBox}
+       <textarea name="answer" aria-label="Твой ответ" maxLength={700} rows={1} placeholder="Или напиши ответ" value={draft} ref={answerBox}
          onChange={e=>{error('');update({draft:e.target.value})}} disabled={busy}
          onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();e.currentTarget.form?.requestSubmit()}}}/>
        <Voice disabled={busy||draft.length>=700} onActive={mic} onText={value=>{
@@ -177,7 +196,7 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
       <div className="gFoot">
        {(!embedded||n>0)?back(()=>n?previous(n-1):go('education')):<span/>}
        {question.id==='interest'&&!busy&&!dictating&&<InterestDeck onApply={value=>{update({draft:value.slice(0,700)});error('');answerBox.current?.focus()}}/>}
-       {busy?<span role="status">Сверяю с каталогом…</span>:!!n&&<button className="gText" disabled={dictating} onClick={()=>open('history')}><History size={16}/>Мои ответы</button>}
+       {busy?<span role="status">Сверяю с каталогом…</span>:!!n&&<button className="gText" disabled={dictating} onClick={history}><History size={16}/>Мои ответы</button>}
       </div>
     </section>
  }
@@ -241,7 +260,7 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
  const result=step==='results'&&journey
  return <div className={'shell gallery'+(embedded?' embedded':'')+(isPlaying?' night':'')+(stage?' welcome':'')}>
    {!isPlaying&&<header className="gHeader">
-     <Logo/>
+     {demoStudent?<div className="demoIdentity" title="Используй вымышленные ответы. Выбери направление и разреши просмотр в личном кабинете."><Logo/><small>Тестовый студент</small></div>:<Logo/>}
      <div className="gNavSlot" ref={setNav}/>
      <div className="gToolbar">
        {Settings}
@@ -264,10 +283,10 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
         </div>}
    </main>
    {modal==='menu'&&<Sheet title="Меню" close={close}><div className="gMenu">
-     {!embedded&&<button data-testid="sber" onClick={()=>open('sber')}><img src="/mark.svg" width="21" alt=""/>Сбер ID · Демо{p.sber&&<Check size={18}/>}</button>}
+     {!embedded&&!demoStudent&&<button data-testid="sber" onClick={()=>open('sber')}><img src="/mark.svg" width="21" alt=""/>Сбер ID · Демо{p.sber&&<Check size={18}/>}</button>}
      <button onClick={()=>open('help')}><CircleHelp/>Как это работает</button>
      <button onClick={()=>open('audit')}><ShieldCheck/>Данные и ИИ</button>
-     {!embedded&&<><a href="/hr"><BriefcaseBusiness/>Для работодателей</a><a href="/demo.html" target="_blank" rel="noopener"><Ellipsis/>Демонстрация</a></>}
+     {!embedded&&!demoStudent&&<><a href="/hr"><BriefcaseBusiness/>Для работодателей</a><a href="/demo.html" target="_blank" rel="noopener"><Ellipsis/>Демонстрация</a></>}
      {!stage&&<button disabled={busy||dictating} onClick={()=>open('reset')}><X/>Начать заново</button>}
     </div></Sheet>}
    {modal==='sber'&&<Sheet title="Сбер ID · Демо" close={close}>
@@ -288,8 +307,37 @@ export default function App({embedded=false,onChoice,notify,seed}:Options){
      <p>Черновик остаётся в этой вкладке. Для входа с другого устройства сохрани карту в кабинете.</p>
      <a className="link" href="/api/v1/guide.pdf" target="_blank" rel="noopener noreferrer">Инструкция в PDF</a>
    </Sheet>}
-   {modal==='history'&&<Sheet title="Мои ответы" close={close}>
-     {collected.map((a,i)=><div key={a.id+i} className="historyItem"><strong>{a.question}</strong><p>{survey?.profile.find(x=>x.id===a.id)?.value??a.text}</p></div>)}
+   {modal==='stage'&&branch&&<Sheet title="Изменить этап учёбы?" close={close}>
+      <p>В анкете указан {p.year==='Выпускник'?'выпуск':school?p.year:p.year+' курс'}. Продолжить беседу для {branch.stage==='school'?'школьника':'студента'}?</p>
+      <div className="gEditActions">
+       <button className="gPrimary" data-testid="switch-stage" disabled={busy} onClick={()=>{
+         const keep=branch.stage===p.stage?[...answers,branch.answer]:[...answers,branch.answer].filter(a=>!['experience','behavior','values'].includes(a.id))
+         void request(keep,false,undefined,{...p,year:branch.year,stage:branch.stage,project:undefined,tests:false,results:undefined})
+       }}>Перейти на {branch.stage==='school'?branch.year:branch.year+' курс'}</button>
+       <button className="softAction" disabled={busy} onClick={()=>request([...answers,branch.answer])}>Оставить как есть</button>
+      </div>
+      {alert}
+   </Sheet>}
+   {modal==='history'&&<Sheet title="Мои ответы" close={()=>{editing(undefined);error('');close()}}>
+     {[...collected].reverse().map(a=><div key={a.id} className="historyItem">
+      <strong>{a.question}</strong>
+      {edit===a.id?<form className="gEdit" onSubmit={e=>{e.preventDefault()
+         if(sensitive(correction)){error('Убери личные сведения из ответа.');return}
+         const list=answers.map(v=>v.id===a.id?{...v,text:correction.trim()}:v)
+         const person=a.id==='experience'&&p.project?{...p,project:correction.trim()}:p
+         void request(list,false,r=>r.question?.id===question?.id?{draft}:{},person)
+      }}>
+       <textarea autoFocus aria-label="Исправить ответ" maxLength={700} rows={2} value={correction} onChange={e=>{error('');correct(e.target.value)}}/>
+       {alert}
+       <div className="gEditActions"><button type="submit" className="gPrimary" disabled={busy||!correction.trim()}>Сохранить ответ</button>
+         <button type="button" className="gText" disabled={busy} onClick={()=>{editing(undefined);error('')}}>Отмена</button></div>
+      </form>:<>
+        <button className="factEdit" disabled={busy} onClick={()=>{editing(a.id);correct(a.text);error('')}}>
+          <span>{survey?.profile.find(x=>x.id===a.id)?.value??a.text}</span><PenLine size={16}/>
+        </button>
+        {survey?.insights?.filter(f=>f.id===a.id).map((f,i)=><small key={i}>{f.label} · {f.value} · {f.source}</small>)}
+      </>}
+     </div>)}
    </Sheet>}
    {modal==='reset'&&<Sheet title="Начать заново?" close={close}>
       <p>Беседа и результаты в этой вкладке будут удалены. Сохранённые в кабинете карты останутся.</p>

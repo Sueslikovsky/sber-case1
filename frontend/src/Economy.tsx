@@ -3,7 +3,10 @@ import {ChevronDown,Download,RefreshCw,ArrowRight} from 'lucide-react'
 import './Economy.css'
 
 type Row={id:string,label:string,count:number}
+type Budget={revision:number,cap:number,reserve:number,rate:number}
 type Report={
+ policy:Budget,editable:boolean,map_builds:number,repeat_builds:number,unopened:number,without_map_tokens:number,
+ without_map_cost:number|null,priced_subtotal:number,unpriced:number,after_map_cost:number|null,later_unpriced:number,later_hits:number,
  start:string,end:string,interests:number,interest_maps:number,interest_conversion:number,
  hourly:{hour:string,tokens:number,calls:number,errors:number}[],tasks:Row[],
  days:number,dialogs:number,maps:number,conversion:number,active:number,abandoned:number,avg_messages:number,avg_seconds:number,
@@ -32,6 +35,41 @@ function exportDaily(report:Report){
  const rows=report.daily.map(d=>[d.date,d.dialogs,d.maps,d.tokens].join(';'))
  const url=URL.createObjectURL(new Blob(['\ufeffДата;Диалоги;Карты;Токены\r\n'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}))
  const a=document.createElement('a');a.href=url;a.download='pulse-'+report.start+'-'+report.end+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function EditBudget({token,settings,updated}:{token:string,settings:Budget,updated:(b:Budget)=>void}){
+ const [busy,working]=useState(false)
+ const [error,warn]=useState('')
+ const [cap,limit]=useState(String(settings.cap))
+ const [reserve,protect]=useState(String(settings.reserve))
+ const [rate,price]=useState(String(settings.rate))
+ const over=Number(reserve)>Number(cap)
+ const changed=Number(cap)!==settings.cap||Number(reserve)!==settings.reserve||Number(rate.replace(',','.'))!==settings.rate
+ async function save(){
+   if(busy||!changed||over)return
+   working(true);warn('')
+   try{
+    const res=await fetch('/api/v1/hr/economy/policy',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+     body:JSON.stringify({revision:settings.revision,cap:Number(cap),reserve:Number(reserve),rate:Number(rate.replace(',','.'))})})
+    const data=await res.json()
+    if(!res.ok)throw Error(typeof data.detail==='string'?data.detail:'Проверьте значения полей.')
+    updated(data)
+   }catch(e){warn(e instanceof Error&&e.name==='Error'?e.message:'Связь прервалась. Обновите сводку и проверьте значения.')}
+   finally{working(false)}
+ }
+ return <details className="ecoConfig"><summary data-testid="budget-open">Изменить лимит и тариф<ChevronDown size={16}/></summary>
+    <form onSubmit={e=>{e.preventDefault();void save()}}>
+     <label>Лимит до открытия карты<input required type="number" min={0} max={10000000} data-testid="budget-limit"
+       value={cap} onChange={e=>limit(e.target.value)}/></label>
+     <label>Из них на построение карты<input required type="number" min={0} max={10000000} data-testid="budget-reserve"
+       value={reserve} onChange={e=>protect(e.target.value)}/></label>
+     <label>₽ за 1 000 токенов GigaChat<input required type="text" inputMode="decimal" pattern="[0-9]+([.,][0-9]+)?" maxLength={14}
+       value={rate} onChange={e=>price(e.target.value)} data-testid="budget-rate"/></label>
+     {over?<p role="alert">Резерв превышает лимит.</p>:<p>{Number(cap)?'На интервью остаётся '+fmt(Number(cap)-Number(reserve))+' токенов.':'До открытия карты доступен только локальный режим.'} Беседа после карты учитывается отдельно. Нулевой тариф означает, что цена неизвестна.</p>}
+     <p>Изменения действуют со следующего запроса. Расходы за прошлые периоды сохранятся.</p>
+     {error&&<p role="alert">{error}</p>}
+     <button type="submit" className="gPrimary" data-testid="budget-save" disabled={busy||over||!changed}>{busy?'Сохраняю…':'Сохранить настройки'}</button>
+    </form>
+ </details>
 }
 export default function Economy({token}:{token:string}){
  const [days,period]=useState(30)
@@ -136,9 +174,12 @@ export default function Economy({token}:{token:string}){
       ['Лимит на диалог',data.token_limit?fmt(data.token_limit)+' токенов':'Только локально'],['Токенов всего',fmt(data.tokens)],
       ['Подтвердил провайдер',fmt(data.provider_tokens)],['Оценка без данных провайдера',fmt(data.estimated_tokens)],
       ['Токенов GigaChat',fmt(data.cloud_tokens)],['Тариф за 1 000',data.price_per_1k?money(data.price_per_1k):'Не задан'],
-      ['В резерве',fmt(data.pending_tokens)],['Сессий сверх лимита',fmt(data.over_budget)],
+      ['Резерв для карты',fmt(data.policy.reserve)],['Запросы в работе',fmt(data.pending_tokens)+' токенов'],['Сессий сверх лимита',fmt(data.over_budget)],
       ['Ответов при ограничении',fmt(data.limited)],['После карты, отдельно',fmt(data.after_map_tokens)+' токенов']
-    ]}/></article>
+    ]}/>
+    {data.unpriced>0&&<p>Для {fmt(data.unpriced)} токенов нет тарифа. Известная часть расходов составляет {money(data.priced_subtotal)}.</p>}
+    {data.editable&&<EditBudget settings={data.policy} token={token} updated={()=>{setPrice(undefined);refresh(v=>v+1)}}/>}
+    </article>
     <article><h2>Что сэкономили</h2>
       <Numbers rows={[['Запросов к модели',fmt(data.calls)],['Локальных ответов',fmt(data.local_replies)],['Попаданий в кэш модели',fmt(data.cache_hits)],
        ['Повторных поисков из кэша',fmt(data.search_hits)],['Срок кэша',fmt(data.cache_ttl)+' сек'],['Ошибок',fmt(data.errors)]]}/>
@@ -148,6 +189,19 @@ export default function Economy({token}:{token:string}){
         <div key={label} className="ecoCompare"><span>{label}</span>{fmt(start)}<ArrowRight size={14}/><b>{fmt(end)}</b></div>)}
        <small>Эти результаты не входят в статистику пользователей.</small>
       </section>}
+    </article>
+  </div>
+  <div className="ecoColumns">
+    <article data-testid="build-count"><h2>Построение и открытие</h2>
+      <Numbers rows={[['Карт подготовлено',fmt(data.map_builds)],['Из них повторно',fmt(data.repeat_builds)],
+      ['Диалоги с открытой картой',fmt(data.maps)],['Подготовили, но не открыли',fmt(data.unopened)]]}/>
+      <p>Повторная генерация в одном диалоге учитывается в расходах. В конверсию входит только первое открытие.</p>
+    </article>
+    <article><h2>Дополнительные расходы</h2>
+      <Numbers rows={[['Без открытия карты',fmt(data.without_map_tokens)+' токенов'],['Расход без открытия',money(data.without_map_cost)],
+       ['После карты и в новых сессиях',fmt(data.after_map_tokens)+' токенов'],['Расход после карты',money(data.after_map_cost)],
+       ['Повторных ответов из кэша',fmt(data.later_hits)]]}/>
+      <p>Расход без открытия уже входит в общий бюджет. Последующие запросы считаются отдельно.</p>
     </article>
   </div>
   {slot&&<article>

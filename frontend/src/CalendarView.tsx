@@ -40,7 +40,7 @@ export default function CalendarView({file}:{file?:Blob}){
    calendar=new Calendar(root.current,{
     plugins:[month,ical],locale:ru,initialView:'dayGridMonth',
     initialDate:start.slice(1).join('-'),fixedWeekCount:false,firstDay:1,
-    height:'auto',headerToolbar:{left:'title',right:'prev,next'},
+    height:'auto',windowResizeDelay:0,headerToolbar:{left:'title',right:'prev,next'},
     events:{url:fileUrl,format:'ics'},
     eventSourceFailure:()=>{if(active)setError(true)},
     eventSourceSuccess:events=>{
@@ -53,7 +53,10 @@ export default function CalendarView({file}:{file?:Blob}){
      return events
     },
     eventDataTransform:e=>({...e,url:safeLink(e.url||'')}),
-    eventDidMount:arg=>{arg.el.title=arg.event.title},
+    eventDidMount:arg=>{
+      arg.el.title=arg.event.title
+      arg.el.setAttribute('aria-label',arg.event.title)
+    },
     eventClick:arg=>{arg.jsEvent.preventDefault();root.current?.parentElement?.querySelector('aside')?.focus()},
     dayHeaderFormat:{weekday:'short'}
    })

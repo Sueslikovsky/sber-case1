@@ -2,16 +2,18 @@ import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ArrowUpRight,Bookmark,Check,ChevronDown,ChevronRight,ClipboardList,Copy,LogOut,Mail,PenLine,Plus,QrCode,RefreshCw,Search,Type,UsersRound,X} from 'lucide-react'
 import {useAccess,Access,Logo,Sheet as Settings} from './GalleryUI'
 import {request,useAction,type Candidate} from './Cabinet'
+import {openDemoStudent} from './demoStudent'
 import {RoomDisplay} from './RoomCheckin'
 import Voice from './Voice'
 import Sculpture from './Sculpture'
 import Economy from './Economy'
+import {Work} from './Portfolio'
 import {ChartColumn} from 'lucide-react'
 
 const types={vacancy:'Вакансия',internship:'Стажировка',course:'Курс',event:'Событие',article:'Статья',video:'Видео',audio:'Аудио'}
 type Category=keyof typeof types
 type Post={id?:string,version:number,active:boolean,kind:Category,title:string,url:string,description:string,city?:string,deadline?:string,start?:string,end?:string,roles:string[],skills:string[]}
-type Catalog={roles:{id:string,title:string}[],skills:string[],items:Post[]}
+type Catalog={roles:{id:string,title:string}[],skills:string[],items:Post[],demo?:boolean}
 type Results={skills:string[],candidates:Candidate[]}
 type Topic='Каталог'|'Кандидаты'|'Приглашения'|'Аналитика'
 const sections=[['Кандидаты',UsersRound],['Каталог',ClipboardList],['Приглашения',Mail],['Аналитика',ChartColumn]] as const
@@ -23,6 +25,7 @@ const recruiting=(post:Post)=>['vacancy','internship','course'].includes(post.ki
 const active=(p:Post)=>p.active&&(!p.deadline||p.deadline>=now())&&(!p.end||p.end>=now())
 const label=(p:Post)=>p.deadline?'Приём до '+p.deadline.split('-').reverse().join('.'):p.start?'Начало '+p.start.split('-').reverse().join('.'):''
 const id=(p:Candidate)=>'Профиль '+p.id.slice(0,6)
+const recent=(p:Candidate)=>Math.max(Date.parse(p.shared_at??'')||0,Date.parse(p.progress[0]?.when??'')||0)
 const dates=(when:string)=>new Date(when).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})
 const mark=<a className="hrLogo" href="/" aria-label="На главную Пульса"><Logo/></a>
 
@@ -136,19 +139,52 @@ export function HRPanel(){
  const count=(p:Candidate)=>results.skills.filter(s=>p.skills.includes(s)).length
  const visible=results.candidates.filter(p=>(!favorites||p.shortlisted)&&(section!=='Приглашения'||p.invites.length>0)&&
    (!threshold||!results.skills.length||count(p)*100>=60*results.skills.length))
+ // Keep the server's relevance ranking for role and skill searches.
+ if(section==='Кандидаты'&&!current&&!query.trim()){
+   visible.sort((a,b)=>recent(b)-recent(a))
+ }
  const candidate=visible.find(p=>p.id===details)
+ const filtered=!!(position||query.trim()||favorites||(threshold&&results.skills.length))
  const [searching,wait]=useState(false)
+ const [searchError,searchFailed]=useState('')
+ const edits=useRef(0)
+ useEffect(()=>{
+   if(details&&!candidate&&!searching)expand('')
+ },[candidate,details,searching])
  useEffect(()=>{
    if(!catalog||cats||section==='Аналитика')return
-   let live=true
+   let live=true,pending=false,started=false
    wait(true)
-   const delay=setTimeout(()=>{
-     request<Results>('/hr/search',token,{text:current?'':query.trim(),offer:current?.id})
-      .then(next=>{if(live){set(next);show(6)}})
-      .catch(e=>{if(live){set({skills:[],candidates:[]});warn(e.message)}})
-      .finally(()=>{if(live)wait(false)})
-   },query&&!current?240:0)
-   return ()=>{live=false;clearTimeout(delay)}
+   searchFailed('')
+   async function load(background=false){
+     if(pending||!live||(background&&(!started||document.hidden)))return
+     started=true;pending=true
+     const revision=edits.current
+     try{
+       const next=await request<Results>('/hr/search',token,{text:current?'':query.trim(),offer:current?.id})
+       // An older poll must not undo an invitation or bookmark that just succeeded.
+       if(!live||background&&revision!==edits.current)return
+       set(next);searchFailed('')
+       if(!background)show(6)
+     }catch(e){
+       if(!live)return
+       set({skills:[],candidates:[]})
+       searchFailed(e instanceof Error&&e.name==='Error'?e.message:'Не удалось загрузить профили. Проверьте соединение.')
+     }finally{
+       pending=false
+       if(live)wait(false)
+     }
+   }
+   const delay=window.setTimeout(()=>void load(),query&&!current?240:0)
+   const sync=()=>void load(true)
+   const timer=window.setInterval(sync,10000)
+   window.addEventListener('focus',sync)
+   document.addEventListener('visibilitychange',sync)
+   return ()=>{
+     live=false;clearTimeout(delay);clearInterval(timer)
+     window.removeEventListener('focus',sync)
+     document.removeEventListener('visibilitychange',sync)
+   }
  },[catalog,cats,section,query,current,token,refresh])
  function enter(tab:Topic){
    go(tab);show(6);filter('');select('');choose('');bookmark(false);requirePractice(false);expand('');warn('');info('')
@@ -169,6 +205,7 @@ export function HRPanel(){
  function update(p:Candidate,action:string,fields:Record<string,string|boolean>,message:string){
    run(async()=>{
      const updated=await request<Candidate>('/hr/'+action,token,{candidate:p.id,...fields})
+     edits.current++
      set(old=>({...old,candidates:old.candidates.map(item=>item.id===p.id?updated:item)}))
      info(message)
    })
@@ -195,7 +232,7 @@ export function HRPanel(){
  }
  return <main className="cbScope cbHR" aria-busy={busy}>
   {settings&&<Settings title="Доступность" close={()=>openSettings(false)}><Access access={access} toggle={toggle}/></Settings>}
-  <header className="hrTop">{mark}
+  <header className="hrTop">{catalog?.demo?<div>{mark}<small>Тестовый кабинет</small></div>:mark}
    {catalog&&<div className="cbTabs" role="group" aria-label="Рабочее место">{sections.map(([title,Icon])=>
      <button key={title} type="button" aria-pressed={section===title} onClick={()=>enter(title)}><Icon size={16}/>{title}</button>)}</div>}
    <div className="cbLine">
@@ -209,8 +246,9 @@ export function HRPanel(){
     <small>{section==='Аналитика'?'Пульс для организаторов':'Пульс для работодателей'}</small>
     <h1>{section==='Аналитика'?'Экономика диалога':'Кабинет партнёра'}</h1>
     <p>{section==='Аналитика'?'Войдите, чтобы увидеть расходы и конверсию.':'Публикуйте вакансии и приглашайте студентов с открытым профилем.'}</p>
-    <label>Ключ организатора<input type="password" autoComplete="off" aria-label="Ключ организатора" placeholder="Введите ключ" value={key} onChange={e=>store(e.target.value)}/></label>
+    <label>Ключ организатора<input type="password" autoComplete="off" disabled={busy} aria-label="Ключ организатора" placeholder="Введите ключ" value={key} onChange={e=>store(e.target.value)}/></label>
     {feedback}<button className="cbAction" disabled={busy||!token}>{busy?'Открываем…':'Войти'}<ArrowRight size={18}/></button>
+    <a className="cbLink" href="/method">Вход для методиста</a>
    </form>
   </div>:section==='Аналитика'?<Economy token={token}/>:<>
    <div className="hrBody">
@@ -268,11 +306,21 @@ export function HRPanel(){
         })}>{p.active?'Снять с публикации':'Опубликовать'}</button>
        </div>
       </article>)}</div></>:<>
-      <h2>{current?.title|| (favorites?'Избранные':section==='Приглашения'?'По приглашениям':'Открытые профили')} <span aria-live="polite">{searching?'…':visible.length}</span></h2>
+      <h2>{current?.title|| (favorites?'Избранные':section==='Приглашения'?'По приглашениям':'Открытые профили')} <span aria-live="polite">{searching?'…':searchError?'':visible.length}</span></h2>
+      {catalog.demo&&section==='Кандидаты'&&<div className="hrDemo">
+        <p>Студенты основной площадки видны по основному ключу. Для проверки выберите направление в новой вкладке и разрешите просмотр в «Мой кабинет» → «Доступ».</p>
+        <button type="button" className="cbAction" disabled={busy} onClick={()=>run(async()=>{
+          await openDemoStudent(token)
+          if(filtered)enter('Кандидаты')
+        })}>
+          <Plus size={16}/>Добавить тестового студента
+        </button>
+      </div>}
+      {searchError&&<p role="alert" className="cbError">{searchError}</p>}
       {!!results.skills.length&&<div className="hrTags">{results.skills.map(s=><span key={s}>{s}</span>)}</div>}
-      {!searching&&!visible.length&&<div className="hrEmpty"><UsersRound size={30}/><h3>{position||query||favorites?'Совпадений пока нет':section==='Приглашения'?'Пока нет приглашений':'Нет открытых профилей'}</h3>
-       <p>{position||query||favorites?'Попробуйте убрать фильтр.':'Студент сам выбирает, открыть ли профиль работодателю.'}</p>
-       {(position||query||favorites)&&<button className="cbLink" onClick={()=>enter(section)}>Сбросить фильтры</button>}</div>}
+      {!searching&&!searchError&&!visible.length&&<div className="hrEmpty"><UsersRound size={30}/><h3>{filtered?'Совпадений пока нет':section==='Приглашения'?'Пока нет приглашений':'Нет открытых профилей'}</h3>
+       <p>{filtered?'Попробуйте убрать фильтр.':section==='Приглашения'?'Пригласите студента из раздела «Кандидаты».':'Студенту нужно сохранить карту с выбранным направлением и разрешить просмотр в разделе «Мой кабинет» → «Доступ».'}</p>
+       {filtered&&<button className="cbLink" onClick={()=>enter(section)}>Сбросить фильтры</button>}</div>}
       {!searching&&<div className="hrCards">
        {visible.slice(0,page).map(p=><article key={p.id} className="hrPerson">
         <div className="cbLine">{avatar(p)}{starred(p)}</div>
@@ -297,6 +345,10 @@ export function HRPanel(){
    {candidate&&<Sheet title={id(candidate)} close={()=>{expand('');info('');warn('')}}>
      <div className="cbLine">{avatar(candidate)}<h3>{candidate.role}</h3>{starred(candidate)}</div>
      {candidate.work_format&&<p>Предпочтение · {candidate.work_format}</p>}
+     {!!candidate.portfolio?.length&&<details className="cbFold" data-testid="hr-portfolio">
+       <summary>Портфолио · {candidate.portfolio.length}<ChevronDown size={16}/></summary>
+       {candidate.portfolio.map((item,index)=><div className="cbBlock" key={index}><Work item={item}/></div>)}
+     </details>}
      {current&&<p>{current.title}</p>}
      {results.skills.length>0&&<div className="cbKey">
        <strong>Решено в примерке · {count(candidate)} из {results.skills.length}</strong>

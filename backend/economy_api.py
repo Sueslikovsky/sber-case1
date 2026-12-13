@@ -4,7 +4,7 @@ from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, Query
-from pydantic import Field
+from pydantic import Field, StrictInt
 
 import economy
 from cabinet import organizer
@@ -17,6 +17,23 @@ router = APIRouter(prefix="/api/v1", tags=["economy"])
 class Departure(Strict):
     reason: Literal["time","unclear","irrelevant","technical","other","restart"]
     session: str | None = Field(default=None,max_length=36)
+
+
+class Budget(Strict):
+    revision: StrictInt = Field(ge=0)
+    cap: StrictInt = Field(ge=0,le=10_000_000)
+    reserve: StrictInt = Field(ge=0,le=10_000_000)
+    rate: float = Field(ge=0,le=1_000_000, allow_inf_nan=False, strict=True)
+
+
+@router.post("/hr/economy/policy",dependencies=[Depends(organizer)])
+def configure(data:Budget,response:Response):
+    if economy.test_hr_session.get():
+        raise HTTPException(403,"Для изменения лимитов нужен основной ключ организатора.")
+    if data.reserve>data.cap:
+        raise HTTPException(422,"Резерв для карты не может превышать лимит.")
+    response.headers["Cache-Control"]="private, no-store"
+    return db_call(economy.set_policy,data.revision,data.cap,data.reserve,data.rate)
 
 
 def dialog(request, explicit=None):

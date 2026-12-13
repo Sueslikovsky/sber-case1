@@ -26,7 +26,7 @@ def no_network(monkeypatch):
     monkeypatch.setattr(main.provider, "credentials", "")
 
 
-@pytest.mark.parametrize("path", ["/.env","/.env.example","/%2eenv","/backend/.runtime/hr.key"])
+@pytest.mark.parametrize("path", ["/.env","/.env.example","/%2eenv","/backend/.runtime/hr.key","/backend/.runtime/hr-test.txt"])
 def test_hidden_paths_are_not_spa_routes(path):
     assert request("GET",path).status_code==404
 
